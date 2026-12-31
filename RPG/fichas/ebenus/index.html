@@ -188,7 +188,9 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .slot .tip{display:none;position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;font:700 12px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;background:#1d1f21;color:#fff;border-radius:6px;padding:3px 8px;pointer-events:none;z-index:3}
 .slot:hover .tip,.slot:focus-visible .tip,.slot[aria-pressed="true"] .tip{display:block}
 .recgems{display:inline-flex;gap:5px;align-items:center;margin-left:6px;vertical-align:middle}
-.recgems .gem{display:inline-block;width:16px;height:16px;box-sizing:border-box}
+.recgems .gem{display:inline-block;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:2px solid #7a1f12;background:#fff;cursor:pointer}
+.recgems .gem.on{background:radial-gradient(circle at 35% 35%,#ff9a6b,#b3200e 70%)}
+.recgems .gem:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 
 <div class="wrap">

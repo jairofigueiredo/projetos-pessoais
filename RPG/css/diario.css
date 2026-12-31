@@ -1,0 +1,24 @@
+/* Diário: índice lateral e visualizador do mapa */
+.toc{font:14px/1.35 Barlow,system-ui,sans-serif}
+.toc a{color:#1d1f21;text-decoration:none;display:block;padding:3px 8px;border-left:3px solid transparent;border-radius:0 4px 4px 0}
+.toc a:hover{background:#eceeef}
+.toc a.on{border-left-color:#1f5f8b;background:#e7eef5;font-weight:600}
+.toc a.h3{padding-left:20px;font-size:13px;color:#55595d}
+.toc b{display:block;font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px 8px}
+@media(min-width:1100px){
+  body{padding-left:270px}
+  .toc{position:fixed;left:0;top:0;bottom:0;width:250px;overflow:auto;padding:24px 10px 24px 14px;background:#f6f7f8;border-right:1px solid #d6d8da;box-sizing:border-box;z-index:20}
+  .toc-m{display:none}
+}
+@media(max-width:1099px){
+  .toc{margin:0 0 16px;border:1px solid #d6d8da;border-radius:8px;padding:6px 8px;background:#f6f7f8}
+  .toc summary{cursor:pointer;font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase}
+}
+.mapa img{cursor:zoom-in}
+.zoomv{position:fixed;inset:0;background:rgba(10,12,14,.92);z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.zoomv img{max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none;cursor:grab;position:absolute;left:0;top:0}
+.zoomv img.drag{cursor:grabbing}
+.zoomv .zb{position:fixed;top:12px;right:12px;display:flex;gap:6px;z-index:101}
+.zoomv button{font:700 18px Barlow,sans-serif;min-width:44px;height:44px;border-radius:8px;border:2px solid #fff;background:rgba(0,0,0,.5);color:#fff;cursor:pointer}
+.zoomv button:focus-visible{outline:3px solid #ffd66b}
+.zoomv .zh{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);color:#ddd;font:13px Barlow,sans-serif;text-align:center}

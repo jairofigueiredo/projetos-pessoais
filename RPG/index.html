@@ -6,40 +6,69 @@
 <title>RPG – Eldravar, Os Oito Tronos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/paginas.css?v=202612311315">
+<link rel="stylesheet" href="css/paginas.css?v=202612311409">
 <style>
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
-.card{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:14px}
-.card:hover{box-shadow:0 2px 0 var(--ink)}
-.card b{display:block;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase}
-.card span{font-size:14px;color:var(--soft)}
+.blocos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;margin-top:14px}
+.bloco h2{margin-top:0}
+.camp{display:grid;gap:10px}
+.camp a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:10px}
+.camp a:hover,.pers .lk a:hover{box-shadow:0 2px 0 var(--ink)}
+.camp img{width:92px;height:62px;object-fit:cover;border-radius:6px;flex:none}
+.camp b{display:block;font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.camp span{font-size:13px;color:var(--soft)}
+.pers{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pc{background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:12px;text-align:center}
+.pc h3{margin:0;font:700 22px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.pc .sub{font-size:13px;color:var(--soft);margin:2px 0 8px}
+.pc .tok{display:block;width:140px;height:140px;object-fit:contain;margin:0 auto 10px}
+.pc .tag{display:inline-block;margin-bottom:8px}
+.lk{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lk a{display:block;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:6px 4px;font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.lk a.full{grid-column:1/-1}
+@media(max-width:720px){.blocos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap"><main class="folha">
   <h1>Eldravar – Os Oito Tronos</h1>
   <p class="nota">Fichas e ferramentas de D&amp;D 5.5 (regras de 2024) da campanha.</p>
-  <h2>Personagens</h2>
-  <div class="cards">
-    <a class="card" href="fichas/ebenus/"><b>Ebenus</b><span>Draconato de Prata · Druida do Círculo da Terra · nível 7</span></a>
-    <a class="card" href="fichas/sunniva/"><b>Sunniva</b><span>Aasimar · Druida do Círculo das Estrelas · nível 7</span></a>
-  </div>
-  <h2>Histórias e notas</h2>
-  <div class="cards">
-    <a class="card" href="personagens/ebenus/preludio.html"><b>Prelúdio de Ebenus</b><span>A história do Ebenus até entrar no grupo</span></a>
-    <a class="card" href="personagens/sunniva/preludio.html"><b>Prelúdio de Sunniva</b><span>A história da Sunniva</span></a>
-    <a class="card" href="personagens/ebenus/notas-da-ficha.html"><b>Notas da ficha do Ebenus</b><span>Decisões de criação, combos e equipamento</span></a>
-    <a class="card" href="personagens/sunniva/notas-da-ficha.html"><b>Notas da ficha da Sunniva</b><span>Decisões de criação, aparência e equipamento</span></a>
-    <a class="card" href="personagens/ebenus/forma-selvagem.html"><b>Forma Selvagem do Ebenus</b><span>Formas conhecidas, quando usar cada uma e carga</span></a>
-  </div>
-  <h2>Grimórios</h2>
-  <div class="cards">
-    <a class="card" href="grimorios/ebenus.html"><b>Grimório do Ebenus</b><span>Magias, preparadas do dia e filtros</span></a>
-    <a class="card" href="grimorios/sunniva.html"><b>Grimório da Sunniva</b><span>Magias, preparadas do dia e filtros</span></a>
-  </div>
-  <h2>Campanha</h2>
-  <div class="cards">
-    <a class="card" href="diario/campanha.html"><b>Diário da campanha</b><span>História, a tumba necrótica, o enigma e as perguntas em aberto</span></a>
+  <div class="blocos">
+    <section class="bloco" aria-labelledby="hCamp">
+      <h2 id="hCamp">Campanha</h2>
+      <div class="camp">
+        <a href="diario/campanha.html"><img src="img/campanha/mapa-eldravar.jpg" alt=""><span><b>Diário da campanha</b><span>História, o grupo, a tumba necrótica, o enigma e as perguntas em aberto</span></span></a>
+        <a href="diario/campanha.html#o-grupo"><img src="img/campanha/grupo.jpg" alt=""><span><b>O grupo</b><span>Quem é quem, com a imagem do acampamento</span></span></a>
+      </div>
+    </section>
+    <section class="bloco" aria-labelledby="hPers">
+      <h2 id="hPers">Personagens</h2>
+      <div class="pers">
+        <article class="pc">
+          <h3>Ebenus</h3>
+          <p class="sub">Draconato de Prata · Druida do Círculo da Terra · nível 7</p>
+          <img class="tok" src="img/personagens/ebenus-token.png" alt="Token de Ebenus">
+          <div class="lk">
+            <a href="fichas/ebenus/">Ficha</a>
+            <a href="personagens/ebenus/preludio.html">Prelúdio</a>
+            <a href="grimorios/ebenus.html">Grimório</a>
+            <a href="personagens/ebenus/notas-da-ficha.html">Notas</a>
+            <a class="full" href="personagens/ebenus/forma-selvagem.html">Forma Selvagem</a>
+          </div>
+        </article>
+        <article class="pc">
+          <h3>Sunniva</h3>
+          <p class="sub">Aasimar · Druida do Círculo das Estrelas · nível 7</p>
+          <img class="tok" src="img/personagens/sunniva-token.png" alt="Token de Sunniva">
+          <span class="tag">Personagem reserva</span>
+          <div class="lk">
+            <a href="fichas/sunniva/">Ficha</a>
+            <a href="personagens/sunniva/preludio.html">Prelúdio</a>
+            <a href="grimorios/sunniva.html">Grimório</a>
+            <a href="personagens/sunniva/notas-da-ficha.html">Notas</a>
+          </div>
+        </article>
+      </div>
+    </section>
   </div>
 </main></div>
 </body>

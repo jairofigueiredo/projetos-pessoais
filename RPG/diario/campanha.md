@@ -1,10 +1,13 @@
+<link rel="stylesheet" href="../css/diario.css">
+<script src="../js/diario.js" defer></script>
+
 # Apêndice da campanha
 
 Notas de Jairo.
 
 <figure class="mapa">
   <a href="../img/campanha/mapa-eldravar.jpg"><img src="../img/campanha/mapa-eldravar.jpg" alt="Mapa de Eldravar, Os Oito Tronos, com os reinos Khar-Dun, Sylvaran, Aurelith, Aerion, Veyra, Valorian, Nhal'Zar, Orthen e o Grande Deserto" style="width:100%;height:auto;border-radius:8px"></a>
-  <figcaption>Mapa de Eldravar. Toque para abrir em tamanho grande.</figcaption>
+  <figcaption>Mapa de Eldravar. Toque para ampliar: dá para aproximar, afastar e arrastar.</figcaption>
 </figure>
 
 ## Onde a história está agora
@@ -26,6 +29,7 @@ Este apêndice parte das suas notas. O resumo do vídeo da sessão entra mais ab
 .gpc img{display:block;width:100%;max-height:190px;object-fit:cover;object-position:top;border-radius:6px;margin-bottom:6px}
 .gpc b{display:block;font-size:17px}.gpc i{display:block;font-size:13px;color:#55595d;margin-bottom:4px}
 .gp:hover .gpc,.gp:focus .gpc{display:block}
+.gp[style*="top:30%"] .gpc,.gp[style*="top:40%"] .gpc,.gp[style*="top:43%"] .gpc{bottom:auto;top:110%}
 .gp[style*="left:17%"] .gpc{left:0;transform:none}
 .gp[style*="left:87%"] .gpc,.gp[style*="left:74%"] .gpc{left:auto;right:0;transform:none}
 </style>
@@ -49,6 +53,9 @@ Este apêndice parte das suas notas. O resumo do vídeo da sessão entra mais ab
   <button type="button" class="gp" style="left:87%;top:43%" aria-label="Ebenus">
     <span class="gpc"><img src="../img/personagens/ebenus.jpg" alt="Ebenus"><b>Ebenus</b><i>Draconato de Prata · Druida do Círculo da Terra</i><span>Curandeiro e controle do grupo, devoto de Bahamut. Chegou no nível 5, guiado pelo sonho do casco.</span></span>
   </button>
+  <button type="button" class="gp" style="left:69%;top:30%" aria-label="Unnie">
+    <span class="gpc"><img src="../img/personagens/unnie.jpg" alt="Unnie"><b>Unnie</b><i>Ursoruja · adotada pelo Maug</i><span>O grupo enfrentou a mãe dela, que morreu na luta. Pegaram a filhote para criar, e hoje ela puxa a carroça do grupo.</span></span>
+  </button>
 </div>
 <p><em>Passe o mouse (ou toque) em cada personagem para ver quem é.</em></p>
 
@@ -60,6 +67,7 @@ Este apêndice parte das suas notas. O resumo do vídeo da sessão entra mais ab
 | Maug | Humano | Bárbaro | Licantropo |
 | Gustav | Humano | Bárbaro | Tentou matar Ebenus quando estava possuído por uma entidade; a confiança entre os dois está abalada. Carrega 3 dos 5 fragmentos da espada que mata deuses |
 | Tharok | — | Servo de Gustav | Acompanha Gustav |
+| Unnie | Ursoruja | Companheira do grupo | Adotada pelo Maug depois que o grupo enfrentou a mãe dela. Hoje puxa a carroça |
 
 ## Personagens importantes (NPCs)
 

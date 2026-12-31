@@ -551,6 +551,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   show(cur);
 }
 </script>
+<script src="../../dados/grimorio-ebenus.js"></script>
 <script>
 {
   const S=[
@@ -630,7 +631,18 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync()});
   (async()=>{
     try{mcp=window.claude&&window.claude.use?await window.claude.use("mcp"):null}catch(e){mcp=null}
-    if(!mcp){msg.textContent="Lista salva na ficha. A ligação com o Grimório funciona quando a ficha é aberta no Claude.";btn.hidden=true;return}
+    if(!mcp){
+      btn.hidden=true;
+      const G=window.GRIMORIO;
+      if(G){
+        let hj={};try{hj=JSON.parse(localStorage.getItem("grimorio-"+G.id+"-hoje")||"{}")}catch(e){}
+        const tx=v=>v&&typeof v==="object"?v.m:(v==null?"":v);
+        const rows={"6":["Hoje","Vezes","Magia","Círculo","Tempo","Alcance / área","Material (M)","Duração","Concentr.","Ritual","Origem"]};
+        G.magias.forEach((m,i)=>{rows[String(7+i)]=[(m.nome in hj?hj[m.nome]:m.hoje),m.vezes,m.nome,m.circulo,m.tempo,tx(m.alcance),m.m,m.duracao,m.conc?"Sim":"Não",m.ritual?"Sim":"Não",m.origem]});
+        try{const L=parse({payload:{rows}});draw(L);const n=L.filter(r=>r[0]!=="Truque").length;msg.innerHTML=`Lista do <a href="../../grimorios/${G.id}.html">Grimório</a>: ${L.length-n} truques e ${n} magias. Para trocar as preparadas, abra o Grimório.`}
+        catch(e){msg.textContent="Mostrando a lista salva na ficha."}
+      } else msg.textContent="Lista salva na ficha.";
+      return}
     sync();
   })();
   const K="ficha-ebenus-v1";
@@ -818,6 +830,8 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   render();
 })();
 </script>
+<script>window.FICHA_ID="ebenus"</script>
+<script src="../../js/estado.js"></script>
 <script src="../../dados/ebenus.js"></script>
 <script src="../../js/ferramentas.js"></script>
 </body>

@@ -14,6 +14,20 @@ window.PERSONAGEM = {
   chaveCampos: "ficha-sunniva-v1",
   chaveCondicoes: "ficha-sunniva-cond",
   efeitos: [],
+  efeitosPreset: [
+    { nome: "Forma Estrelada", dur: { min: 10 }, conc: false },
+    { nome: "Forma Selvagem", dur: { h: 3 }, conc: false },
+    { nome: "Aura de Vitalidade", dur: { r: 10 }, conc: true },
+    { nome: "Polimorfia", dur: { h: 1 }, conc: true },
+    { nome: "Passo Sem Rastro", dur: { h: 1 }, conc: true },
+    { nome: "Raio Lunar", dur: { min: 1 }, conc: true },
+    { nome: "Proteção contra Energia", dur: { h: 1 }, conc: true },
+    { nome: "Movimentação Livre", dur: { h: 1 }, conc: false },
+    { nome: "Revelação Celestial", dur: { min: 1 }, conc: false }
+  ],
+  criaturasPreset: [
+    { nome: "Corvo (familiar)", ca: 12, pv: 2, notas: "Deslocamento 3 m, Voo 15 m, Percepção +3, Mímica. Não ataca. Entrega magias de toque. Some no Descanso Longo.", someNoLongo: true }
+  ],
   lembretesCurto: [
     "Forma Selvagem: 1 uso de volta (também serve para a Forma Estrelada)."
   ],

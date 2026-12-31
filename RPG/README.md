@@ -1,6 +1,7 @@
 # RPG – Eldravar, Os Oito Tronos
 
 Fichas e ferramentas de D&D 5.5 (regras de 2024, nomes oficiais em português).
+Página inicial: `RPG/index.html` (no GitHub Pages: https://jairofigueiredo.github.io/projetos-pessoais/RPG/).
 
 ## Conteúdo
 
@@ -8,9 +9,11 @@ Fichas e ferramentas de D&D 5.5 (regras de 2024, nomes oficiais em português).
 | --- | --- |
 | `fichas/ebenus/` | Ficha interativa do Ebenus (Draconato de Prata, Druida do Círculo da Terra, nível 7) |
 | `fichas/sunniva/` | Ficha interativa da Sunniva (Aasimar, Druida do Círculo das Estrelas, nível 7) |
-| `grimorios/` | Cópia dos Grimórios (planilhas de magias) em .xlsx |
-| `dados/` | Dados de cada personagem lidos pelas ferramentas (PV, Dados de Vida, espaços, Resistências) |
-| `js/` | Ferramentas compartilhadas pelas fichas |
+| `grimorios/` | Páginas dos Grimórios e cópias das planilhas em .xlsx |
+| `dados/` | Dados de cada personagem e dos Grimórios, lidos pelas fichas |
+| `js/` | Ferramentas compartilhadas: PV e descanso, Grimório, estado da ficha |
+| `css/` | Estilo das páginas novas |
+| `diario/` | Diário da campanha |
 
 ## Recursos das fichas
 
@@ -18,12 +21,15 @@ Fichas e ferramentas de D&D 5.5 (regras de 2024, nomes oficiais em português).
 - Botão Metros | Pés para todas as distâncias.
 - Simulador de condições com o cálculo das penalidades.
 - Página de equipamento com silhueta e cargas dos itens.
-- Pontos de vida com botões de Dano, Cura e PV temporários, que aplicam Resistências (fixas, Chifre do Tarrasque, Pele-Rocha, Petrificado) e avisam a CD de Concentração.
-- Espaços de magia e salvaguardas contra a morte que ficam salvos.
-- Botões de Descanso Curto (Dados de Vida, Forma Selvagem, Recuperação Natural) e Descanso Longo.
+- Pontos de vida com Dano, Cura e PV temporários, que aplicam Resistências e avisam a CD de Concentração.
+- Espaços de magia e salvaguardas contra a morte salvos.
+- Descanso Curto (Dados de Vida, Forma Selvagem, Recuperação Natural) e Descanso Longo.
+- Efeitos ativos com duração em rodadas, minutos e horas, e uma Concentração por vez.
+- Cartões de criaturas invocadas (familiar, Espírito Elemental e outras) com CA e PV.
+- Lista de magias lida do Grimório do repositório.
+- Copiar e colar o estado da ficha entre navegadores.
 
 ## Próximos passos
 
-1. Ficha modelo única que lê os dados de cada personagem de um arquivo JSON.
-2. Grimório em JSON dentro do repositório, no lugar da leitura ao vivo da planilha do claude.ai.
-3. Publicação pelo GitHub Pages.
+1. Imagens dos personagens, do familiar, das invocações e das formas.
+2. Ficha modelo única para todos os personagens.

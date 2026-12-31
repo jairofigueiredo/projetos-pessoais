@@ -12,7 +12,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const d = n => 1 + Math.floor(Math.random() * n);
 
-  let st = { usados: P.espacos.map(() => 0), mortes: { s: 0, f: 0 }, efeitos: {}, recNatUsada: false, hist: [] };
+  let st = { usados: P.espacos.map(() => 0), mortes: { s: 0, f: 0 }, efeitos: {}, recNatUsada: false, hist: [], ativos: [], criaturas: [] };
   try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) st = Object.assign(st, s); } catch (e) {}
   const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
@@ -25,8 +25,16 @@
   const dvGastos = () => ler("hdu") || 0;
 
   const estilo = document.createElement("style");
-  estilo.textContent = "\n.ferr{margin-bottom:12px}\n.ferr-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}\n.ferr-pv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}\n.ferr-pv b{font-size:20px}\n.ferr-temp{color:#1f5f8b;font-weight:600}\n.ferr-bar{display:inline-block;width:160px;height:10px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}\n.ferr-bar i{display:block;height:100%;background:#2f7a44}\n.ferr-bar i.mid{background:#b7862a}.ferr-bar i.low{background:#9b2c1c}\n.ferr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:8px}\n.ferr-num{display:flex;flex-direction:column;gap:2px;font:600 12px \"Barlow Condensed\",sans-serif;text-transform:uppercase}\n.ferr-num input,.ferr-num select{font:15px \"Barlow\",sans-serif;padding:4px 6px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;min-width:70px}\n.ferr-num input{width:90px}\n.ferr-b{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:6px 12px;font:600 13px \"Barlow Condensed\",sans-serif;text-transform:uppercase;cursor:pointer}\n.ferr-b.bad{background:#9b2c1c;border-color:#9b2c1c;color:#fff}\n.ferr-b.good{background:#2f7a44;border-color:#2f7a44;color:#fff}\n.ferr-b:focus-visible,.ferr-num input:focus-visible,.ferr-num select:focus-visible{outline:2px solid #1f5f8b;outline-offset:2px}\n.ferr-tog{font-size:14px;display:flex;align-items:center;gap:4px}\n.ferr-note{font-size:13px;color:var(--soft)}\n.ferr-msg{margin:8px 0 0;font-size:14px;min-height:1em}\n.ferr .bad{color:#9b2c1c}\n.ferr-b.bad{color:#fff}\n.ferr-slots{font-size:14px}\n.ferr-rest{margin-top:10px;padding:10px 12px;border:1.5px dashed var(--ink);border-radius:8px;background:#fafaf7}\n.ferr-rest h4{margin:0 0 6px;font:700 15px \"Barlow Condensed\",sans-serif;text-transform:uppercase}\n.ferr-rest p{margin:6px 0}\n.ferr-list{margin:6px 0;padding-left:18px;font-size:14px}\n.slots .dia{cursor:pointer}\n";
+  estilo.textContent = "\n.ferr{margin-bottom:12px}\n.ferr-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}\n.ferr-pv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}\n.ferr-pv b{font-size:20px}\n.ferr-temp{color:#1f5f8b;font-weight:600}\n.ferr-bar{display:inline-block;width:160px;height:10px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}\n.ferr-bar i{display:block;height:100%;background:#2f7a44}\n.ferr-bar i.mid{background:#b7862a}.ferr-bar i.low{background:#9b2c1c}\n.ferr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:8px}\n.ferr-num{display:flex;flex-direction:column;gap:2px;font:600 12px \"Barlow Condensed\",sans-serif;text-transform:uppercase}\n.ferr-num input,.ferr-num select{font:15px \"Barlow\",sans-serif;padding:4px 6px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;min-width:70px}\n.ferr-num input{width:90px}\n.ferr-b{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:6px 12px;font:600 13px \"Barlow Condensed\",sans-serif;text-transform:uppercase;cursor:pointer}\n.ferr-b.bad{background:#9b2c1c;border-color:#9b2c1c;color:#fff}\n.ferr-b.good{background:#2f7a44;border-color:#2f7a44;color:#fff}\n.ferr-b:focus-visible,.ferr-num input:focus-visible,.ferr-num select:focus-visible{outline:2px solid #1f5f8b;outline-offset:2px}\n.ferr-tog{font-size:14px;display:flex;align-items:center;gap:4px}\n.ferr-note{font-size:13px;color:var(--soft)}\n.ferr-msg{margin:8px 0 0;font-size:14px;min-height:1em}\n.ferr .bad{color:#9b2c1c}\n.ferr-b.bad{color:#fff}\n.ferr-slots{font-size:14px}\n.ferr-rest{margin-top:10px;padding:10px 12px;border:1.5px dashed var(--ink);border-radius:8px;background:#fafaf7}\n.ferr-rest h4{margin:0 0 6px;font:700 15px \"Barlow Condensed\",sans-serif;text-transform:uppercase}\n.ferr-rest p{margin:6px 0}\n.ferr-list{margin:6px 0;padding-left:18px;font-size:14px}\n.slots .dia{cursor:pointer}\n.ferr-sec{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}\n.ferr-sec h4{margin:0;font:700 14px \"Barlow Condensed\",sans-serif;text-transform:uppercase}\n.ferr-outro summary{cursor:pointer;font:600 12px \"Barlow Condensed\",sans-serif;text-transform:uppercase;padding:6px 0}\n.ferr-ativos{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}\n.ferr-ativos li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;padding:4px 8px;border:1px solid var(--rule);border-radius:6px;background:#fff}\n.ferr-ativos li.conc{border-color:#1f5f8b}\n.ferr-tag{font:600 11px \"Barlow Condensed\",sans-serif;text-transform:uppercase;color:#fff;background:#1f5f8b;border-radius:4px;padding:1px 5px}\n.ferr-mini{display:inline-block;width:80px;height:6px;background:#e4e4e0;border-radius:4px;overflow:hidden}\n.ferr-mini i{display:block;height:100%;background:#1f5f8b}\n.ferr-x{margin-left:auto;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--ink);padding:0 4px}\n.ferr-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}\n.ferr-card{border:1.5px solid var(--ink);border-radius:8px;padding:8px 10px;background:#fff;font-size:14px;display:grid;gap:4px}\n.ferr-card.caida{opacity:.6}\n.ferr-card-h{display:flex;align-items:center;gap:6px}\n.ferr-card .ferr-bar{width:100%}\n.ferr-card input{font:15px \"Barlow\",sans-serif;padding:3px 6px;border:1.5px solid var(--ink);border-radius:6px}\n.ferr-conc{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:4px}\n";
   document.head.appendChild(estilo);
+
+  const paraRodadas = d => (d.r || 0) + (d.min || 0) * 10 + (d.h || 0) * 600;
+  const durTxt = r => {
+    if (r >= 600) { const h = Math.floor(r / 600), m = Math.round((r % 600) / 10); return h + " h" + (m ? " " + m + " min" : ""); }
+    if (r >= 10 && r % 10 === 0) return (r / 10) + " min";
+    if (r >= 10) return Math.floor(r / 10) + " min " + (r % 10) + " rod.";
+    return r + (r === 1 ? " rodada" : " rodadas");
+  };
 
   // ---------- Painel ----------
   const box = document.createElement("section");
@@ -51,6 +59,45 @@
     <p class="ferr-msg" id="ferrMsg" aria-live="polite"></p>
     <div class="ferr-row">
       <span class="ferr-slots" id="ferrSlots"></span>
+    </div>
+    <div class="ferr-sec">
+      <h4>Efeitos ativos e Concentração</h4>
+      <div class="ferr-row">
+        <label class="ferr-num">Efeito <select id="efPre"><option value="">escolher…</option>${(P.efeitosPreset || []).map((e, i) => `<option value="${i}">${esc(e.nome)} (${durTxt(paraRodadas(e.dur))}${e.conc ? ", Concentração" : ""})</option>`).join("")}</select></label>
+        <button type="button" class="ferr-b" id="efAdd">Ativar</button>
+        <details class="ferr-outro"><summary>Outro efeito</summary>
+          <div class="ferr-row">
+            <label class="ferr-num">Nome <input type="text" id="efNome" style="width:160px"></label>
+            <label class="ferr-num">Duração <input type="number" min="1" id="efN" value="1" style="width:70px"></label>
+            <label class="ferr-num">Unidade <select id="efU"><option value="r">rodadas</option><option value="min" selected>minutos</option><option value="h">horas</option></select></label>
+            <label class="ferr-tog"><input type="checkbox" id="efC"> Concentração</label>
+            <button type="button" class="ferr-b" id="efAdd2">Adicionar</button>
+          </div>
+        </details>
+      </div>
+      <div class="ferr-row">
+        <button type="button" class="ferr-b" data-passa="1">Próxima rodada</button>
+        <button type="button" class="ferr-b" data-passa="10">Passar 1 min</button>
+        <button type="button" class="ferr-b" data-passa="100">Passar 10 min</button>
+        <button type="button" class="ferr-b" data-passa="600">Passar 1 h</button>
+      </div>
+      <ul class="ferr-ativos" id="efLista"></ul>
+    </div>
+    <div class="ferr-sec">
+      <h4>Criaturas invocadas</h4>
+      <div class="ferr-row">
+        <label class="ferr-num">Criatura <select id="crPre"><option value="">escolher…</option>${(P.criaturasPreset || []).map((c, i) => `<option value="${i}">${esc(c.nome)}</option>`).join("")}</select></label>
+        <button type="button" class="ferr-b" id="crAdd">Invocar</button>
+        <details class="ferr-outro"><summary>Outra criatura</summary>
+          <div class="ferr-row">
+            <label class="ferr-num">Nome <input type="text" id="crNome" style="width:160px"></label>
+            <label class="ferr-num">CA <input type="number" id="crCa" value="10" style="width:60px"></label>
+            <label class="ferr-num">PV <input type="number" id="crPv" value="10" style="width:70px"></label>
+            <button type="button" class="ferr-b" id="crAdd2">Adicionar</button>
+          </div>
+        </details>
+      </div>
+      <div class="ferr-cards" id="crLista"></div>
     </div>
     <div class="ferr-row">
       <button type="button" class="ferr-b" id="ferrCurto">Descanso Curto</button>
@@ -107,7 +154,7 @@
       const cd = Math.min(30, Math.max(10, Math.floor(v / 2)));
       txt += ` <span class="ferr-note">Se estiver concentrado: salvaguarda de Constituição CD ${cd} (bônus ${P.concentracao.bonus >= 0 ? "+" : ""}${P.concentracao.bonus}${P.concentracao.vantagem ? ", com Vantagem pelo " + esc(P.concentracao.vantagem) : ""}).</span>`;
     }
-    msg(txt); pintarPv();
+    msg(txt); pintarPv(); posDano(v, novo);
   });
 
   $("ferrCura").addEventListener("click", () => {
@@ -249,6 +296,7 @@
       }
       const f = usosForma();
       if (f.length) { f[0].click(); out.push("Forma Selvagem: 1 uso de volta."); }
+      const fimEf = passar(600); if (fimEf) out.push(fimEf);
       salvar(); pintarEspacos(); pintarPv(); rest.hidden = true;
       msg("<b>Descanso Curto feito.</b> " + (out.join(" ") || "Nada a recuperar."));
     };
@@ -266,14 +314,133 @@
       guardarHist();
       gravar("hpc", P.pvMax); gravar("hpt", 0); gravar("hdu", 0);
       st.usados = P.espacos.map(() => 0); st.mortes = { s: 0, f: 0 }; st.recNatUsada = false;
+      st.ativos.forEach(a => ligar(a, false)); st.ativos = []; st.criaturas = [];
       usosForma().forEach(x => x.click());
       const ex = document.getElementById("exhm"), exv = document.getElementById("exhv");
       let exTxt = "";
       if (ex && exv && +exv.textContent > 0) { ex.click(); exTxt = ` Exaustão agora ${exv.textContent}.`; }
       salvar(); pintarEspacos(); pintarMortes(); pintarPv(); rest.hidden = true;
-      msg(`<b>Descanso Longo feito.</b> PV ${P.pvMax}/${P.pvMax}, Dados de Vida, espaços e Forma Selvagem completos.${exTxt}`);
+      pintarAtivos(); pintarCriaturas();
+      msg(`<b>Descanso Longo feito.</b> PV ${P.pvMax}/${P.pvMax}, Dados de Vida, espaços e Forma Selvagem completos. Efeitos e criaturas invocadas terminaram.${exTxt}`);
     };
   });
 
-  pintarPv(); pintarEspacos(); pintarMortes();
+  // ---------- Efeitos ativos e Concentração ----------
+  const concAtivo = () => st.ativos.find(a => a.conc);
+  function ligar(a, on) { if (a.liga) { st.efeitos[a.liga] = on; const c = box.querySelector('[data-ef="' + a.liga + '"]'); if (c) c.checked = on; } }
+  function encerrar(idx, motivo) {
+    const a = st.ativos[idx]; if (!a) return "";
+    st.ativos.splice(idx, 1); ligar(a, false);
+    let extra = "";
+    const ligadas = st.criaturas.filter(c => c.efeito && c.efeito === a.nome);
+    if (ligadas.length) { st.criaturas = st.criaturas.filter(c => !(c.efeito && c.efeito === a.nome)); extra = " " + ligadas.map(c => c.nome).join(", ") + " desapareceu."; }
+    salvar(); pintarAtivos(); pintarCriaturas();
+    return `${a.nome} terminou${motivo ? " (" + motivo + ")" : ""}.${extra}`;
+  }
+  function ativar(nome, r, conc, liga) {
+    let aviso = "";
+    if (conc) { const i = st.ativos.findIndex(a => a.conc); if (i >= 0) aviso = " " + encerrar(i, "só dá para manter uma Concentração"); }
+    const i2 = st.ativos.findIndex(a => a.nome === nome); if (i2 >= 0) st.ativos.splice(i2, 1);
+    st.ativos.push({ nome, resta: r, total: r, conc, liga: liga || "" });
+    ligar({ liga }, true); salvar(); pintarAtivos();
+    return `${nome} ativado por ${durTxt(r)}${conc ? ", com Concentração" : ""}.${aviso}`;
+  }
+  function pintarAtivos() {
+    const ul = $("efLista");
+    if (!st.ativos.length) { ul.innerHTML = '<li class="ferr-note">Nenhum efeito ativo.</li>'; return; }
+    ul.innerHTML = st.ativos.map((a, i) => `<li${a.conc ? ' class="conc"' : ""}><b>${esc(a.nome)}</b>${a.conc ? ' <span class="ferr-tag">Concentração</span>' : ""} — resta ${durTxt(a.resta)}
+      <span class="ferr-mini"><i style="width:${Math.max(0, Math.min(100, a.resta / a.total * 100))}%"></i></span>
+      <button type="button" class="ferr-x" data-fim="${i}" aria-label="Encerrar ${esc(a.nome)}">×</button></li>`).join("");
+  }
+  function passar(r) {
+    const fim = [];
+    st.ativos.forEach(a => { a.resta -= r; });
+    for (let i = st.ativos.length - 1; i >= 0; i--) if (st.ativos[i].resta <= 0) fim.push(encerrar(i, "a duração acabou"));
+    salvar(); pintarAtivos();
+    return fim.reverse().join(" ");
+  }
+  $("efAdd").addEventListener("click", () => {
+    const e = (P.efeitosPreset || [])[+$("efPre").value]; if (!e || $("efPre").value === "") { msg("Escolha um efeito na lista."); return; }
+    msg(ativar(e.nome, paraRodadas(e.dur), !!e.conc, e.liga));
+  });
+  $("efAdd2").addEventListener("click", () => {
+    const nome = $("efNome").value.trim(), n = parseInt($("efN").value, 10);
+    if (!nome || !(n > 0)) { msg("Digite o nome e a duração do efeito."); return; }
+    msg(ativar(nome, paraRodadas({ [$("efU").value]: n }), $("efC").checked, ""));
+    $("efNome").value = "";
+  });
+  box.querySelectorAll("[data-passa]").forEach(b => b.addEventListener("click", () => {
+    const r = +b.dataset.passa, t = passar(r);
+    msg(`Passou ${durTxt(r)}.${t ? " " + t : ""}`);
+  }));
+  $("efLista").addEventListener("click", e => { const b = e.target.closest("[data-fim]"); if (b) msg(encerrar(+b.dataset.fim, "encerrado")); });
+  function posDano(v, novo) {
+    const c = concAtivo(); if (!c) return;
+    if (novo === 0) { $("ferrMsg").insertAdjacentHTML("beforeend", " " + encerrar(st.ativos.indexOf(c), "caiu a 0 PV e perdeu a Concentração")); return; }
+    if (v <= 0) return;
+    $("ferrMsg").insertAdjacentHTML("beforeend", ` <span class="ferr-conc">Concentração em <b>${esc(c.nome)}</b>: <button type="button" class="ferr-b good" data-cc="1">Passou no teste</button> <button type="button" class="ferr-b bad" data-cc="0">Falhou</button></span>`);
+  }
+  $("ferrMsg").addEventListener("click", e => {
+    const b = e.target.closest("[data-cc]"); if (!b) return;
+    const c = concAtivo();
+    if (b.dataset.cc === "1") msg(c ? `Manteve a Concentração em ${esc(c.nome)}.` : "Manteve a Concentração.");
+    else msg(c ? encerrar(st.ativos.indexOf(c), "perdeu a Concentração") : "Nenhuma Concentração ativa.");
+  });
+  const INCAP = ["incapacitado", "atordoado", "paralisado", "petrificado", "inconsciente"];
+  function checarIncap() {
+    try {
+      const c = JSON.parse(localStorage.getItem(P.chaveCondicoes) || "null");
+      if (c && c.on && INCAP.some(k => c.on[k]) && concAtivo()) msg(encerrar(st.ativos.indexOf(concAtivo()), "ficou Incapacitado e perdeu a Concentração"));
+    } catch (e) {}
+  }
+  const cp = document.getElementById("condpick"); if (cp) cp.addEventListener("click", () => setTimeout(checarIncap, 0));
+
+  // ---------- Criaturas invocadas ----------
+  function invocar(c) {
+    st.criaturas.push({ nome: c.nome, ca: c.ca, pvMax: c.pv, pv: c.pv, notas: c.notas || "", someNoLongo: !!c.someNoLongo, efeito: c.efeito || "" });
+    let extra = "";
+    if (c.efeito && !st.ativos.some(a => a.nome === c.efeito)) {
+      const e = (P.efeitosPreset || []).find(x => x.nome === c.efeito);
+      if (e) extra = " " + ativar(e.nome, paraRodadas(e.dur), !!e.conc, e.liga);
+    }
+    salvar(); pintarCriaturas();
+    return `${c.nome} invocado.${extra}`;
+  }
+  function pintarCriaturas() {
+    const el = $("crLista");
+    if (!st.criaturas.length) { el.innerHTML = '<p class="ferr-note">Nenhuma criatura invocada.</p>'; return; }
+    el.innerHTML = st.criaturas.map((c, i) => {
+      const pct = Math.max(0, Math.min(100, c.pv / c.pvMax * 100));
+      return `<div class="ferr-card${c.pv <= 0 ? " caida" : ""}">
+        <div class="ferr-card-h"><b>${esc(c.nome)}</b><button type="button" class="ferr-x" data-crx="${i}" aria-label="Remover ${esc(c.nome)}">×</button></div>
+        <div>CA <b>${c.ca}</b> · PV <b>${c.pv}</b> / ${c.pvMax}</div>
+        <span class="ferr-bar"><i style="width:${pct}%" class="${pct <= 25 ? "low" : pct <= 50 ? "mid" : ""}"></i></span>
+        <div class="ferr-row"><input type="number" min="0" data-crv="${i}" aria-label="Valor para ${esc(c.nome)}" placeholder="0" style="width:70px">
+          <button type="button" class="ferr-b bad" data-crd="${i}">Dano</button><button type="button" class="ferr-b good" data-crc="${i}">Cura</button></div>
+        ${c.notas ? `<p class="ferr-note">${esc(c.notas)}</p>` : ""}
+        ${c.pv <= 0 ? '<p class="bad">Com 0 PV: some (um familiar volta se for chamado de novo).</p>' : ""}
+      </div>`;
+    }).join("");
+  }
+  $("crAdd").addEventListener("click", () => {
+    const c = (P.criaturasPreset || [])[+$("crPre").value]; if (!c || $("crPre").value === "") { msg("Escolha uma criatura na lista."); return; }
+    msg(invocar(c));
+  });
+  $("crAdd2").addEventListener("click", () => {
+    const nome = $("crNome").value.trim(), ca = parseInt($("crCa").value, 10), pv = parseInt($("crPv").value, 10);
+    if (!nome || !(pv > 0)) { msg("Digite o nome e os PV da criatura."); return; }
+    msg(invocar({ nome, ca: isNaN(ca) ? 10 : ca, pv })); $("crNome").value = "";
+  });
+  $("crLista").addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.crx !== undefined) { const c = st.criaturas.splice(+t.dataset.crx, 1)[0]; salvar(); pintarCriaturas(); msg(`${esc(c.nome)} removido.`); return; }
+    const i = t.dataset.crd !== undefined ? +t.dataset.crd : t.dataset.crc !== undefined ? +t.dataset.crc : -1; if (i < 0) return;
+    const c = st.criaturas[i], v = parseInt($("crLista").querySelector(`[data-crv="${i}"]`).value, 10);
+    if (!(v >= 0)) { msg("Digite o valor no cartão da criatura."); return; }
+    if (t.dataset.crd !== undefined) { const a = c.pv; c.pv = Math.max(0, c.pv - v); msg(`${esc(c.nome)}: ${v} de dano, PV ${a} → ${c.pv}.${c.pv === 0 ? " Chegou a 0 PV e some." : ""}`); }
+    else { const a = c.pv; c.pv = Math.min(c.pvMax, c.pv + v); msg(`${esc(c.nome)}: cura de ${v}, PV ${a} → ${c.pv}.`); }
+    salvar(); pintarCriaturas();
+  });
+
+  pintarPv(); pintarEspacos(); pintarMortes(); pintarAtivos(); pintarCriaturas();
 })();

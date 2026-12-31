@@ -5,16 +5,25 @@
   const slug = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   ready(() => {
     // ---------- Índice ----------
-    const hs = Array.from(document.querySelectorAll("h2, h3")).filter(h => !h.closest(".grupo, .toc"));
+    const hs = Array.from(document.querySelectorAll("h2, h3")).filter(h => !h.closest(".grupo, .rpg-indice"));
     if (hs.length) {
       hs.forEach((h, i) => { if (!h.id) h.id = slug(h.textContent) || "secao-" + i; });
       const links = hs.map(h => `<a href="#${h.id}" class="${h.tagName.toLowerCase()}">${h.textContent.replace(/</g, "&lt;")}</a>`).join("");
       const wide = window.matchMedia("(min-width:1100px)").matches;
       const nav = document.createElement(wide ? "nav" : "details");
-      nav.className = "toc"; nav.setAttribute("aria-label", "Índice do diário");
-      nav.innerHTML = wide ? `<b>Índice</b>${links}` : `<summary>Índice</summary>${links}`;
+      nav.className = "rpg-indice"; nav.setAttribute("aria-label", "Índice do diário");
+      nav.innerHTML = wide ? `<div class="ri-cab"><span>Índice</span><button type="button" aria-label="Esconder o índice" title="Esconder o índice">←</button></div>${links}` : `<summary>Índice</summary>${links}`;
       const h1 = document.querySelector("h1");
-      if (wide) document.body.appendChild(nav); else if (h1) h1.insertAdjacentElement("afterend", nav); else document.body.prepend(nav);
+      if (wide) {
+        document.body.appendChild(nav);
+        const abrir = document.createElement("button"); abrir.type = "button"; abrir.className = "ri-abrir"; abrir.textContent = "☰ Índice";
+        document.body.appendChild(abrir);
+        let fechado = false; try { fechado = localStorage.getItem("diario-indice") === "fechado"; } catch (e) {}
+        const aplica = () => { document.body.classList.toggle("ri-fechado", fechado); try { localStorage.setItem("diario-indice", fechado ? "fechado" : "aberto"); } catch (e) {} };
+        nav.querySelector(".ri-cab button").addEventListener("click", () => { fechado = true; aplica(); });
+        abrir.addEventListener("click", () => { fechado = false; aplica(); });
+        aplica();
+      } else if (h1) h1.insertAdjacentElement("afterend", nav); else document.body.prepend(nav);
       const as = Array.from(nav.querySelectorAll("a"));
       if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver(es => {

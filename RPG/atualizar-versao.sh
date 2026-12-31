@@ -6,4 +6,7 @@ V=$(date +%Y%m%d%H%M)
 for f in fichas/*/index.html grimorios/*.html index.html; do
   sed -i -E "s#(src=\"[^\"]*(js|dados)/[a-z-]+\.js)(\?v=[0-9]+)?\"#\1?v=$V\"#g; s#(href=\"[^\"]*css/paginas\.css)(\?v=[0-9]+)?\"#\1?v=$V\"#g" "$f"
 done
+for f in diario/*.md personagens/*/*.md; do
+  sed -i -E "s#((diario|topo)\.(js|css))(\?v=[0-9]+)?\"#\1?v=$V\"#g" "$f"
+done
 echo "Versão $V"

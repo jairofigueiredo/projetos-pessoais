@@ -1,4 +1,4 @@
-<script src="../../js/topo.js" defer></script>
+<script src="../../js/topo.js?v=202612311449" defer></script>
 # Forma Selvagem do Ebenus
 
 Personagem de Jairo.

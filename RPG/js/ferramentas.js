@@ -523,7 +523,7 @@
     salvar(); pintarCriaturas();
   });
 
-  // ---------- Recursos por Descanso Longo (Sopro Dracônico etc.) ----------
+  // ---------- Recursos por Descanso Longo (Ataque de Sopro etc.) ----------
   if (!st.recursos) st.recursos = {};
   const recs = P.recursos || [];
   function pintarRecursos() {

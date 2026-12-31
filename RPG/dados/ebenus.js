@@ -38,7 +38,7 @@ window.PERSONAGEM = {
   cdTxt: "15 (16 com a Foice Lunar)",
   criaturasPreset: [],
   recursos: [
-    { id: "sopro", nome: "Sopro Dracônico", max: 3, marcador: "Sopro" },
+    { id: "sopro", nome: "Ataque de Sopro", max: 3, marcador: "Sopro" },
     { id: "voo", nome: "Voo Dracônico", max: 1, marcador: "Voo Dracônico" }
   ],
   lembretesCurto: [
@@ -48,7 +48,7 @@ window.PERSONAGEM = {
   lembretesLongo: [
     "Troque as magias preparadas e escolha o Terreno do Círculo da Terra.",
     "A coruja familiar some: chame de novo com Companheiro Selvagem.",
-    "Sopro Dracônico e Voo Dracônico voltam.",
+    "Ataque de Sopro e Voo Dracônico voltam.",
     "Chifre do Tarrasque: role 1d20 para a recarga (CD 20).",
     "Pérola do Poder volta ao amanhecer."
   ]

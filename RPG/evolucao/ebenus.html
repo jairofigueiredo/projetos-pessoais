@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evolução de Ebenus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/paginas.css?v=202612312058">
+<link rel="stylesheet" href="../css/evolucao.css?v=202612312058">
+</head>
+<body>
+<div class="wrap wide"><main class="folha">
+  <p class="nav"><a href="../">RPG</a> · <a href="../fichas/ebenus/">Ficha de Ebenus</a> · <a href="../compras/ebenus.html">Compras e itens mágicos</a></p>
+  <h1>Evolução de Ebenus</h1>
+  <p class="lead">Druida do Círculo da Terra, nível 7. Aqui estão todos os níveis até o 20: o que chega sozinho, cada decisão que você vai tomar, as opções com a análise para o Ebenus, e a projeção dos números com o caminho que você montar. As escolhas ficam salvas neste navegador.</p>
+
+  <section class="ev-box">
+    <h2>O seu caminho</h2>
+    <div id="evCaminho" class="ev-caminho"></div>
+    <div class="ev-acoes">
+      <button type="button" class="gb" id="evSugestao">Voltar ao caminho sugerido</button>
+      <button type="button" class="gb" id="evLimpar">Apagar minhas escolhas</button>
+    </div>
+  </section>
+
+  <section class="ev-box">
+    <h2>Projeção dos números</h2>
+    <p class="nota">Calculada com as escolhas abaixo. CD e ataque entre parênteses: empunhando a Foice Lunar (+1). PV com a média do dado (5 + Constituição) ou o valor que você rolar.</p>
+    <div class="ev-scroll"><table class="ev-proj" id="evProj"></table></div>
+  </section>
+
+  <details class="ev-box ev-info">
+    <summary><h2>O que dá para refazer depois</h2></summary>
+    <ul>
+      <li><b>Magias preparadas:</b> troca qualquer uma a cada descanso longo. As listas por círculo abaixo são só um plano.</li>
+      <li><b>Terreno do Círculo da Terra:</b> escolhe a cada descanso longo (Polar, Árido, Temperado ou Tropical), e isso muda as magias de círculo e, a partir do nível 10, a Resistência da Proteção Natural.</li>
+      <li><b>Formas da Forma Selvagem:</b> troca uma forma conhecida a cada descanso longo.</li>
+      <li><b>Truques:</b> a cada nível de Druida, pode trocar um truque por outro da lista.</li>
+      <li><b>Talentos e atributos:</b> são permanentes. Só mudam se o mestre deixar refazer.</li>
+    </ul>
+  </details>
+
+  <div id="evNiveis"></div>
+  <p class="nota">Fontes: Livro do Jogador 2024 (Druida, Círculo da Terra, Talentos) e Livro dos Monstros 2024 (feras). Você nunca pode pegar o mesmo talento duas vezes, a não ser que ele diga que é repetível.</p>
+</main></div>
+<script src="../dados/evolucao-ebenus.js?v=202612312058"></script>
+<script src="../js/topo.js?v=202612312058"></script>
+<script src="../js/evolucao.js?v=202612312058"></script>
+</body>
+</html>

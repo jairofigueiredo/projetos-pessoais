@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compras e itens mágicos de Ebenus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/paginas.css?v=202612312058">
+<link rel="stylesheet" href="../css/evolucao.css?v=202612312058">
+<link rel="stylesheet" href="../css/compras.css?v=202612312058">
+</head>
+<body>
+<div class="wrap wide"><main class="folha">
+  <p class="nav"><a href="../">RPG</a> · <a href="../fichas/ebenus/">Ficha de Ebenus</a> · <a href="../evolucao/ebenus.html">Evolução</a></p>
+  <h1>Compras e itens mágicos de Ebenus</h1>
+  <p class="lead">Tudo o que vale a pena desejar daqui em diante: equipamento comum, componentes e itens mágicos do Livro do Mestre, com preço, sintonização e uma nota de 1 a 5 para o jeito como o Ebenus joga. Marque o que você quer e acompanhe quanto falta.</p>
+
+  <section class="ev-box cp-topo">
+    <label class="cp-ouro">Ouro do Ebenus <input type="number" id="cpOuro" min="0" step="1"> PO</label>
+    <div class="cp-sint" id="cpSint"></div>
+  </section>
+
+  <section class="ev-box">
+    <h2>Lista de desejos</h2>
+    <div id="cpDesejos"></div>
+  </section>
+
+  <section class="ev-box">
+    <h2>Por onde começar</h2>
+    <div class="cp-metas" id="cpMetas"></div>
+  </section>
+
+  <section class="ev-box">
+    <h2>Compras comuns e componentes</h2>
+    <div id="cpComuns"></div>
+  </section>
+
+  <section class="ev-box">
+    <h2>Itens mágicos</h2>
+    <div class="filtros">
+      <label class="campo">Buscar <input type="search" id="fQ" placeholder="nome ou efeito"></label>
+      <label class="campo">Categoria <select id="fCat"><option value="">Todas</option></select></label>
+      <label class="campo">Raridade <select id="fRar"><option value="">Todas</option></select></label>
+      <label class="campo">Ordenar <select id="fOrd"><option value="nota">Melhores para o Ebenus</option><option value="preco">Mais baratos</option><option value="nome">Nome</option></select></label>
+      <label><input type="checkbox" id="fSemSint"> Sem sintonização</label>
+      <label><input type="checkbox" id="fCabe"> Cabe no meu ouro</label>
+    </div>
+    <div class="cp-grade" id="cpItens"></div>
+  </section>
+
+  <details class="ev-box ev-info">
+    <summary><h2>Regras que importam na hora de comprar</h2></summary>
+    <ul>
+      <li><b>Preço por raridade</b> (Livro do Mestre, capítulo de itens mágicos): Comum 100 PO, Incomum 400, Raro 4.000, Muito raro 40.000, Lendário 200.000. Poções e outros consumíveis valem metade. Arma ou armadura mágica soma o preço do item comum.</li>
+      <li><b>À venda?</b> Itens mágicos não ficam numa vitrine: o mestre decide se aparecem, e o vendedor pode pedir um serviço em vez de ouro. O livro também sugere que os jogadores mantenham uma lista de desejos para o mestre consultar.</li>
+      <li><b>Sintonização:</b> no máximo 3 itens. Hoje o Ebenus está cheio (Foice Lunar, Pérola do Poder e Chifre do Tarrasque), então itens com sintonização exigem largar um deles.</li>
+      <li><b>Fabricar poções:</b> com o Kit de Herbalismo, uma Poção de Cura custa 25 PO de material e 1 dia de trabalho, e vale 50 PO. Antitoxina também dá para fabricar.</li>
+      <li><b>Criar itens mágicos</b> (Livro do Mestre, mesmo capítulo): exige proficiência em Arcanismo, a ferramenta certa (poções: Kit de Herbalismo ou Suprimentos de Alquimista) e metade do preço em material. O Ebenus ainda não tem Arcanismo; o talento Especialista em Perícia resolve.</li>
+    </ul>
+  </details>
+</main></div>
+<script src="../dados/itens-magicos.js?v=202612312058"></script>
+<script src="../js/topo.js?v=202612312058"></script>
+<script src="../js/compras.js?v=202612312058"></script>
+</body>
+</html>

@@ -191,6 +191,10 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .recgems .gem{display:inline-block;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:2px solid #7a1f12;background:#fff;cursor:pointer}
 .recgems .gem.on{background:radial-gradient(circle at 35% 35%,#ff9a6b,#b3200e 70%)}
 .recgems .gem:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.doll{grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:22px}
+.fig{max-width:540px}
+.fig img.figimg{border:0;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);filter:sepia(.12) saturate(.95)}
+@media(max-width:760px){.doll{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px}}
 </style>
 
 <div class="wrap">

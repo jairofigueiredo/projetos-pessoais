@@ -2,6 +2,11 @@
 
 Notas de Jairo.
 
+<figure class="mapa">
+  <a href="../img/campanha/mapa-eldravar.jpg"><img src="../img/campanha/mapa-eldravar.jpg" alt="Mapa de Eldravar, Os Oito Tronos, com os reinos Khar-Dun, Sylvaran, Aurelith, Aerion, Veyra, Valorian, Nhal'Zar, Orthen e o Grande Deserto" style="width:100%;height:auto;border-radius:8px"></a>
+  <figcaption>Mapa de Eldravar. Toque para abrir em tamanho grande.</figcaption>
+</figure>
+
 ## Onde a história está agora
 
 O grupo está em **Aurindor**, a capital do **Império Humano de Valorian**, no leste de Eldravar. Lá, na última sessão, o mestre de Turin convenceu o grupo a abandonar a missão de matar o Lorde Kassian, dizendo que todos morreriam se seguissem em frente.
@@ -11,6 +16,41 @@ O casco de tartaruga do sonho de Ebenus já foi encontrado: é **Koppa Kabana**,
 Este apêndice parte das suas notas. O resumo do vídeo da sessão entra mais abaixo, quando eu tiver a transcrição.
 
 ## O grupo
+
+<style>
+.grupo{position:relative;margin:12px 0 4px}
+.grupo>img{display:block;width:100%;height:auto;border-radius:8px}
+.gp{position:absolute;transform:translate(-50%,-50%);width:9%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.7);background:rgba(0,0,0,.08);cursor:pointer;padding:0}
+.gp:hover,.gp:focus{border-style:solid;border-color:#fff;background:rgba(255,255,255,.12);outline:none}
+.gpc{display:none;position:absolute;left:50%;bottom:110%;transform:translateX(-50%);width:230px;background:#f3f3f1;color:#1d1f21;border:2px solid #1d1f21;border-radius:10px;padding:8px;text-align:left;font:14px/1.35 Barlow,system-ui,sans-serif;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.gpc img{display:block;width:100%;max-height:190px;object-fit:cover;object-position:top;border-radius:6px;margin-bottom:6px}
+.gpc b{display:block;font-size:17px}.gpc i{display:block;font-size:13px;color:#55595d;margin-bottom:4px}
+.gp:hover .gpc,.gp:focus .gpc{display:block}
+.gp[style*="left:17%"] .gpc{left:0;transform:none}
+.gp[style*="left:87%"] .gpc,.gp[style*="left:74%"] .gpc{left:auto;right:0;transform:none}
+</style>
+<div class="grupo">
+  <img src="../img/campanha/grupo.jpg" alt="O grupo acampado em volta da fogueira: Maug, Gustav, Turin, Tharok, Rousef e Ebenus">
+  <button type="button" class="gp" style="left:17%;top:40%" aria-label="Maug">
+    <span class="gpc"><img src="../img/personagens/maug.jpg" alt="Maug"><b>Maug</b><i>Humano · Bárbaro</i><span>Licantropo. Usa magias que recebeu das cartas do baralho mágico. Ao matar alguém, ganha um teste adicional contra a morte.</span></span>
+  </button>
+  <button type="button" class="gp" style="left:37%;top:48%" aria-label="Gustav">
+    <span class="gpc"><img src="../img/personagens/gustav.jpg" alt="Gustav"><b>Gustav</b><i>Humano · Bárbaro</i><span>Tentou matar o Ebenus quando estava possuído pela fada. Carrega 3 dos 5 fragmentos da espada que mata deuses.</span></span>
+  </button>
+  <button type="button" class="gp" style="left:48%;top:47%" aria-label="Turin">
+    <span class="gpc"><img src="../img/personagens/turin.jpg" alt="Turin"><b>Turin</b><i>Tiferina · Ladina</i><span>Chama de mestre o pai do Rousef. Foi ela quem tirou as cartas do baralho para cada um do grupo.</span></span>
+  </button>
+  <button type="button" class="gp" style="left:60%;top:46%" aria-label="Tharok">
+    <span class="gpc"><img src="../img/personagens/tharok-token.png" alt="Tharok"><b>Tharok</b><i>Servo do Gustav</i><span>Chegou ao grupo pela carta do Gustav. Morreu na tumba necrótica e voltou com o Revivificar do Ebenus.</span></span>
+  </button>
+  <button type="button" class="gp" style="left:74%;top:68%" aria-label="Rousef">
+    <span class="gpc"><img src="../img/personagens/rousef.jpg" alt="Rousef"><b>Rousef</b><i>Elfo · Caçador</i><span>Filho do mestre da Turin. A mãe dele foi uma das primeiras vítimas da doença. Ganhou o elmo de dragão pela carta.</span></span>
+  </button>
+  <button type="button" class="gp" style="left:87%;top:43%" aria-label="Ebenus">
+    <span class="gpc"><img src="../img/personagens/ebenus.jpg" alt="Ebenus"><b>Ebenus</b><i>Draconato de Prata · Druida do Círculo da Terra</i><span>Curandeiro e controle do grupo, devoto de Bahamut. Chegou no nível 5, guiado pelo sonho do casco.</span></span>
+  </button>
+</div>
+<p><em>Passe o mouse (ou toque) em cada personagem para ver quem é.</em></p>
 
 | Personagem | Espécie | Classe e papel | O que importa saber |
 | --- | --- | --- | --- |

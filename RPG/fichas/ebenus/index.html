@@ -177,6 +177,10 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .condout .rules li{margin:3px 0}
 .condout .dead{font-size:16px;font-weight:700;color:#7a1f12}
 @media(max-width:760px){.condout th{width:120px}.condout .sv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.idbox{display:flex;gap:12px;align-items:center}.idbox .tok{width:92px;height:92px;flex:none;object-fit:contain}.idbox .idgrid{flex:1;min-width:0}
+.fig img.figimg{display:block;width:100%;height:auto;border-radius:10px;border:2px solid var(--frame)}
+.tools2{margin:4px 0 0}
+@media(max-width:560px){.idbox .tok{width:64px;height:64px}}
 </style>
 
 <div class="wrap">
@@ -202,6 +206,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="page" aria-label="Página 1">
   <div class="head">
     <div class="b idbox">
+      <img class="tok" src="../../img/personagens/ebenus-token.png" alt="Token de Ebenus">
       <div class="idgrid">
         <div class="full"><div class="w name">Ebenus</div><span class="l">Nome do personagem</span></div>
         <div><div class="w">Eremita</div><span class="l">Antecedente</span></div>
@@ -380,20 +385,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     <p class="dollnote">Clique numa posição do corpo para ver o que está ali e o que cada item faz. No 5.5 não existe regra de espaços no corpo como no 3.5: os limites reais são 3 itens sintonizados, uma armadura vestida, um escudo e o que as mãos conseguem segurar. As posições abaixo servem para organizar.</p>
     <div class="doll">
       <div class="fig">
-        <svg viewBox="0 0 300 520" aria-hidden="true" focusable="false">
-          <g fill="#cfd2d6" stroke="#6b7075" stroke-width="3" stroke-linejoin="round">
-                                    <ellipse cx="150" cy="50" rx="34" ry="38"/>
-            <path d="M136 86 L164 86 L168 106 L132 106 Z"/>
-            <path d="M104 108 C120 100 180 100 196 108 C214 118 216 150 210 196 C206 230 200 252 196 262 L104 262 C100 252 94 230 90 196 C84 150 86 118 104 108 Z"/>
-            <path d="M100 114 C78 120 66 150 60 196 C56 226 50 250 46 270 L66 274 C72 252 82 226 88 200 C92 180 96 160 100 150 Z"/>
-            <path d="M200 114 C222 120 234 150 240 196 C244 226 250 250 254 270 L234 274 C228 252 218 226 212 200 C208 180 204 160 200 150 Z"/>
-            <circle cx="56" cy="284" r="15"/><circle cx="244" cy="284" r="15"/>
-            <path d="M104 262 L196 262 L200 300 L104 300 Z"/>
-            <path d="M106 300 L148 300 L144 410 L140 470 L112 470 L110 410 Z"/>
-            <path d="M152 300 L196 300 L190 410 L188 470 L160 470 L156 410 Z"/>
-            <path d="M106 470 L144 470 L148 492 L98 492 Z M156 470 L194 470 L202 492 L152 492 Z"/>
-          </g>
-                  </svg>
+        <img class="figimg" src="../../img/personagens/ebenus.jpg" alt="Ebenus de corpo inteiro">
         <div id="slots"></div>
       </div>
       <div class="dpanel" id="dpanel" aria-live="polite"></div>
@@ -516,14 +508,14 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     foice:{n:"Foice",k:"Arma simples, Leve",b:["Ataque +3, dano 1d4 cortante.","Reserva, caso a Foice Lunar fique para trás."]}
   };
   const S=[
-    {id:"cab",n:"Cabeça",x:50,y:5,it:[],e:"Nada aqui. Espaço livre para um elmo, uma tiara ou um chapéu mágico."},
-    {id:"pes",n:"Pescoço",x:50,y:18,it:["perola"]},
-    {id:"cos",n:"Costas",x:83,y:23,it:["bordao","mochila"]},
-    {id:"tro",n:"Tronco",x:50,y:33,it:["couro","roupas"]},
-    {id:"mp",n:"Mão principal",x:15,y:47,it:["foicel"]},
-    {id:"cin",n:"Cintura",x:50,y:53,it:["chifre","bolsa","kitcur","herb","alq","foice"]},
-    {id:"mi",n:"Mão inábil",x:85,y:47,it:["escudo"]},
-    {id:"pe",n:"Pés",x:50,y:96,it:[],e:"Botas comuns. Espaço livre para botas mágicas."}
+    {id:"cab",n:"Cabeça",x:48,y:24,it:[],e:"Nada aqui. Espaço livre para um elmo, uma tiara ou um chapéu mágico."},
+    {id:"pes",n:"Pescoço",x:52,y:35,it:["perola"]},
+    {id:"cos",n:"Costas",x:80,y:15,it:["bordao","mochila"]},
+    {id:"tro",n:"Tronco",x:52,y:46,it:["couro","roupas"]},
+    {id:"mp",n:"Mão principal",x:19,y:53,it:["foicel"]},
+    {id:"cin",n:"Cintura",x:52,y:61,it:["chifre","bolsa","kitcur","herb","alq","foice"]},
+    {id:"mi",n:"Mão inábil",x:80,y:50,it:["escudo"]},
+    {id:"pe",n:"Pés",x:50,y:93,it:[],e:"Botas comuns. Espaço livre para botas mágicas."}
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const CK="ficha-ebenus-cargas";let ch={};try{ch=JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){ch={}}
@@ -551,7 +543,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   show(cur);
 }
 </script>
-<script src="../../dados/grimorio-ebenus.js?v=202612311233"></script>
+<script src="../../dados/grimorio-ebenus.js?v=202612311301"></script>
 <script>
 {
   const S=[
@@ -831,8 +823,15 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="ebenus"</script>
-<script src="../../js/estado.js?v=202612311233"></script>
-<script src="../../dados/ebenus.js?v=202612311233"></script>
-<script src="../../js/ferramentas.js?v=202612311233"></script>
+<script src="../../js/estado.js?v=202612311301"></script>
+<script src="../../dados/ebenus.js?v=202612311301"></script>
+<script src="../../js/ferramentas.js?v=202612311301"></script>
+<script>
+// Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
+(function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
+const w=document.createElement("div");w.className="tools2";pg[1].parentNode.insertBefore(w,pg[1]);
+["formbar","condbar"].forEach(id=>{const e=document.getElementById(id);if(e)w.appendChild(e)});
+[".ferr",".est"].forEach(q=>{const e=document.querySelector(q);if(e)w.appendChild(e)});})();
+</script>
 </body>
 </html>

@@ -18,7 +18,7 @@ window.INVOCACOES = function (P) {
   return [
     {
       id: "fera", magia: "Invocar Fera", circ: 2, dur: { h: 1 }, conc: true,
-      cabe: "Ação · 27 m · Concentração, até 1 hora · M: pluma, tufo de pelo e rabo de peixe numa bolota dourada (200 PO)",
+      cabe: "Ação · 27 m · Concentração, até 1 hora · M: pluma, tufo de pelo e rabo de peixe numa bolota dourada (200 PO); não é gasto: compra uma vez e reutiliza sempre",
       formas: [["terra", "Terra (lobo)"], ["ar", "Ar (falcão)"], ["agua", "Água (tubarão)"]],
       gerar(c, f) {
         const pv = (f === "ar" ? 20 : 30) + 5 * (c - 2);
@@ -41,7 +41,7 @@ window.INVOCACOES = function (P) {
     },
     {
       id: "feerico", magia: "Convocar Feérico", circ: 3, dur: { h: 1 }, conc: true,
-      cabe: "Ação · 27 m · Concentração, até 1 hora · M: flor dourada (300 PO)",
+      cabe: "Ação · 27 m · Concentração, até 1 hora · M: flor dourada (300 PO); não é gasto: compra uma vez e reutiliza sempre",
       formas: [["alegre", "Alegre"], ["enfurecido", "Enfurecido"], ["malandro", "Malandro"]],
       gerar(c, f) {
         const humor = {
@@ -63,7 +63,7 @@ window.INVOCACOES = function (P) {
     },
     {
       id: "elemental", magia: "Convocar Elemental", circ: 4, dur: { h: 1 }, conc: true,
-      cabe: "Ação · 27 m · Concentração, até 1 hora · M: ar, pedra, cinzas e água num frasco com ouro (400 PO)",
+      cabe: "Ação · 27 m · Concentração, até 1 hora · M: ar, pedra, cinzas e água num frasco com ouro (400 PO); não é gasto: compra uma vez e reutiliza sempre",
       formas: [["terra", "Terra"], ["ar", "Ar"], ["agua", "Água"], ["fogo", "Fogo"]],
       gerar(c, f) {
         const N = { terra: "Terra", ar: "Ar", agua: "Água", fogo: "Fogo" }[f];

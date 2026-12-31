@@ -125,3 +125,29 @@ a.topo-menu,.topo-menu,#topoMenu{background:var(--paper) !important;color:#3a271
 #spells .free{white-space:normal;font-size:12px;line-height:1.1;display:inline-block}
 .p2body thead th{font-size:11px}
 #spells td:nth-child(4){white-space:normal;min-width:64px}
+
+/* A figura não acompanha mais a rolagem (não cobre os ícones) */
+.figcol .fig{position:relative;top:auto}
+
+/* Troca entre pôster e imagem na masmorra */
+.figsw{display:flex;justify-content:center;gap:0;margin:0 auto 10px;width:max-content;border:1.5px solid var(--frame);border-radius:4px;overflow:hidden}
+.figsw button{border:0;background:var(--card);color:var(--ink);font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:5px 14px;cursor:pointer;min-height:32px}
+.figsw button[aria-pressed="true"]{background:#4b3420;color:var(--paper)}
+.fig.poster{padding:0}
+.fig.poster img.figimg{-webkit-mask-image:none;mask-image:none;filter:none;box-shadow:0 2px 12px rgba(60,35,10,.35)}
+.fig.poster .slot{width:9%;border-color:rgba(110,79,51,.8);background:rgba(110,79,51,.08);box-shadow:none}
+.fig.poster .slot:hover,.fig.poster .slot:focus-visible{border-style:solid;border-color:#b7862a;background:rgba(183,134,42,.15)}
+.fig.poster .slot[aria-pressed="true"]{border-style:solid;border-color:#b7862a;background:rgba(183,134,42,.18)}
+.pxtra{display:none}
+.fig.poster .pxtra{display:block}
+.peq{position:absolute;left:73.4%;width:19.4%;height:5.6%;padding:0;border:2px dashed transparent;border-radius:4px;background:none;cursor:pointer}
+.peq:hover,.peq:focus-visible{border-color:rgba(110,79,51,.8);background:rgba(255,240,200,.25);outline:none}
+.phab{position:absolute;top:91.2%;width:12.4%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:2px dashed transparent;border-radius:50%;background:none;cursor:help}
+.phab:hover,.phab:focus-visible,.phab.open{border-color:#b7862a;outline:none}
+.htip{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:250px;text-align:left;
+  background:var(--paper) url("../../img/papel.jpg");border:9px solid transparent;border-image:var(--orn) 16 stretch;background-clip:padding-box;
+  box-shadow:0 8px 22px rgba(0,0,0,.4);padding:6px 10px;font:400 13.5px/1.4 Barlow,sans-serif !important;text-transform:none !important;letter-spacing:normal !important;color:var(--ink);z-index:5;cursor:auto}
+.htip.l{left:-30%;transform:none}
+.htip.r{left:auto;right:-30%;transform:none}
+.htip b{display:block;font:700 15px Cinzel,Georgia,serif;color:#3a2716;margin-bottom:3px}
+.phab:hover .htip,.phab:focus-visible .htip,.phab.open .htip{display:block}

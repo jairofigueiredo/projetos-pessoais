@@ -196,7 +196,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .fig img.figimg{border:0;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);filter:sepia(.12) saturate(.95)}
 @media(max-width:760px){.doll{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px}}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202612311821">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202612311852">
 
 <div class="wrap">
 
@@ -399,7 +399,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="b"><span class="t">Equipamento no corpo</span>
     <p class="dollnote">Clique numa posição do corpo para ver o que está ali e o que cada item faz. No 5.5 não existe regra de espaços no corpo como no 3.5: os limites reais são 3 itens sintonizados, uma armadura vestida, um escudo e o que as mãos conseguem segurar. As posições abaixo servem para organizar.</p>
     <div class="doll">
-      <div class="figcol"><div class="fig">
+      <div class="figcol"><div class="figsw" id="figsw" role="group" aria-label="Imagem do personagem"><button type="button" data-v="poster">Pôster</button><button type="button" data-v="masmorra">Na masmorra</button></div><div class="fig">
         <img class="figimg" src="../../img/personagens/ebenus.jpg" alt="Ebenus de corpo inteiro">
         <div id="slots"></div>
       </div>
@@ -535,7 +535,8 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   {const L=[];S.forEach(sl=>sl.it.forEach(k=>{if(ICO.has(k))L.push([k,sl.id])}));
    invEl.innerHTML=L.map(([k,sid])=>`<button type="button" data-k="${k}" data-s="${sid}" title="${esc(I[k].n)}"><img src="${icoSrc(k)}" alt="" loading="lazy"><span>${esc(I[k].n)}</span></button>`).join("");
    invEl.hidden=!L.length;
-   invEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;show(b.dataset.s);const card=pan.querySelector(`.item[data-k="${b.dataset.k}"]`);if(card){card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");const r=card.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)card.scrollIntoView({behavior:"smooth",block:"nearest"})}});}
+   invEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)abrirItem(b.dataset.k)});}
+  const abrirItem=k=>{const sl=S.find(x=>x.it.includes(k));if(!sl)return;show(sl.id);const card=pan.querySelector(`.item[data-k="${k}"]`);if(card){card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");const r=card.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)card.scrollIntoView({behavior:"smooth",block:"nearest"})}};
   let cur="cin";
   const show=id=>{
     cur=id;const s=S.find(x=>x.id===id);
@@ -555,10 +556,42 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   const gem=g=>{const k=g.dataset.c,i=+g.dataset.i,c=Object.values(I).find(x=>x.c&&x.c.key===k).c,v=ch[k]==null?c.start:ch[k];ch[k]=(i<v)?i:i+1;try{localStorage.setItem(CK,JSON.stringify(ch))}catch(e){}show(cur);const n=pan.querySelector(`.gem[data-c="${k}"][data-i="${i}"]`);if(n)n.focus()};
   pan.addEventListener("click",e=>{const g=e.target.closest(".gem");if(g)gem(g)});
   pan.addEventListener("keydown",e=>{const g=e.target.closest(".gem");if(g&&(e.key===" "||e.key==="Enter")){e.preventDefault();gem(g)}});
+  {
+    const fig=document.querySelector(".fig"),fimg=fig.querySelector("img.figimg"),sw=document.getElementById("figsw");
+    const V={
+      masmorra:{src:"../../img/personagens/ebenus.jpg",alt:"Ebenus de corpo inteiro, na masmorra",pos:null},
+      poster:{src:"../../img/personagens/ebenus-poster.jpg",alt:"Pôster de Ebenus, o Guardião de Prata",
+        pos:{cab:[44.5,20.5],pes:[46,33.5],omb:[28,23],cos:[57,21],tro:[43,40],mp:[22,51],cin:[46,47.5],mi:[64,47],pe:[36,77]}}
+    };
+    const PEQ=["foicel","perola","chifre","escudo","couro","bordao","kitcur","herb","bolsa"];
+    const HAB=[
+      [24.4,"Forma Selvagem","Ação bônus, 3 usos. Ganha 7 PV temporários e mantém a concentração. ND máximo 1/2, sem voo. Recupera 1 uso no descanso curto e todos no longo."],
+      [41.2,"Auxílio da Terra","Ação de Magia, gasta 1 uso de Forma Selvagem. Esfera de 3 m a até 18 m: cada inimigo faz salvaguarda de Constituição CD 15 (16 com a Foice Lunar) ou sofre 2d6 de dano necrótico; um aliado na área recupera 2d6 PV."],
+      [58.5,"Aura de Vitalidade","Magia de 3º círculo, concentração, até 1 minuto. Aura de 9 m em volta de você: ao conjurar e no início de cada turno seu, uma criatura na aura recupera 2d6 PV, sem gastar ação."],
+      [75.7,"Sopro Dracônico","Substitui um dos ataques da ação Atacar. Cone de 4,5 m ou linha de 9 m: salvaguarda de Destreza CD 13, 2d10 de dano gélido (metade se passar). 3 usos por descanso longo."]
+    ];
+    const xt=document.createElement("div");xt.className="pxtra";fig.appendChild(xt);
+    xt.innerHTML=PEQ.map((k,i)=>`<button type="button" class="peq" data-k="${k}" style="top:${(25.1+i*5.98).toFixed(2)}%" aria-label="${esc(I[k].n)}: ver o item"></button>`).join("")+
+      HAB.map(([x,n,d])=>`<button type="button" class="phab" style="left:${x}%" aria-label="${esc(n)}"><span class="htip ${x<35?"l":x>65?"r":""}"><b>${esc(n)}</b>${esc(d)}</span></button>`).join("");
+    xt.addEventListener("click",e=>{
+      const q=e.target.closest(".peq");if(q){abrirItem(q.dataset.k);return}
+      const h=e.target.closest(".phab");if(h){const o=!h.classList.contains("open");xt.querySelectorAll(".phab").forEach(x=>x.classList.remove("open"));h.classList.toggle("open",o)}
+    });
+    document.addEventListener("click",e=>{if(!e.target.closest(".phab"))xt.querySelectorAll(".phab.open").forEach(x=>x.classList.remove("open"))});
+    const setV=v=>{
+      const c=V[v]||V.poster;fimg.src=c.src;fimg.alt=c.alt;fig.classList.toggle("poster",v==="poster");
+      box.querySelectorAll(".slot").forEach(b=>{const sl=S.find(x=>x.id===b.dataset.s),p=c.pos&&c.pos[sl.id];b.style.left=(p?p[0]:sl.x)+"%";b.style.top=(p?p[1]:sl.y)+"%"});
+      sw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v?"true":"false"));
+      try{localStorage.setItem("ficha-ebenus-figura",v)}catch(e){}
+    };
+    sw.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setV(b.dataset.v)});
+    let v0="poster";try{v0=localStorage.getItem("ficha-ebenus-figura")||"poster"}catch(e){}
+    setV(v0);
+  }
   show(cur);
 }
 </script>
-<script src="../../dados/grimorio-ebenus.js?v=202612311821"></script>
+<script src="../../dados/grimorio-ebenus.js?v=202612311852"></script>
 <script>
 {
   const S=[
@@ -838,10 +871,10 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="ebenus"</script>
-<script src="../../js/estado.js?v=202612311821"></script>
-<script src="../../dados/ebenus.js?v=202612311821"></script>
-<script src="../../js/ferramentas.js?v=202612311821"></script>
-<script src="../../js/magia-info.js?v=202612311821"></script>
+<script src="../../js/estado.js?v=202612311852"></script>
+<script src="../../dados/ebenus.js?v=202612311852"></script>
+<script src="../../js/ferramentas.js?v=202612311852"></script>
+<script src="../../js/magia-info.js?v=202612311852"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -849,6 +882,6 @@ const w=document.createElement("div");w.className="tools2";pg[1].parentNode.inse
 ["formbar","condbar"].forEach(id=>{const e=document.getElementById(id);if(e)w.appendChild(e)});
 [".ferr",".est"].forEach(q=>{const e=document.querySelector(q);if(e)w.appendChild(e)});})();
 </script>
-<script src="../../js/topo.js?v=202612311821"></script>
+<script src="../../js/topo.js?v=202612311852"></script>
 </body>
 </html>

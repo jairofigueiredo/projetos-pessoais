@@ -1,4 +1,4 @@
-<script src="../../js/topo.js?v=202612311821" defer></script>
+<script src="../../js/topo.js?v=202612311852" defer></script>
 # Sunniva – Aasimar, Druida do Círculo das Estrelas (nível 7)
 
 Segundo personagem de Jairo em Eldravar, curandeira e sobrevivente. História completa no Prelúdio de Sunniva. [Ficha visual](../../fichas/sunniva/) · [Grimório](../../grimorios/sunniva.html)

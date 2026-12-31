@@ -13,7 +13,8 @@ Página inicial: `RPG/index.html` (no GitHub Pages: https://jairofigueiredo.gith
 | `dados/` | Dados de cada personagem e dos Grimórios, lidos pelas fichas |
 | `js/` | Ferramentas compartilhadas: PV e descanso, Grimório, estado da ficha |
 | `css/` | Estilo das páginas novas |
-| `diario/` | Diário da campanha |
+| `diario/` | Diário da campanha: todas as anotações novas da campanha entram aqui |
+| `personagens/` | Prelúdios, notas de criação das fichas e o guia de Forma Selvagem |
 
 ## Recursos das fichas
 

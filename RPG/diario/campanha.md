@@ -1,6 +1,6 @@
-<script src="../js/topo.js?v=202612311925" defer></script>
-<link rel="stylesheet" href="../css/diario.css?v=202612311925">
-<script src="../js/diario.js?v=202612311925" defer></script>
+<script src="../js/topo.js?v=202612311944" defer></script>
+<link rel="stylesheet" href="../css/diario.css?v=202612311944">
+<script src="../js/diario.js?v=202612311944" defer></script>
 
 # Apêndice da campanha
 
@@ -15,7 +15,7 @@ Notas de Jairo.
 
 O grupo está em **Aurindor**, a capital do **Império Humano de Valorian**, no leste de Eldravar. Lá, na última sessão, o mestre de Turin convenceu o grupo a abandonar a missão de matar o Lorde Kassian, dizendo que todos morreriam se seguissem em frente.
 
-O casco de tartaruga do sonho de Ebenus já foi encontrado: é **Koppa Kabana**, um homem-tartaruga.
+O casco de tartaruga do sonho de Ebenus já foi encontrado: é **Koppa Kabana**, um tortle (o povo tartaruga), personagem antigo do mestre.
 
 Este apêndice parte das suas notas. O resumo do vídeo da sessão entra mais abaixo, quando eu tiver a transcrição.
 
@@ -26,7 +26,7 @@ Este apêndice parte das suas notas. O resumo do vídeo da sessão entra mais ab
 .grupo>img{display:block;width:100%;height:auto;border-radius:8px}
 .gp{position:absolute;transform:translate(-50%,-50%);width:9%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.7);background:rgba(0,0,0,.08);cursor:pointer;padding:0}
 .gp:hover,.gp:focus{border-style:solid;border-color:#fff;background:rgba(255,255,255,.12);outline:none}
-.gpc{display:none;position:absolute;left:50%;bottom:110%;transform:translateX(-50%);width:230px;background:#f3f3f1;color:#1d1f21;border:2px solid #1d1f21;border-radius:10px;padding:8px;text-align:left;font:14px/1.35 Barlow,system-ui,sans-serif;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.gpc{display:none;position:absolute;left:50%;bottom:110%;transform:translateX(-50%);width:230px;background:#f7efdc;color:#1d1f21;border:2px solid #1d1f21;border-radius:10px;padding:8px;text-align:left;font:14px/1.35 Barlow,system-ui,sans-serif;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .gpc img{display:block;width:100%;max-height:190px;object-fit:cover;object-position:top;border-radius:6px;margin-bottom:6px}
 .gpc b{display:block;font-size:17px}.gpc i{display:block;font-size:13px;color:#55595d;margin-bottom:4px}
 .gp:hover .gpc,.gp:focus .gpc{display:block}
@@ -77,9 +77,9 @@ Este apêndice parte das suas notas. O resumo do vídeo da sessão entra mais ab
 | Falarandus | O “dragão do sol”, irmão de Tiamat e campeão de um dos deuses; segundo o mestre de Turin, está do lado do grupo | Deu ao grupo a missão de matar o Lorde Kassian |
 | Lorde Kassian | Alvo da missão | Bruxo ligado à maldição, um dos pontos por onde o poder do titã entra no mundo. Viaja a Veyra a cada 50 dias; a próxima viagem é em cerca de uma semana |
 | Mestre de Turin | Mentor de Turin e pai de Rousef; procurado em Sylvaran, acusado injustamente de espalhar a doença | Trabalha com Koppa Kabana; revelou a origem da maldição e o plano para interceptar Kassian |
-| Koppa Kabana | Homem-tartaruga | É o casco do sonho de Ebenus. Luta contra a maldição com a ajuda de uma ordem de paladinos devota à mesma deusa; é contra matar o rei de Veyra |
+| Koppa Kabana | Tortle (povo tartaruga), personagem antigo do mestre | É o casco do sonho de Ebenus. Luta contra a maldição com a ajuda de uma ordem de paladinos devota à mesma deusa; é contra matar o rei de Veyra |
 | A entidade do pacto | Ser que possuiu Gustav | Fez um pacto com o grupo que deu a cada jogador um nível de bruxo e asas de fada |
-| Nilor | Taverneiro | Deu a Ebenus o Chifre do Tarrasque; em troca, Ebenus deve trazer o olho de um dragão negro. Consegue bloquear o teletransporte numa região, pelo preço certo. Ligado à Estalagem do Cavalo Manco, ao que tudo indica |
+| Nilor | Taverneiro | Deu a Ebenus o Chifre do Tarrasque; em troca, Ebenus deve trazer o olho de um dragão negro. Consegue bloquear o teletransporte numa região, pelo preço certo. Dono da Estalagem do Cavalo Manco, em Aurindor. Parece uma entidade: está presente em todas as tavernas ao mesmo tempo, como se fosse onipresente. O mestre ainda não explicou |
 
 ## Missão e conflitos em andamento
 
@@ -97,6 +97,7 @@ Este apêndice parte das suas notas. O resumo do vídeo da sessão entra mais ab
 - **O ataque de Gustav.** Gustav foi dominado mentalmente e tentou matar Ebenus para tomar a peça. Maug o deixou inconsciente, e Ebenus quebrou o selo na mesma hora, para que ninguém mais fosse dominado. Foi Ebenus quem fechou o pacto.
 - **A recompensa.** Todos ganharam 2 níveis de personagem. Na narração, foi como viver alguns anos numa câmara do tempo, estudando e evoluindo, numa fração de segundo. Num piscar de olhos estavam todos no mesmo lugar, mais velhos, mais fortes e com traços de idade aparente.
 - **A situação hoje.** Na sessão do vídeo, o grupo decidiu que Kassian “continua alvo, só não instantaneamente”. A missão está adiada, não abandonada, e o plano de interceptação daqui a uma semana é a forma de cumprir o pacto.
+- **Sem prazo nem penalidade.** Pelo que o mestre disse, o pacto não tem prazo nem castigo se não for cumprido. Foi um recurso narrativo para dar nível ao grupo.
 
 ## Itens, trocas e efeitos ativos
 
@@ -211,14 +212,14 @@ Há duas ou três sessões, a fada exigiu que a **Turin** tirasse uma carta e a 
 
 | Personagem | O que a carta trouxe |
 | --- | --- |
-| Rousef | Um **elmo de dragão** que dá Sopro de Dragão Ácido 3 vezes por dia (confirmar) |
-| Ebenus | Uma **maldição**: 3 dias de Desvantagem, ou tirar mais 2 cartas. Hoje é o último dia dos 3 |
+| Rousef | Um **elmo de dragão** que dá Sopro de Dragão Ácido 3 vezes por dia, com dano de 3d10 |
+| Ebenus | Uma **maldição**: 3 dias de Desvantagem em todos os testes, ou tirar mais 2 cartas. Hoje é o último dia dos 3 |
 | Maug | Sempre que mata alguém, ganha para sempre o benefício de um teste adicional contra a morte |
 | Gustav | O **Tharok**, seu ajudante |
 
 Depois disso, o pacto com a fada acabou. A Turin trocou o nível de bruxo por um nível de ladino, a classe dela.
 
-Falta narrar a parte da fada que liga a dominação do Gustav e a maldição dos 3 dias do Ebenus: os dois problemas vêm da mesma entidade.
+A dominação do Gustav e a maldição dos 3 dias do Ebenus vêm da mesma entidade.
 
 ## A tumba necrótica
 
@@ -319,17 +320,9 @@ Se a teoria estiver certa, o ritual é levar as taças ao sarcófago na ordem do
 
 ## Perguntas em aberto para o mestre e o grupo
 
-- [ ] A anotação “Ranger, atributo de conjuração 14” é do Rousef?
 - [ ] Nilor deu prazo para o olho do dragão negro? Ele disse onde encontrar o dragão?
 - [ ] Quantas poções de cada tipo o grupo tem, e quem carrega cada uma?
-- [ ] A Estalagem do Cavalo Manco fica em Aurindor? Nilor é o dono?
-- [ ] Qual é a espécie de Koppa Kabana? No 5.5, o povo tartaruga é o dos tortles, mas pode ser uma espécie própria do mundo do mestre.
 - [ ] Quem é Levanda, que está em Veyra?
-- [ ] A Desvantagem dos 3 dias do Ebenus vale para quais testes: todo Teste de D20, só ataques, ou outra coisa?
-- [ ] O elmo de dragão do Rousef dá Sopro de Dragão Ácido 3 vezes por dia? Qual o dano e a CD?
-- [ ] Como funciona exatamente o benefício do Maug ao matar alguém (o teste adicional contra a morte)?
-- [ ] Narrar a parte da fada que liga a dominação do Gustav e a maldição dos 3 dias do Ebenus
-- [ ] O pacto com Falarandus tem prazo para matar Kassian? O que acontece se o grupo não cumprir, e quem é cobrado: o grupo todo ou Ebenus, que quebrou o selo?
 
 ---
 

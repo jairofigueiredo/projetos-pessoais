@@ -8,7 +8,7 @@
     const hs = Array.from(document.querySelectorAll("h2, h3")).filter(h => !h.closest(".grupo, .rpg-indice"));
     if (hs.length) {
       hs.forEach((h, i) => { if (!h.id) h.id = slug(h.textContent) || "secao-" + i; });
-      const links = hs.map(h => `<a href="#${h.id}" class="${h.tagName.toLowerCase()}">${h.textContent.replace(/</g, "&lt;")}</a>`).join("");
+      const links = hs.map(h => `<a href="#${h.id}" class="ri-${h.tagName.toLowerCase()}">${h.textContent.replace(/</g, "&lt;")}</a>`).join("");
       const wide = window.matchMedia("(min-width:1100px)").matches;
       const nav = document.createElement(wide ? "nav" : "details");
       nav.className = "rpg-indice"; nav.setAttribute("aria-label", "Índice do diário");
@@ -32,7 +32,7 @@
             as.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
             const idx = hs.indexOf(e.target); let pai = idx;
             while (pai > 0 && hs[pai].tagName !== "H2") pai--;
-            as.forEach((a, k) => { if (a.classList.contains("h3")) { let q = k; while (q > 0 && hs[q].tagName !== "H2") q--; a.classList.toggle("mostra", q === pai); } });
+            as.forEach((a, k) => { if (a.classList.contains("ri-h3")) { let q = k; while (q > 0 && hs[q].tagName !== "H2") q--; a.classList.toggle("mostra", q === pai); } });
           });
         }, { rootMargin: "0px 0px -70% 0px" });
         hs.forEach(h => io.observe(h));

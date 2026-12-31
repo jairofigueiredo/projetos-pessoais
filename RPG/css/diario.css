@@ -1,28 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap");
 /* Diário: índice lateral (no estilo das guias do Google Docs) e visualizador do mapa */
 .rpg-indice,.rpg-indice *{box-sizing:border-box}
-.rpg-indice{font-family:Barlow,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.3;color:#1f1f1f}
-.rpg-indice .ri-cab{display:flex;align-items:center;justify-content:space-between;margin:0 6px 10px 14px;font-size:15px;font-weight:600;color:#1f1f1f}
+.rpg-indice{font-family:Barlow,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.3;color:#2c2117}
+.rpg-indice .ri-cab{display:flex;align-items:center;justify-content:space-between;margin:0 6px 10px 14px;font-size:15px;font-weight:600;color:#2c2117}
 .rpg-indice .ri-cab button{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:#444;border-radius:50%;width:32px;height:32px}
-.rpg-indice .ri-cab button:hover{background:#e8eaed}
+.rpg-indice .ri-cab button:hover{background:rgba(110,79,51,.12)}
 .rpg-indice a{display:flex;align-items:center;gap:10px;margin:1px 0;padding:8px 12px;border-radius:999px;color:#1f1f1f;text-decoration:none;font-size:14px;font-weight:400}
-.rpg-indice a::before{content:"";flex:none;width:12px;height:14px;border:1.5px solid #5f6368;border-radius:2px;background:linear-gradient(#5f6368,#5f6368) 2px 3px/6px 1.5px no-repeat,linear-gradient(#5f6368,#5f6368) 2px 6px/6px 1.5px no-repeat,linear-gradient(#5f6368,#5f6368) 2px 9px/4px 1.5px no-repeat}
-.rpg-indice a:hover{background:#e8eaed}
-.rpg-indice a.on{background:#d3e3fd;color:#0b57d0;font-weight:600}
-.rpg-indice a.on::before{border-color:#0b57d0;background:linear-gradient(#0b57d0,#0b57d0) 2px 3px/6px 1.5px no-repeat,linear-gradient(#0b57d0,#0b57d0) 2px 6px/6px 1.5px no-repeat,linear-gradient(#0b57d0,#0b57d0) 2px 9px/4px 1.5px no-repeat}
-.rpg-indice a.h3{display:none;padding:5px 12px 5px 36px;font-size:13px;color:#444746}
-.rpg-indice a.h3::before{display:none}
-.rpg-indice a.h3.mostra{display:flex}
-.rpg-indice a.h3.on{background:#eef3fd;color:#0b57d0}
+.rpg-indice a::before{content:"";flex:none;width:12px;height:14px;border:1.5px solid #8a7358;border-radius:2px;background:linear-gradient(#8a7358,#8a7358) 2px 3px/6px 1.5px no-repeat,linear-gradient(#8a7358,#8a7358) 2px 6px/6px 1.5px no-repeat,linear-gradient(#8a7358,#8a7358) 2px 9px/4px 1.5px no-repeat}
+.rpg-indice a:hover{background:rgba(110,79,51,.10)}
+.rpg-indice a.on{background:#e3cfa0;color:#3a2716;font-weight:600}
+.rpg-indice a.on::before{border-color:#6e4f33;background:linear-gradient(#6e4f33,#6e4f33) 2px 3px/6px 1.5px no-repeat,linear-gradient(#6e4f33,#6e4f33) 2px 6px/6px 1.5px no-repeat,linear-gradient(#6e4f33,#6e4f33) 2px 9px/4px 1.5px no-repeat}
+.rpg-indice a.ri-h3{display:none;padding:5px 12px 5px 36px;font-size:13px;color:#5a4632}
+.rpg-indice a.ri-h3::before{display:none}
+.rpg-indice a.ri-h3.mostra{display:flex}
+.rpg-indice a.ri-h3.on{background:rgba(227,207,160,.55);color:#3a2716}
 .ri-abrir{display:none}
 @media(min-width:1100px){
   body{padding-left:270px}
-  .rpg-indice{position:fixed;left:0;top:0;bottom:0;width:260px;overflow:auto;padding:62px 10px 20px 8px;background:#f8fafd;border-right:1px solid #e1e3e6;z-index:20}
+  .rpg-indice{position:fixed;left:0;top:0;bottom:0;width:260px;overflow:auto;padding:62px 10px 20px 8px;background:#eadcbc url("../img/papel.jpg");border-right:1px solid #c8b28b;box-shadow:inset -10px 0 18px -12px rgba(90,55,20,.35);z-index:20}
   body.ri-fechado{padding-left:0}
   body.ri-fechado .rpg-indice{display:none}
-  body.ri-fechado .ri-abrir{display:block;position:fixed;left:12px;top:56px;z-index:21;border:1px solid #c4c7c5;background:#fff;border-radius:999px;padding:6px 12px;font:600 13px Barlow,system-ui,sans-serif;cursor:pointer}
+  body.ri-fechado .ri-abrir{display:block;position:fixed;left:12px;top:56px;z-index:21;border:1.5px solid #6e4f33;background:#f7efdc;color:#2c2117;border-radius:999px;padding:6px 12px;font:600 13px Barlow,system-ui,sans-serif;cursor:pointer}
 }
 @media(max-width:1099px){
-  .rpg-indice{margin:0 0 16px;border:1px solid #e1e3e6;border-radius:12px;padding:8px;background:#f8fafd}
+  .rpg-indice{margin:0 0 16px;border:1px solid #c8b28b;border-radius:8px;padding:8px;background:#eadcbc}
   .rpg-indice summary{cursor:pointer;font-weight:600;font-size:15px;padding:4px 6px}
   .rpg-indice .ri-cab{display:none}
 }
@@ -34,3 +35,18 @@
 .zoomv button{font:700 18px Barlow,sans-serif;min-width:44px;height:44px;border-radius:8px;border:2px solid #fff;background:rgba(0,0,0,.5);color:#fff;cursor:pointer}
 .zoomv button:focus-visible{outline:3px solid #ffd66b}
 .zoomv .zh{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);color:#ddd;font:13px Barlow,sans-serif;text-align:center}
+
+/* Páginas de texto (diário, prelúdios, notas): papel de pergaminho no lugar do branco */
+html,body{background:#f1e6cd url("../img/papel.jpg") !important;color:#2c2117}
+.markdown-body,.container-lg,.container-lg.px-3.my-5.markdown-body{background:transparent !important;color:#2c2117}
+.markdown-body h1,.markdown-body h2{font-family:Cinzel,Georgia,serif;color:#3a2716;border-bottom-color:#c8b28b !important}
+.markdown-body h3,.markdown-body h4{color:#3a2716}
+.markdown-body a{color:#8a4b14}
+.markdown-body hr{background-color:#c8b28b !important;height:2px}
+.markdown-body table tr{background:transparent !important;border-top-color:#c8b28b !important}
+.markdown-body table tr:nth-child(2n){background:rgba(110,79,51,.07) !important}
+.markdown-body table th,.markdown-body table td{border-color:#c8b28b !important}
+.markdown-body blockquote{color:#5a4632;border-left-color:#c8b28b}
+.markdown-body code,.markdown-body pre{background:rgba(110,79,51,.10) !important}
+.markdown-body details,.markdown-body summary{background:transparent}
+.markdown-body img{background:transparent !important}

@@ -12,7 +12,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const d = n => 1 + Math.floor(Math.random() * n);
 
-  let st = { usados: P.espacos.map(() => 0), mortes: { s: 0, f: 0 }, efeitos: {}, recNatUsada: false, hist: [], ativos: [], criaturas: [] };
+  let st = { usados: P.espacos.map(() => 0), mortes: { s: 0, f: 0 }, efeitos: {}, recNatUsada: false, hist: [], ativos: [], criaturas: [], ui: { painel: true, criaturas: true } };
   try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) st = Object.assign(st, s); } catch (e) {}
   const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
@@ -25,7 +25,7 @@
   const dvGastos = () => ler("hdu") || 0;
 
   const estilo = document.createElement("style");
-  estilo.textContent = "\n.ferr{margin-bottom:12px}\n.ferr-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}\n.ferr-pv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}\n.ferr-pv b{font-size:20px}\n.ferr-temp{color:#1f5f8b;font-weight:600}\n.ferr-bar{display:inline-block;width:160px;height:10px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}\n.ferr-bar i{display:block;height:100%;background:#2f7a44}\n.ferr-bar i.mid{background:#b7862a}.ferr-bar i.low{background:#9b2c1c}\n.ferr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:8px}\n.ferr-num{display:flex;flex-direction:column;gap:2px;font:600 12px \"Barlow Condensed\",sans-serif;text-transform:uppercase}\n.ferr-num input,.ferr-num select{font:15px \"Barlow\",sans-serif;padding:4px 6px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;min-width:70px}\n.ferr-num input{width:90px}\n.ferr-b{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:6px 12px;font:600 13px \"Barlow Condensed\",sans-serif;text-transform:uppercase;cursor:pointer}\n.ferr-b.bad{background:#9b2c1c;border-color:#9b2c1c;color:#fff}\n.ferr-b.good{background:#2f7a44;border-color:#2f7a44;color:#fff}\n.ferr-b:focus-visible,.ferr-num input:focus-visible,.ferr-num select:focus-visible{outline:2px solid #1f5f8b;outline-offset:2px}\n.ferr-tog{font-size:14px;display:flex;align-items:center;gap:4px}\n.ferr-note{font-size:13px;color:var(--soft)}\n.ferr-msg{margin:8px 0 0;font-size:14px;min-height:1em}\n.ferr .bad{color:#9b2c1c}\n.ferr-b.bad{color:#fff}\n.ferr-slots{font-size:14px}\n.ferr-rest{margin-top:10px;padding:10px 12px;border:1.5px dashed var(--ink);border-radius:8px;background:#fafaf7}\n.ferr-rest h4{margin:0 0 6px;font:700 15px \"Barlow Condensed\",sans-serif;text-transform:uppercase}\n.ferr-rest p{margin:6px 0}\n.ferr-list{margin:6px 0;padding-left:18px;font-size:14px}\n.slots .dia{cursor:pointer}\n.ferr-sec{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}\n.ferr-sec h4{margin:0;font:700 14px \"Barlow Condensed\",sans-serif;text-transform:uppercase}\n.ferr-outro summary{cursor:pointer;font:600 12px \"Barlow Condensed\",sans-serif;text-transform:uppercase;padding:6px 0}\n.ferr-ativos{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}\n.ferr-ativos li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;padding:4px 8px;border:1px solid var(--rule);border-radius:6px;background:#fff}\n.ferr-ativos li.conc{border-color:#1f5f8b}\n.ferr-tag{font:600 11px \"Barlow Condensed\",sans-serif;text-transform:uppercase;color:#fff;background:#1f5f8b;border-radius:4px;padding:1px 5px}\n.ferr-mini{display:inline-block;width:80px;height:6px;background:#e4e4e0;border-radius:4px;overflow:hidden}\n.ferr-mini i{display:block;height:100%;background:#1f5f8b}\n.ferr-x{margin-left:auto;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--ink);padding:0 4px}\n.ferr-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}\n.ferr-card{border:1.5px solid var(--ink);border-radius:8px;padding:8px 10px;background:#fff;font-size:14px;display:grid;gap:4px}\n.ferr-card.caida{opacity:.6}\n.ferr-card-h{display:flex;align-items:center;gap:6px}\n.ferr-card .ferr-bar{width:100%}\n.ferr-card input{font:15px \"Barlow\",sans-serif;padding:3px 6px;border:1.5px solid var(--ink);border-radius:6px}\n.ferr-conc{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:4px}\n";
+  estilo.textContent = "\n.ferr{margin-bottom:12px}\n.ferr-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;cursor:pointer;list-style:none}\n.ferr-top::-webkit-details-marker,.ferr-cr>summary::-webkit-details-marker{display:none}\n.ferr-top::before,.ferr-cr>summary::before{content:\"▸\";font-size:13px}\n.ferr[open]>.ferr-top::before,.ferr-cr[open]>summary::before{content:\"▾\"}\n.ferr-cr>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}\n.ferr-cr>summary h4{display:inline}\n.ferr-pv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}\n.ferr-pv b{font-size:20px}\n.ferr-temp{color:#1f5f8b;font-weight:600}\n.ferr-bar{display:inline-block;width:160px;height:10px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}\n.ferr-bar i{display:block;height:100%;background:#2f7a44}\n.ferr-bar i.mid{background:#b7862a}.ferr-bar i.low{background:#9b2c1c}\n.ferr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:8px}\n.ferr-num{display:flex;flex-direction:column;gap:2px;font:600 12px \"Barlow Condensed\",sans-serif;text-transform:uppercase}\n.ferr-num input,.ferr-num select{font:15px \"Barlow\",sans-serif;padding:4px 6px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;min-width:70px}\n.ferr-num input{width:90px}\n.ferr-b{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:6px 12px;font:600 13px \"Barlow Condensed\",sans-serif;text-transform:uppercase;cursor:pointer}\n.ferr-b.bad{background:#9b2c1c;border-color:#9b2c1c;color:#fff}\n.ferr-b.good{background:#2f7a44;border-color:#2f7a44;color:#fff}\n.ferr-b:focus-visible,.ferr-num input:focus-visible,.ferr-num select:focus-visible{outline:2px solid #1f5f8b;outline-offset:2px}\n.ferr-tog{font-size:14px;display:flex;align-items:center;gap:4px}\n.ferr-note{font-size:13px;color:var(--soft)}\n.ferr-msg{margin:8px 0 0;font-size:14px;min-height:1em}\n.ferr .bad{color:#9b2c1c}\n.ferr-b.bad{color:#fff}\n.ferr-slots{font-size:14px}\n.ferr-rest{margin-top:10px;padding:10px 12px;border:1.5px dashed var(--ink);border-radius:8px;background:#fafaf7}\n.ferr-rest h4{margin:0 0 6px;font:700 15px \"Barlow Condensed\",sans-serif;text-transform:uppercase}\n.ferr-rest p{margin:6px 0}\n.ferr-list{margin:6px 0;padding-left:18px;font-size:14px}\n.slots .dia{cursor:pointer}\n.ferr-sec{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}\n.ferr-sec h4{margin:0;font:700 14px \"Barlow Condensed\",sans-serif;text-transform:uppercase}\n.ferr-outro summary{cursor:pointer;font:600 12px \"Barlow Condensed\",sans-serif;text-transform:uppercase;padding:6px 0}\n.ferr-ativos{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}\n.ferr-ativos li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;padding:4px 8px;border:1px solid var(--rule);border-radius:6px;background:#fff}\n.ferr-ativos li.conc{border-color:#1f5f8b}\n.ferr-tag{font:600 11px \"Barlow Condensed\",sans-serif;text-transform:uppercase;color:#fff;background:#1f5f8b;border-radius:4px;padding:1px 5px}\n.ferr-mini{display:inline-block;width:80px;height:6px;background:#e4e4e0;border-radius:4px;overflow:hidden}\n.ferr-mini i{display:block;height:100%;background:#1f5f8b}\n.ferr-x{margin-left:auto;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--ink);padding:0 4px}\n.ferr-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}\n.ferr-card{border:1.5px solid var(--ink);border-radius:8px;padding:8px 10px;background:#fff;font-size:14px;display:grid;gap:4px}\n.ferr-card.caida{opacity:.6}\n.ferr-card-h{display:flex;align-items:center;gap:6px}\n.ferr-card .ferr-bar{width:100%}\n.ferr-card input{font:15px \"Barlow\",sans-serif;padding:3px 6px;border:1.5px solid var(--ink);border-radius:6px}\n.ferr-conc{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:4px}\n";
   document.head.appendChild(estilo);
 
   const paraRodadas = d => (d.r || 0) + (d.min || 0) * 10 + (d.h || 0) * 600;
@@ -37,15 +37,15 @@
   };
 
   // ---------- Painel ----------
-  const box = document.createElement("section");
+  const box = document.createElement("details");
   box.className = "b ferr";
   box.setAttribute("aria-label", "Pontos de vida e descanso");
   const efeitosHtml = P.efeitos.map(e => `<label class="ferr-tog"><input type="checkbox" data-ef="${e.id}"> ${esc(e.nome)}</label>`).join("");
   box.innerHTML = `
-    <div class="ferr-top">
+    <summary class="ferr-top">
       <span class="t" style="display:inline">Pontos de vida e descanso</span>
       <div class="ferr-pv" id="ferrPv"></div>
-    </div>
+    </summary>
     <div class="ferr-row">
       <label class="ferr-num">Valor <input type="number" min="0" inputmode="numeric" id="ferrVal" placeholder="0"></label>
       <label class="ferr-num">Tipo de dano <select id="ferrTipo"><option value="">sem tipo</option>${TIPOS.map(t => `<option>${t}</option>`).join("")}</select></label>
@@ -83,8 +83,8 @@
       </div>
       <ul class="ferr-ativos" id="efLista"></ul>
     </div>
-    <div class="ferr-sec">
-      <h4>Criaturas invocadas</h4>
+    <details class="ferr-sec ferr-cr" id="crSec">
+      <summary><h4>Criaturas invocadas <span id="crCont" class="ferr-note"></span></h4></summary>
       <div class="ferr-row">
         <label class="ferr-num">Criatura <select id="crPre"><option value="">escolher…</option>${(P.criaturasPreset || []).map((c, i) => `<option value="${i}">${esc(c.nome)}</option>`).join("")}</select></label>
         <button type="button" class="ferr-b" id="crAdd">Invocar</button>
@@ -98,7 +98,7 @@
         </details>
       </div>
       <div class="ferr-cards" id="crLista"></div>
-    </div>
+    </details>
     <div class="ferr-row">
       <button type="button" class="ferr-b" id="ferrCurto">Descanso Curto</button>
       <button type="button" class="ferr-b" id="ferrLongo">Descanso Longo</button>
@@ -108,6 +108,11 @@
   ancora.parentNode.insertBefore(box, ancora.nextSibling && ancora.id === "condbar" ? ancora.nextSibling : ancora);
   const $ = id => document.getElementById(id);
 
+  if (!st.ui) st.ui = { painel: true, criaturas: true };
+  box.open = st.ui.painel !== false;
+  $("crSec").open = st.ui.criaturas !== false;
+  box.addEventListener("toggle", e => { if (e.target !== box) return; st.ui.painel = box.open; salvar(); });
+  $("crSec").addEventListener("toggle", () => { st.ui.criaturas = $("crSec").open; salvar(); });
   const msg = html => { $("ferrMsg").innerHTML = html; };
   const guardarHist = () => { st.hist.push({ hpc: pvAtual(), hpt: pvTemp(), hdu: dvGastos() }); if (st.hist.length > 20) st.hist.shift(); salvar(); };
 
@@ -408,6 +413,7 @@
   }
   function pintarCriaturas() {
     const el = $("crLista");
+    $("crCont").textContent = st.criaturas.length ? "(" + st.criaturas.length + ")" : "";
     if (!st.criaturas.length) { el.innerHTML = '<p class="ferr-note">Nenhuma criatura invocada.</p>'; return; }
     el.innerHTML = st.criaturas.map((c, i) => {
       const pct = Math.max(0, Math.min(100, c.pv / c.pvMax * 100));

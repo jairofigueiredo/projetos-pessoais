@@ -196,7 +196,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .fig img.figimg{border:0;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);filter:sepia(.12) saturate(.95)}
 @media(max-width:760px){.doll{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px}}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202612311852">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202612311925">
 
 <div class="wrap">
 
@@ -322,7 +322,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
           <p><b>Visão no Escuro:</b> 18 m.</p>
           <p><b>Mãos Curativas:</b> ação, toque, cura 3d4. 1/descanso longo.</p>
           <p><b>Portador da Luz:</b> truque Luz, com Carisma.</p>
-          <p><b>Revelação Celestial:</b> ação bônus, 1 minuto, 1/descanso longo: Asas Celestiais (voo), Transfiguração Radiante (3 radiante em cada criatura a 3 m) ou Manto Necrótico (inimigos a 3 m: CD 11 Car ou Amedrontados). +3 de dano uma vez por turno.</p>
+          <p><b>Revelação Celestial:</b> ação bônus, 1 minuto, 1/descanso longo: Asas Celestiais (voo), Transfiguração Radiante (3 radiante em cada criatura a 3 m) ou Manto Necrótico (inimigos a 3 m: CD 10 Car ou Amedrontados). +3 de dano uma vez por turno.</p>
         </div>
   </div>
 </section>
@@ -396,7 +396,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="b"><span class="t">Equipamento no corpo</span>
     <p class="dollnote">Clique numa posição do corpo para ver o que está ali e o que cada item faz. No 5.5 não existe regra de espaços no corpo como no 3.5: os limites reais são 3 itens sintonizados, uma armadura vestida, um escudo e o que as mãos conseguem segurar. As posições abaixo servem para organizar.</p>
     <div class="doll">
-      <div class="figcol"><div class="fig">
+      <div class="figcol"><div class="figsw" id="figsw" role="group" aria-label="Imagem do personagem"><button type="button" data-v="poster">Pôster</button><button type="button" data-v="floresta">Na floresta</button></div><div class="fig">
         <img class="figimg" src="../../img/personagens/sunniva.jpg" alt="Sunniva de corpo inteiro">
         <div id="slots"></div>
       </div>
@@ -511,7 +511,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 <script>
 {
   const I={
-    amuleto:{n:"Amuleto de Proteção Contra Detecção e Localização",k:"Item maravilhoso, incomum",s:true,img:"img/amuleto.jpg",b:["Enquanto o usar, você não pode ser alvo de magias de Adivinhação nem ser percebida por sensores mágicos de vidência, a menos que permita.","Permanente enquanto estiver no pescoço e sintonizado; sem cargas.","Não impede rastreamento comum, como pegadas e perguntas em tavernas.","Origem: presente de despedida de Din Fãn Thur."]},
+    amuleto:{n:"Amuleto de Proteção Contra Detecção e Localização",curto:"Amuleto",k:"Item maravilhoso, incomum",s:true,img:"img/amuleto.jpg",b:["Enquanto o usar, você não pode ser alvo de magias de Adivinhação nem ser percebida por sensores mágicos de vidência, a menos que permita.","Permanente enquanto estiver no pescoço e sintonizado; sem cargas.","Não impede rastreamento comum, como pegadas e perguntas em tavernas.","Origem: presente de despedida de Din Fãn Thur."]},
     malha:{n:"Cota de Malha Parcial",k:"Armadura média",b:["CA 13 + Destreza (máx. +2) = 13; com o escudo, 15.","Treinamento pela Ordem Primal Protetor."]},
     roupas:{n:"Roupas de Viajante",k:"Equipamento comum",b:["Manto azul-noite com constelações bordadas em prata."]},
     prisma:{n:"Prisma do Mapa Estelar",k:"Foco de conjuração (Círculo das Estrelas)",b:["Achado num rio gelado, guiada pelo corvo. Frio como gelo.","Com Luz ou o brilho dourado da pele, projeta a constelação do Dragão Adormecido nas superfícies.","Na mão: Orientação e Raio Guia sempre preparados; Raio Guia sem espaço 4 vezes por descanso longo."],c:{key:"raio",max:4,start:4,label:"Raios Guia grátis"}},
@@ -541,12 +541,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   const box=document.getElementById("slots"),pan=document.getElementById("dpanel");
   box.innerHTML=S.map(s=>`<button type="button" class="slot${s.it.length?"":" empty"}" data-s="${s.id}" style="left:${s.x}%;top:${s.y}%" aria-pressed="false" aria-label="${esc(s.n)}${s.it.length?`, ${s.it.length} ${s.it.length>1?"itens":"item"}`:", vazio"}"><span class="tip">${esc(s.n)}${s.it.length?` (${s.it.length})`:""}</span></button>`).join("");
   const gems=c=>{const v=ch[c.key]==null?c.start:ch[c.key];let h=`<div class="chg2">${esc(c.label)} (${v}/${c.max}):`;for(let i=0;i<c.max;i++)h+=`<i class="gem${i<v?" on":""}" data-c="${c.key}" data-i="${i}" data-m="${c.max}" role="button" tabindex="0" aria-label="${esc(c.label)} ${i+1}"></i>`;return h+"</div>"};
-  const ICO=new Set([]),icoSrc=k=>"../../img/itens/sunniva/"+k+".jpg";
+  const ICO=new Set(["prisma","amuleto","malha","escudo","foice","pocao","kitcur","herb","mochila","bordao","bolsa","roupas","corvo"]),icoSrc=k=>"../../img/itens/sunniva/"+k+".jpg";
   const invEl=document.getElementById("inv");
   {const L=[];S.forEach(sl=>sl.it.forEach(k=>{if(ICO.has(k))L.push([k,sl.id])}));
-   invEl.innerHTML=L.map(([k,sid])=>`<button type="button" data-k="${k}" data-s="${sid}" title="${esc(I[k].n)}"><img src="${icoSrc(k)}" alt="" loading="lazy"><span>${esc(I[k].n)}</span></button>`).join("");
+   invEl.innerHTML=L.map(([k,sid])=>`<button type="button" data-k="${k}" data-s="${sid}" title="${esc(I[k].n)}"><img src="${icoSrc(k)}" alt="" loading="lazy"><span>${esc(I[k].curto||I[k].n)}</span></button>`).join("");
    invEl.hidden=!L.length;
-   invEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;show(b.dataset.s);const card=pan.querySelector(`.item[data-k="${b.dataset.k}"]`);if(card){card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");const r=card.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)card.scrollIntoView({behavior:"smooth",block:"nearest"})}});}
+   invEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)abrirItem(b.dataset.k)});}
+  const abrirItem=k=>{const sl=S.find(x=>x.it.includes(k));if(!sl)return;show(sl.id);const card=pan.querySelector(`.item[data-k="${k}"]`);if(card){card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");const r=card.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)card.scrollIntoView({behavior:"smooth",block:"nearest"})}};
   let cur="pes";
   const show=id=>{
     cur=id;const s=S.find(x=>x.id===id);
@@ -566,10 +567,42 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   const gem=g=>{const k=g.dataset.c,i=+g.dataset.i,c=Object.values(I).find(x=>x.c&&x.c.key===k).c,v=ch[k]==null?c.start:ch[k];ch[k]=(i<v)?i:i+1;try{localStorage.setItem(CK,JSON.stringify(ch))}catch(e){}show(cur);const n=pan.querySelector(`.gem[data-c="${k}"][data-i="${i}"]`);if(n)n.focus()};
   pan.addEventListener("click",e=>{const g=e.target.closest(".gem");if(g)gem(g)});
   pan.addEventListener("keydown",e=>{const g=e.target.closest(".gem");if(g&&(e.key===" "||e.key==="Enter")){e.preventDefault();gem(g)}});
+  {
+    const fig=document.querySelector(".fig"),fimg=fig.querySelector("img.figimg"),sw=document.getElementById("figsw");
+    const V={
+      floresta:{src:"../../img/personagens/sunniva.jpg",alt:"Sunniva de corpo inteiro, na floresta",pos:null},
+      poster:{src:"../../img/personagens/sunniva-poster.jpg",alt:"Pôster de Sunniva, Presente do Sol",
+        pos:{cab:[51,19],pes:[48.5,35],omb:[32,23],cos:[21.5,58],tro:[47,38.5],mp:[19.8,35.7],cin:[47,44.5],mi:[64,45],pe:[33,75.5]}}
+    };
+    const PEQ=["prisma","amuleto","malha","escudo","foice","pocao","kitcur","herb","bolsa"];
+    const HAB=[
+      [24.4,"Forma Estrelada","Ação bônus, gasta 1 uso de Forma Selvagem, dura 10 minutos. Você brilha (luz plena a 3 m) e escolhe uma constelação. Arqueiro: ao ativar e com ação bônus nos turnos seguintes, ataque de magia a até 18 m, 1d8+4 radiante. Taça: ao curar com espaço de magia, você ou outra criatura a até 9 m recupera mais 1d8+4 PV. Dragão: em testes de Inteligência e Sabedoria e salvaguardas de Constituição para manter concentração, 9 ou menos no d20 conta como 10."],
+      [41.2,"Raio Guia","Magia de 1º círculo, ação, alcance 36 m. Ataque de magia +7: 4d6 de dano radiante, e o próximo ataque contra o alvo antes do fim do seu próximo turno tem vantagem. Com o Prisma do Mapa Estelar na mão, 4 vezes por descanso longo sem gastar espaço."],
+      [58.5,"Presságio Cósmico","Depois do descanso longo, role um dado: par é Prosperidade, ímpar é Infortúnio. Reação quando uma criatura que você vê a até 9 m faz um teste de d20: Prosperidade soma 1d6, Infortúnio subtrai 1d6. 4 usos por descanso longo."],
+      [75.7,"Revelação Celestial","Ação bônus, 1 minuto, 1 vez por descanso longo. Escolha: Asas Celestiais (voo igual ao deslocamento), Transfiguração Radiante (3 de dano radiante em cada criatura a 3 m no fim do seu turno) ou Manto Necrótico (inimigos a 3 m: salvaguarda de Carisma CD 10 ou Amedrontados). Em todas, +3 de dano radiante ou necrótico uma vez por turno."]
+    ];
+    const xt=document.createElement("div");xt.className="pxtra";fig.appendChild(xt);
+    xt.innerHTML=PEQ.map((k,i)=>`<button type="button" class="peq" data-k="${k}" style="top:${(25.1+i*5.98).toFixed(2)}%" aria-label="${esc(I[k].n)}: ver o item"></button>`).join("")+
+      HAB.map(([x,n,d])=>`<button type="button" class="phab" style="left:${x}%" aria-label="${esc(n)}"><span class="htip ${x<35?"l":x>65?"r":""}"><b>${esc(n)}</b>${esc(d)}</span></button>`).join("");
+    xt.addEventListener("click",e=>{
+      const q=e.target.closest(".peq");if(q){abrirItem(q.dataset.k);return}
+      const h=e.target.closest(".phab");if(h){const o=!h.classList.contains("open");xt.querySelectorAll(".phab").forEach(x=>x.classList.remove("open"));h.classList.toggle("open",o)}
+    });
+    document.addEventListener("click",e=>{if(!e.target.closest(".phab"))xt.querySelectorAll(".phab.open").forEach(x=>x.classList.remove("open"))});
+    const setV=v=>{
+      const c=V[v]||V.poster;fimg.src=c.src;fimg.alt=c.alt;fig.classList.toggle("poster",v==="poster");
+      box.querySelectorAll(".slot").forEach(b=>{const sl=S.find(x=>x.id===b.dataset.s),p=c.pos&&c.pos[sl.id];b.style.left=(p?p[0]:sl.x)+"%";b.style.top=(p?p[1]:sl.y)+"%"});
+      sw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v?"true":"false"));
+      try{localStorage.setItem("ficha-sunniva-figura",v)}catch(e){}
+    };
+    sw.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setV(b.dataset.v)});
+    let v0="poster";try{v0=localStorage.getItem("ficha-sunniva-figura")||"poster"}catch(e){}
+    setV(v0);
+  }
   show(cur);
 }
 </script>
-<script src="../../dados/grimorio-sunniva.js?v=202612311852"></script>
+<script src="../../dados/grimorio-sunniva.js?v=202612311925"></script>
 <script>
 {
   const S=[
@@ -846,10 +879,10 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="sunniva"</script>
-<script src="../../js/estado.js?v=202612311852"></script>
-<script src="../../dados/sunniva.js?v=202612311852"></script>
-<script src="../../js/ferramentas.js?v=202612311852"></script>
-<script src="../../js/magia-info.js?v=202612311852"></script>
+<script src="../../js/estado.js?v=202612311925"></script>
+<script src="../../dados/sunniva.js?v=202612311925"></script>
+<script src="../../js/ferramentas.js?v=202612311925"></script>
+<script src="../../js/magia-info.js?v=202612311925"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -857,6 +890,6 @@ const w=document.createElement("div");w.className="tools2";pg[1].parentNode.inse
 ["formbar","condbar"].forEach(id=>{const e=document.getElementById(id);if(e)w.appendChild(e)});
 [".ferr",".est"].forEach(q=>{const e=document.querySelector(q);if(e)w.appendChild(e)});})();
 </script>
-<script src="../../js/topo.js?v=202612311852"></script>
+<script src="../../js/topo.js?v=202612311925"></script>
 </body>
 </html>

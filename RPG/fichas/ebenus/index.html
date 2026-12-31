@@ -196,7 +196,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .fig img.figimg{border:0;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);filter:sepia(.12) saturate(.95)}
 @media(max-width:760px){.doll{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px}}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202612311852">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202612311925">
 
 <div class="wrap">
 
@@ -533,7 +533,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   const ICO=new Set(["foicel","perola","chifre","escudo","couro","bordao","mochila","roupas","kitcur","herb","alq","bolsa","foice","coruja"]),icoSrc=k=>"../../img/itens/ebenus/"+k+".jpg";
   const invEl=document.getElementById("inv");
   {const L=[];S.forEach(sl=>sl.it.forEach(k=>{if(ICO.has(k))L.push([k,sl.id])}));
-   invEl.innerHTML=L.map(([k,sid])=>`<button type="button" data-k="${k}" data-s="${sid}" title="${esc(I[k].n)}"><img src="${icoSrc(k)}" alt="" loading="lazy"><span>${esc(I[k].n)}</span></button>`).join("");
+   invEl.innerHTML=L.map(([k,sid])=>`<button type="button" data-k="${k}" data-s="${sid}" title="${esc(I[k].n)}"><img src="${icoSrc(k)}" alt="" loading="lazy"><span>${esc(I[k].curto||I[k].n)}</span></button>`).join("");
    invEl.hidden=!L.length;
    invEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)abrirItem(b.dataset.k)});}
   const abrirItem=k=>{const sl=S.find(x=>x.it.includes(k));if(!sl)return;show(sl.id);const card=pan.querySelector(`.item[data-k="${k}"]`);if(card){card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");const r=card.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)card.scrollIntoView({behavior:"smooth",block:"nearest"})}};
@@ -591,7 +591,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   show(cur);
 }
 </script>
-<script src="../../dados/grimorio-ebenus.js?v=202612311852"></script>
+<script src="../../dados/grimorio-ebenus.js?v=202612311925"></script>
 <script>
 {
   const S=[
@@ -871,10 +871,10 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="ebenus"</script>
-<script src="../../js/estado.js?v=202612311852"></script>
-<script src="../../dados/ebenus.js?v=202612311852"></script>
-<script src="../../js/ferramentas.js?v=202612311852"></script>
-<script src="../../js/magia-info.js?v=202612311852"></script>
+<script src="../../js/estado.js?v=202612311925"></script>
+<script src="../../dados/ebenus.js?v=202612311925"></script>
+<script src="../../js/ferramentas.js?v=202612311925"></script>
+<script src="../../js/magia-info.js?v=202612311925"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -882,6 +882,6 @@ const w=document.createElement("div");w.className="tools2";pg[1].parentNode.inse
 ["formbar","condbar"].forEach(id=>{const e=document.getElementById(id);if(e)w.appendChild(e)});
 [".ferr",".est"].forEach(q=>{const e=document.querySelector(q);if(e)w.appendChild(e)});})();
 </script>
-<script src="../../js/topo.js?v=202612311852"></script>
+<script src="../../js/topo.js?v=202612311925"></script>
 </body>
 </html>

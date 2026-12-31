@@ -1,0 +1,127 @@
+/* Tema pergaminho das fichas: papel creme desgastado, molduras com cantos
+   ornamentais e tinta marrom. Carregado depois do estilo da própria ficha. */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap");
+
+:root{
+  --bg:#4a3a2b;
+  --paper:#f1e6cd;
+  --card:#f7efdc;
+  --frame:#6e4f33;
+  --ink:#2c2117;
+  --soft:#6d5841;
+  --rule:#c8b28b;
+  --hl:rgba(214,170,74,.28);
+  --hlb:#8a6418;
+  --orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%236e4f33'%3E%3Crect x='1.5' y='1.5' width='45' height='45' stroke-width='1.6'/%3E%3Crect x='5.5' y='5.5' width='37' height='37' stroke-width='.9'/%3E%3Cpath stroke-width='1.1' d='M5.5 13.5c0-5 3-8 8-8M42.5 13.5c0-5-3-8-8-8M5.5 34.5c0 5 3 8 8 8M42.5 34.5c0 5-3 8-8 8'/%3E%3C/g%3E%3Cg fill='%236e4f33'%3E%3Cpath d='M1.5 1.5h7l-7 7z'/%3E%3Cpath d='M46.5 1.5h-7l7 7z'/%3E%3Cpath d='M1.5 46.5h7l-7-7z'/%3E%3Cpath d='M46.5 46.5h-7l7-7z'/%3E%3Ccircle cx='9.5' cy='9.5' r='1.4'/%3E%3Ccircle cx='38.5' cy='9.5' r='1.4'/%3E%3Ccircle cx='9.5' cy='38.5' r='1.4'/%3E%3Ccircle cx='38.5' cy='38.5' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+body{
+  background:#4a3a2b radial-gradient(ellipse at 50% 0,#6b5640 0,#4a3a2b 60%,#2f241a 100%) fixed;
+  color:var(--ink);
+}
+
+/* Folhas: papel com manchas, borda queimada e moldura dupla com cantos */
+.page{
+  background:var(--paper) url("../../img/papel.jpg");
+  border-radius:3px;
+  box-shadow:inset 0 0 70px rgba(120,80,30,.32),inset 0 0 14px rgba(90,55,20,.35),0 6px 22px rgba(0,0,0,.45);
+  border:12px solid transparent;
+  border-image:var(--orn) 16 stretch;
+  background-clip:padding-box;
+}
+
+/* Caixas: mesma moldura de pergaminho, menor */
+.b{
+  border:9px solid transparent;
+  border-image:var(--orn) 16 stretch;
+  border-radius:0;
+  box-shadow:none;
+  background:rgba(250,243,226,.55);
+  padding:8px 10px;
+}
+.b .t,.t{
+  font-family:Cinzel,Georgia,serif !important;
+  letter-spacing:.01em;
+  font-size:.94em;
+  color:#4b3420;
+}
+
+/* Atributos: círculo e valor em tinta marrom, com aro duplo */
+.mod{
+  border-color:var(--frame) !important;
+  background:radial-gradient(circle at 50% 40%,#fbf4e2 0,#efe1c2 100%) !important;
+  box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--frame);
+  color:#3a2716;
+}
+.sc{border-color:var(--frame) !important;background:#fbf4e2 !important}
+.ab ul.sk li{border-color:var(--rule) !important}
+
+/* Campos e superfícies que eram brancos */
+.item,.todo,.formrow select,.unitsw button,.condpick button,.condexh button,
+.chg2 .gem,.recgems .gem,.ferr input,.ferr select,.ferr button,input,select,textarea{
+  background-color:var(--card);
+}
+.item{border-color:var(--rule);box-shadow:inset 0 0 18px rgba(150,110,50,.10)}
+table th{color:var(--soft)}
+table td,table th{border-color:var(--rule) !important}
+.castban{background:#f0d9cf}
+.condpick button.imp{background:#f0d9cf}
+.badge{background:#e8d6a8;color:#5a3f0d}
+.unitsw button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.dia{border-color:#3a2716}
+.dia.on,.dia.dbox.on{background:#3a2716}
+
+/* Ficha do personagem: nome em letras de livro antigo */
+.idbox input,.idbox .nm,h1{font-family:Cinzel,Georgia,serif}
+
+/* Galeria de ícones do equipamento */
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:14px}
+.inv button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
+  font:600 12px/1.15 "Barlow Condensed",sans-serif;color:#3a2716;border-radius:4px;padding:2px}
+.inv img{width:100%;max-width:84px;aspect-ratio:160/166;object-fit:cover;border-radius:3px;
+  box-shadow:0 1px 3px rgba(60,35,10,.35);transition:transform .12s,box-shadow .12s}
+.inv button:hover img,.inv button:focus-visible img{transform:translateY(-2px);box-shadow:0 4px 10px rgba(60,35,10,.45)}
+.inv button:focus-visible{outline:2px solid var(--frame);outline-offset:2px}
+.inv button.on img{box-shadow:0 0 0 3px #b7862a,0 4px 10px rgba(60,35,10,.45)}
+.item .ihead{display:flex;gap:12px;align-items:flex-start}
+.item .ihead img.ico{width:64px;flex:0 0 64px;margin:0;border:0;border-radius:3px;box-shadow:0 1px 3px rgba(60,35,10,.35)}
+.item .ihead>div{min-width:0}
+.item.flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px #b7862a}100%{box-shadow:inset 0 0 18px rgba(150,110,50,.10)}}
+
+/* Janela de descrição das magias */
+#spells td.mnome{cursor:help}
+#spells td.mnome span.mlink{border-bottom:1.5px dotted var(--frame)}
+.mpop{position:fixed;z-index:60;width:min(440px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;
+  background:var(--paper) url("../../img/papel.jpg");color:var(--ink);font:14px/1.45 Barlow,system-ui,sans-serif;
+  border:11px solid transparent;border-image:var(--orn) 16 stretch;background-clip:padding-box;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);padding:10px 14px 12px}
+.mpop h4{margin:0 26px 2px 0;font:700 19px Cinzel,Georgia,serif;color:#3a2716}
+.mpop .mc{margin:0 0 8px;font:600 12px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.mpop .mc .tag{display:inline-block;background:#e8d6a8;color:#5a3f0d;border-radius:4px;padding:0 5px;margin-left:4px}
+.mpop dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 10px;margin:0 0 8px;font-size:13.5px}
+.mpop dt{font:600 12px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--soft);padding-top:2px}
+.mpop dd{margin:0}
+.mpop p.ef{margin:0 0 10px}
+.mpop .fala{border-top:1px solid var(--rule);padding-top:8px}
+.mpop .fala b{font:600 12px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--soft);display:block;margin-bottom:3px}
+.mpop .fala q{font-style:italic;quotes:"“" "”"}
+.mpop .fala .vazia{color:var(--soft);font-style:italic}
+.mpop textarea{width:100%;box-sizing:border-box;min-height:64px;font:italic 14px/1.4 Barlow,sans-serif;border:1.5px solid var(--frame);border-radius:4px;padding:6px 8px;resize:vertical}
+.mpop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mpop .acts button{font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase;border:1.5px solid var(--frame);background:var(--card);color:var(--ink);border-radius:4px;padding:4px 10px;cursor:pointer;min-height:30px}
+.mpop .acts button.pri{background:#4b3420;color:var(--paper)}
+.mpop .x{position:absolute;top:4px;right:6px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--soft);padding:2px 6px}
+.mpop .dica{margin:8px 0 0;font-size:12px;color:var(--soft)}
+@media print{.mpop{display:none}}
+
+/* Botão do menu no tom do pergaminho */
+a.topo-menu,.topo-menu,#topoMenu{background:var(--paper) !important;color:#3a2716 !important;border-color:var(--frame) !important}
+
+/* Tabela de magias mais compacta, para caber a coluna de usos */
+.p2body table th,.p2body table td{padding:5px 5px}
+#spells td:last-child{white-space:normal;min-width:46px}
+#spells .uses{display:inline-flex;flex-wrap:wrap;gap:6px 2px;max-width:72px}
+#spells .free{white-space:normal;font-size:12px;line-height:1.1;display:inline-block}
+.p2body thead th{font-size:11px}
+#spells td:nth-child(4){white-space:normal;min-width:64px}

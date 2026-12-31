@@ -7,6 +7,8 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let hoje = {}; try { hoje = JSON.parse(localStorage.getItem(KH) || "{}"); } catch (e) {}
   let un = "m"; try { un = localStorage.getItem(KU) === "ft" ? "ft" : "m"; } catch (e) {}
+  let falas = {}; try { falas = JSON.parse(localStorage.getItem("ficha-" + G.id + "-falas") || "{}"); } catch (e) {}
+  const fala = m => (m.nome in falas ? falas[m.nome] : m.palavras) || "";
   const salvar = () => { try { localStorage.setItem(KH, JSON.stringify(hoje)); } catch (e) {} };
   const marcada = m => (m.nome in hoje ? hoje[m.nome] : m.hoje);
   const t = v => (v && typeof v === "object" ? v[un] : v) || "";
@@ -55,7 +57,7 @@
           <div class="bd">
             <p>${esc(t(m.efeito))}</p>
             <dl><dt>Alvos</dt><dd>${esc(t(m.alvos))}</dd><dt>Componentes</dt><dd>${[m.v, m.s].filter(x => x && x !== "—").join(", ")}${m.m && m.m !== "—" ? ", M (" + esc(m.m) + ")" : ""}</dd>
-            ${m.palavras ? `<dt>Palavras</dt><dd><i>${esc(m.palavras)}</i></dd>` : ""}<dt>Origem</dt><dd>${esc(m.origem)}</dd></dl>
+            ${fala(m) ? `<dt>Fala</dt><dd><i>${esc(fala(m))}</i></dd>` : ""}<dt>Origem</dt><dd>${esc(m.origem)}</dd></dl>
           </div></details>`;
       }).join("")).join("");
     contagem();

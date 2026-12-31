@@ -192,10 +192,11 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .recgems .gem.on{background:radial-gradient(circle at 35% 35%,#ff9a6b,#b3200e 70%)}
 .recgems .gem:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .doll{grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:22px}
-.fig{max-width:540px}
+.fig{max-width:540px}.figcol{min-width:0;max-width:540px}
 .fig img.figimg{border:0;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);filter:sepia(.12) saturate(.95)}
 @media(max-width:760px){.doll{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px}}
 </style>
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202612311821">
 
 <div class="wrap">
 
@@ -283,11 +284,11 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
         <div class="scroll"><table>
           <thead><tr><th>Nome</th><th>Bôn. de Atq/CD</th><th>Dano &amp; Tipo</th><th>Observações</th></tr></thead>
           <tbody id="atk">
-            <tr><td>Cajado (Bordão Místico)</td><td class="n">+7</td><td class="n">1d10+4 contundente</td><td>Ou dano de força</td></tr>
+            <tr><td>Cajado (Bordão Místico)</td><td class="n">+7</td><td class="n">1d10+4 contundente</td><td>Ou dano energético</td></tr>
             <tr><td>Foice Lunar +1</td><td class="n">+4</td><td class="n">1d4+1 cortante</td><td>Leve</td></tr>
-            <tr><td>Criar Chamas</td><td class="n">+7 (+8)</td><td class="n">2d8+4 fogo</td><td>18 m; +4 da Conjuração Poderosa</td></tr>
-            <tr><td>Raio de Gelo</td><td class="n">+7 (+8)</td><td class="n">2d8+4 frio</td><td>18 m; −3 m de deslocamento; +4 da Conjuração Poderosa</td></tr>
-            <tr><td>Sopro (frio)</td><td class="n">CD 13 Des</td><td class="n">2d10 frio</td><td>Cone 4,5 m ou linha 9 m; 3 por descanso longo</td></tr>
+            <tr><td>Criar Chamas</td><td class="n">+7 (+8)</td><td class="n">2d8+4 ígneo</td><td>18 m; +4 da Conjuração Poderosa</td></tr>
+            <tr><td>Raio de Gelo</td><td class="n">+7 (+8)</td><td class="n">2d8+4 gélido</td><td>18 m; −3 m de deslocamento; +4 da Conjuração Poderosa</td></tr>
+            <tr><td>Sopro (gélido)</td><td class="n">CD 13 Des</td><td class="n">2d10 gélido</td><td>Cone 4,5 m ou linha 9 m; 3 por descanso longo</td></tr>
             <tr><td>Auxílio da Terra</td><td class="n">CD 15 (16) Con</td><td class="n">2d6 necrótico</td><td>Esfera 3 m a 18 m; cura 2d6; gasta Forma Selvagem</td></tr>
           </tbody>
         </table></div>
@@ -398,10 +399,11 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="b"><span class="t">Equipamento no corpo</span>
     <p class="dollnote">Clique numa posição do corpo para ver o que está ali e o que cada item faz. No 5.5 não existe regra de espaços no corpo como no 3.5: os limites reais são 3 itens sintonizados, uma armadura vestida, um escudo e o que as mãos conseguem segurar. As posições abaixo servem para organizar.</p>
     <div class="doll">
-      <div class="fig">
+      <div class="figcol"><div class="fig">
         <img class="figimg" src="../../img/personagens/ebenus.jpg" alt="Ebenus de corpo inteiro">
         <div id="slots"></div>
       </div>
+        <div class="inv" id="inv" aria-label="Itens do equipamento"></div></div>
       <div class="dpanel" id="dpanel" aria-live="polite"></div>
     </div>
   </div>
@@ -509,11 +511,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     kitcur:{n:"Kit de Curandeiro",k:"Equipamento",b:["Usado pelo talento Curandeiro: ação Usar, o aliado gasta um Dado de Vida e cura o resultado + 3.","Também estabiliza uma criatura a 0 PV sem teste de Medicina."],c:{key:"kitcur",max:10,start:10,label:"Usos"}},
     herb:{n:"Kit de Herbalismo",k:"Ferramenta (proficiente)",b:["Soma +3 em testes com o kit.","Fabricação: Antitoxina, Kit de Curandeiro e Poção de Cura."]},
     alq:{n:"Suprimentos de Alquimista",k:"Ferramenta (proficiente)",b:["Soma +3 em testes com os suprimentos.","Fabricação: Ácido, Fogo Alquímico, Óleo e outros."]},
+    coruja:{n:"Coruja (familiar)",k:"Companheiro Selvagem: criatura feérica",b:["CA 11, 1 PV, voo 18 m. Sobrevoo: não provoca ataque de oportunidade ao sair do alcance de um inimigo.","Telepatia com você a até 30 m. Com uma ação bônus, você vê e ouve pelos sentidos dela até o início do seu próximo turno.","Entrega suas magias de toque: ela precisa estar a até 30 m e usa a reação dela.","Convocada com um uso de Forma Selvagem ou um espaço de magia, sem material. Some quando você termina um descanso longo."]},
     foice:{n:"Foice",k:"Arma simples, Leve",b:["Ataque +3, dano 1d4 cortante.","Reserva, caso a Foice Lunar fique para trás."]}
   };
   const S=[
     {id:"cab",n:"Cabeça",x:48,y:24,it:[],e:"Nada aqui. Espaço livre para um elmo, uma tiara ou um chapéu mágico."},
     {id:"pes",n:"Pescoço",x:52,y:35,it:["perola"]},
+    {id:"omb",n:"Ombro",x:34,y:24,it:["coruja"]},
     {id:"cos",n:"Costas",x:80,y:15,it:["bordao","mochila"]},
     {id:"tro",n:"Tronco",x:52,y:46,it:["couro","roupas"]},
     {id:"mp",n:"Mão principal",x:19,y:53,it:["foicel"]},
@@ -526,6 +530,12 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   const box=document.getElementById("slots"),pan=document.getElementById("dpanel");
   box.innerHTML=S.map(s=>`<button type="button" class="slot${s.it.length?"":" empty"}" data-s="${s.id}" style="left:${s.x}%;top:${s.y}%" aria-pressed="false" aria-label="${esc(s.n)}${s.it.length?`, ${s.it.length} ${s.it.length>1?"itens":"item"}`:", vazio"}"><span class="tip">${esc(s.n)}${s.it.length?` (${s.it.length})`:""}</span></button>`).join("");
   const gems=c=>{const v=ch[c.key]==null?c.start:ch[c.key];let h=`<div class="chg2">${esc(c.label)} (${v}/${c.max}):`;for(let i=0;i<c.max;i++)h+=`<i class="gem${i<v?" on":""}" data-c="${c.key}" data-i="${i}" data-m="${c.max}" role="button" tabindex="0" aria-label="${esc(c.label)} ${i+1}"></i>`;return h+"</div>"};
+  const ICO=new Set(["foicel","perola","chifre","escudo","couro","bordao","mochila","roupas","kitcur","herb","alq","bolsa","foice","coruja"]),icoSrc=k=>"../../img/itens/ebenus/"+k+".jpg";
+  const invEl=document.getElementById("inv");
+  {const L=[];S.forEach(sl=>sl.it.forEach(k=>{if(ICO.has(k))L.push([k,sl.id])}));
+   invEl.innerHTML=L.map(([k,sid])=>`<button type="button" data-k="${k}" data-s="${sid}" title="${esc(I[k].n)}"><img src="${icoSrc(k)}" alt="" loading="lazy"><span>${esc(I[k].n)}</span></button>`).join("");
+   invEl.hidden=!L.length;
+   invEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;show(b.dataset.s);const card=pan.querySelector(`.item[data-k="${b.dataset.k}"]`);if(card){card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");const r=card.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)card.scrollIntoView({behavior:"smooth",block:"nearest"})}});}
   let cur="cin";
   const show=id=>{
     cur=id;const s=S.find(x=>x.id===id);
@@ -533,12 +543,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     let h=`<h3>${esc(s.n)}</h3>`;
     if(!s.it.length)h+=`<p class="emptymsg">${esc(s.e)}</p>`;
     for(const k of s.it){const it=I[k];
-      h+=`<div class="item"><h4>${esc(it.n)}${it.s?'<span class="badge">Sintonizado</span>':""}</h4><p class="kind">${esc(it.k)}</p><ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+      h+=`<div class="item" data-k="${k}">${ICO.has(k)?`<div class="ihead"><img class="ico" src="${icoSrc(k)}" alt=""><div>`:""}<h4>${esc(it.n)}${it.s?'<span class="badge">Sintonizado</span>':""}</h4><p class="kind">${esc(it.k)}</p>${ICO.has(k)?"</div></div>":""}<ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
       if(it.l)h+=`<ul>${it.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
       if(it.c)h+=gems(it.c);
       if(it.img)h+=`<img src="${it.img}" alt="Carta do item ${esc(it.n)}" loading="lazy">`;
       h+="</div>";}
     pan.innerHTML=h;
+    invEl.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.s===id));
   };
   box.addEventListener("click",e=>{const b=e.target.closest(".slot");if(b)show(b.dataset.s)});
   const gem=g=>{const k=g.dataset.c,i=+g.dataset.i,c=Object.values(I).find(x=>x.c&&x.c.key===k).c,v=ch[k]==null?c.start:ch[k];ch[k]=(i<v)?i:i+1;try{localStorage.setItem(CK,JSON.stringify(ch))}catch(e){}show(cur);const n=pan.querySelector(`.gem[data-c="${k}"][data-i="${i}"]`);if(n)n.focus()};
@@ -547,7 +558,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   show(cur);
 }
 </script>
-<script src="../../dados/grimorio-ebenus.js?v=202612311449"></script>
+<script src="../../dados/grimorio-ebenus.js?v=202612311821"></script>
 <script>
 {
   const S=[
@@ -827,9 +838,10 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="ebenus"</script>
-<script src="../../js/estado.js?v=202612311449"></script>
-<script src="../../dados/ebenus.js?v=202612311449"></script>
-<script src="../../js/ferramentas.js?v=202612311449"></script>
+<script src="../../js/estado.js?v=202612311821"></script>
+<script src="../../dados/ebenus.js?v=202612311821"></script>
+<script src="../../js/ferramentas.js?v=202612311821"></script>
+<script src="../../js/magia-info.js?v=202612311821"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -837,6 +849,6 @@ const w=document.createElement("div");w.className="tools2";pg[1].parentNode.inse
 ["formbar","condbar"].forEach(id=>{const e=document.getElementById(id);if(e)w.appendChild(e)});
 [".ferr",".est"].forEach(q=>{const e=document.querySelector(q);if(e)w.appendChild(e)});})();
 </script>
-<script src="../../js/topo.js?v=202612311449"></script>
+<script src="../../js/topo.js?v=202612311821"></script>
 </body>
 </html>

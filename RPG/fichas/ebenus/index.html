@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha do Ebenus</title>
+<meta name="claude:search" content="Ficha de personagem de D&D 5.5 (regras de 2024) preenchida para Ebenus, draconato de prata druida do Círculo da Terra no nível 7, com seletor de Forma Selvagem e Polimorfia que troca atributos, CA, deslocamento e ataques. Segue o layout da ficha oficial em português: cabeçalho com nome, classe e nível, caixas de CA e pontos de vida, blocos de atributos com perícias, armas, características, e uma segunda folha de magias e história. Os campos em amarelo ficam em branco para o jogador completar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: the printed character sheet, as the player knows it
+   IDEA the official 2024 Portuguese sheet: grey framed boxes, small caps labels, ability blocks in two columns
+   PICTURE the sheet itself: page 1 then page 2, each a paper card
+   COLOUR fixed paper palette: light grey paper, mid-grey frames, black ink, pale yellow for blanks
+   TYPE Barlow Condensed for labels and big numbers + Barlow for handwriting-like entries
+   LAYOUT laptop: header band, two ability columns on the left, combat row, weapons, features and traits on the right; phone: one column in the same order */
+:root{color-scheme:light;--bg:#d9dbdd;--paper:#f3f3f1;--frame:#8e9194;--ink:#1d1f21;--soft:#55595d;--rule:#c4c6c8;--hl:#fff4b3;--hlb:#b08a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Barlow,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 40px;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+.page{background:var(--paper);border-radius:6px;padding:clamp(10px,2vw,22px);margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.b{border:3px solid var(--frame);border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3.5px var(--frame);padding:10px 12px}
+.t{display:block;font:700 13px/1.15 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;text-align:center;padding-bottom:5px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.l{display:block;font:600 11px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);border-top:1.5px solid var(--ink);padding-top:2px}
+.w{font-size:16px;min-height:22px;padding:2px 2px 0}
+.num{font:700 32px/1 "Barlow Condensed",sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.f{background:var(--hl);border-bottom:1.5px dashed var(--hlb);border-radius:3px;padding:0 4px;min-width:3.5em;display:inline-block;outline:none}
+.f:empty::before{content:attr(data-ph);color:var(--hlb);font-style:italic}
+.f:focus{box-shadow:0 0 0 2px var(--hlb)}
+/* header */
+.head{display:grid;grid-template-columns:minmax(0,2.6fr) 92px 112px minmax(0,1.5fr) minmax(0,.62fr) minmax(0,.62fr);gap:10px;align-items:stretch;margin-bottom:12px}
+.idgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px}
+.idgrid .full{grid-column:1/-1}
+.name{font:700 22px/1.2 Barlow,sans-serif}
+.lvl{border-radius:46px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.ca{border-radius:12px 12px 50px 50px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.dia{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);transform:rotate(45deg);vertical-align:middle;margin-inline:3px}
+.dia.on{background:var(--ink)}
+.hp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;height:calc(100% - 26px)}
+.hp>div{display:flex;flex-direction:column;justify-content:flex-end}
+.death{text-align:center;font:600 11px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.death .row{display:flex;justify-content:center;gap:2px;margin:4px 0 2px}
+.dbox{cursor:pointer}
+.dia.dbox.on{background:var(--ink)}
+/* body */
+.body{display:grid;grid-template-columns:200px 200px minmax(0,1fr);gap:12px;align-items:start;grid-template-rows:auto auto 1fr}
+.colA,.colB,.colR{display:grid;gap:12px}
+.prof .num{font-size:44px;padding:8px 0}
+.ab{padding:8px 10px 6px}
+.abtop{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 8px}
+.mod{width:68px;height:68px;border:3px solid var(--frame);border-radius:50%;display:grid;place-items:center;font:700 30px "Barlow Condensed",sans-serif;background:var(--paper)}
+.sc{border:2px solid var(--frame);border-radius:4px;padding:2px 10px;font:700 20px "Barlow Condensed",sans-serif}
+.cap{display:flex;justify-content:space-between;font:600 10px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.sk{list-style:none;margin:0;padding:0}
+.sk li{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:13.5px;border-top:1px solid var(--rule)}
+.sk li.sv{font-weight:600;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-bottom:2px}
+.sk b{width:24px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--ink)}
+.c{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;flex:none}
+.c.on{background:var(--ink)}
+.insp{text-align:center}
+.insp .dia{width:18px;height:18px;margin:10px auto 6px;display:block;cursor:pointer}
+.equip{grid-column:1/3;grid-row:2}
+.spec{grid-column:1/3;grid-row:3}
+
+.colR{grid-column:3;grid-row:1/4}
+.armor{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px;margin-bottom:6px}
+.armor small{font:600 10px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;width:72px}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.quad .num{font-size:28px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:500 11px "Barlow Condensed",sans-serif;text-align:left;color:var(--soft);padding:3px 6px;border-bottom:1px solid var(--rule)}
+td{padding:6px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);vertical-align:top}
+td:last-child{border-right:0}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.feat{columns:2 260px;column-gap:22px;column-rule:1px solid var(--rule);font-size:14px}
+.feat p{margin:0 0 8px;break-inside:avoid}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.txt p{margin:0 0 8px;font-size:14px}
+/* page 2 */
+.p2head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin-bottom:12px}
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.cast .num{font-size:26px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px;font-size:13px}
+.slots div{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid var(--rule)}
+.slots span{width:48px;font:600 12px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.slots em{font-style:normal;width:16px;text-align:center;font-weight:600}
+.p2body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
+.coins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;margin-top:6px}
+.coins div{border:2px solid var(--frame);border-radius:8px;padding:3px}
+.coins small{display:block;font:600 11px "Barlow Condensed",sans-serif}
+.att{list-style:none;margin:0;padding:0;font-size:14px}
+.att li{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.sync{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--soft)}
+.sync button{font:600 14px Barlow,sans-serif;min-height:40px;padding:6px 14px;border:2px solid var(--frame);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.uses{display:inline-flex;gap:2px;flex-wrap:wrap;max-width:9em}
+.use{cursor:pointer}
+.use:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.free{font-size:12px;color:var(--soft)}
+.sync button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.todo{background:#fff;border:2px solid var(--hlb);border-radius:10px;padding:12px 16px}
+.todo h2{font:700 17px "Barlow Condensed",sans-serif;margin:0 0 6px}
+.todo ol{margin:0;padding-left:20px;columns:2 300px;column-gap:28px;font-size:14px}
+.todo li{break-inside:avoid;margin-bottom:4px}
+@media(max-width:1000px){.head{grid-template-columns:minmax(0,1fr) 92px 112px}.head .hpbox{grid-column:1/2}.body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}.colR{grid-column:1/-1;grid-row:auto}.equip{grid-column:1/-1;grid-row:auto}.spec{grid-column:1/-1;grid-row:auto}}
+@media(max-width:760px){.p2head,.p2body{grid-template-columns:minmax(0,1fr)}.duo{grid-template-columns:minmax(0,1fr)}.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.head{grid-template-columns:repeat(2,minmax(0,1fr))}.head .idbox{grid-column:1/-1}.head .hpbox{grid-column:1/-1}.idgrid{grid-template-columns:minmax(0,1fr)}.body{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.cast{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}td{padding:5px 4px}}
+.formbar{margin-bottom:16px;border-color:#5b6f8a;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3.5px #5b6f8a}
+.formrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.formrow label{font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.formrow select{font:600 15px Barlow,sans-serif;min-height:40px;padding:4px 8px;border:2px solid var(--frame);border-radius:8px;background:#fff;color:var(--ink);max-width:100%;flex:1 1 260px}
+.formrow button{font:600 14px Barlow,sans-serif;min-height:40px;padding:6px 14px;border:2px solid var(--frame);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.formrow button:focus-visible,.formrow select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wsuses{display:flex;align-items:center;gap:4px;font:600 12px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.wsuses .dia{width:16px;height:16px;cursor:pointer}
+.fban{margin-top:10px;padding:10px 12px;border-radius:8px;background:#e7ecf3;border-left:5px solid #5b6f8a;font-size:14px}
+.fban h3{margin:0 0 4px;font:700 18px "Barlow Condensed",sans-serif}
+.fban p{margin:4px 0}
+.chg{background:#e7ecf3;border-radius:4px}
+.mod.chg{border-radius:50%}
+#vspd.long{font-size:20px;line-height:1.15}
+.castban{margin:0 0 8px;padding:8px 10px;border-radius:8px;background:#f6e3e1;border-left:5px solid #a34b3f;font-size:14px;font-weight:600}
+.dollnote{font-size:13px;color:var(--soft);margin:0 0 10px}
+.doll{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+.fig{position:relative;max-width:340px;width:100%;margin:0 auto}
+@media(min-width:761px){.fig{position:sticky;top:12px}}
+.fig svg{display:block;width:100%;height:auto}
+.slot{position:absolute;transform:translate(-50%,-50%);font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;min-height:32px;padding:4px 10px;border-radius:16px;border:2px solid #5b6f8a;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.slot.empty{border-style:dashed;border-color:var(--frame);color:var(--soft)}
+.slot[aria-pressed="true"]{background:#5b6f8a;color:#fff}
+.slot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.slot .cnt{display:inline-block;margin-left:4px;min-width:16px;border-radius:8px;background:#e7ecf3;color:var(--ink);padding:0 4px;font-size:11px}
+.dpanel h3{font:700 20px "Barlow Condensed",sans-serif;margin:0 0 8px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.item{border:2px solid var(--rule);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.item h4{margin:0;font:700 17px Barlow,sans-serif}
+.item .kind{font-size:13px;color:var(--soft);margin:2px 0 6px;font-style:italic}
+.item ul{margin:4px 0;padding-left:18px;font-size:14px}
+.item li{margin-bottom:3px}
+.badge{display:inline-block;font:600 11px "Barlow Condensed",sans-serif;text-transform:uppercase;border-radius:6px;padding:1px 6px;margin-left:6px;background:#efe3c2;color:#6b4e00;vertical-align:middle}
+.item img{display:block;width:100%;max-width:260px;border-radius:8px;margin-top:8px;border:1px solid var(--rule)}
+.chg2{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;font:600 12px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.chg2 .gem{width:20px;height:20px;border-radius:50%;border:2px solid #7a1f12;background:#fff;cursor:pointer}
+.chg2 .gem.on{background:radial-gradient(circle at 35% 35%,#ff9a6b,#b3200e 70%)}
+.chg2 .gem:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.emptymsg{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.doll{grid-template-columns:minmax(0,1fr)}.fig{padding:0 34px}.slot{font-size:11px;padding:3px 7px;min-height:28px}}
+.unitsw{display:inline-flex;margin-left:auto;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.unitsw button{border:0;border-radius:0;margin:0;padding:4px 10px;background:#fff;color:var(--ink);font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+.unitsw button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.unitsw button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.fury{margin:-4px 0 6px}.fury summary{cursor:pointer;font-weight:600;color:var(--soft);font-size:13px}.fury .fx{margin:6px 0 0}
+.condbar{margin-bottom:12px}
+.condbar>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.condbar>summary::-webkit-details-marker{display:none}
+.condbar>summary::before{content:"▸";font-size:13px}
+.condbar[open]>summary::before{content:"▾"}
+.condsum{font-size:13px;color:var(--soft)}
+.condsum.on{color:#7a1f12;font-weight:600}
+.condpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.condpick button{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 11px;font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.condpick button[aria-pressed="true"]{background:#7a1f12;border-color:#7a1f12;color:#fff}
+.condpick button.imp{border-style:dashed;background:#f6e3df;color:#7a1f12;border-color:#7a1f12}
+.condexh{display:flex;align-items:center;gap:8px;margin-top:8px;font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.condexh button{width:28px;height:28px;border:1.5px solid var(--ink);background:#fff;border-radius:6px;cursor:pointer;font-weight:700}
+.condexh b{min-width:16px;text-align:center;font-size:16px}
+.condexh .condclr{width:auto;padding:0 10px;margin-left:auto}
+.condout{margin-top:10px}
+.condout table{width:100%;border-collapse:collapse;font-size:14px}
+.condout th{text-align:left;width:190px;padding:5px 8px 5px 0;vertical-align:top;font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.condout td{padding:5px 0;border-bottom:1px solid #d6d6d2}
+.condout .bad{color:#7a1f12;font-weight:600}
+.condout .good{color:#1d6b3a;font-weight:600}
+.condout .sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px}
+.condout .note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.condout .rules{margin:10px 0 0;padding-left:18px;font-size:13px}
+.condout .rules li{margin:3px 0}
+.condout .dead{font-size:16px;font-weight:700;color:#7a1f12}
+@media(max-width:760px){.condout th{width:120px}.condout .sv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<div class="wrap">
+
+<div class="b formbar" id="formbar">
+  <div class="formrow">
+    <label for="formsel">Forma atual</label>
+    <select id="formsel" aria-describedby="formban"></select>
+    <button type="button" id="formreset">Voltar à forma normal</button>
+    <span class="unitsw" role="group" aria-label="Unidade de distância"><button type="button" data-u="m">Metros</button><button type="button" data-u="ft">Pés</button></span>
+    <span class="wsuses" id="wsuses" title="Usos de Forma Selvagem: clique para riscar">Forma Selvagem <i class="dia" data-u="0" role="checkbox" tabindex="0" aria-label="Uso 1"></i><i class="dia" data-u="1" role="checkbox" tabindex="0" aria-label="Uso 2"></i><i class="dia" data-u="2" role="checkbox" tabindex="0" aria-label="Uso 3"></i></span>
+  </div>
+  <div class="fban" id="formban" aria-live="polite" hidden></div>
+</div>
+
+<details class="b condbar" id="condbar">
+  <summary><span class="t" style="display:inline">Simulador de condições</span> <span id="condsum" class="condsum">nenhuma condição</span></summary>
+  <div class="condpick" id="condpick" role="group" aria-label="Condições"></div>
+  <div class="condexh"><span>Exaustão</span><button type="button" id="exhm" aria-label="Diminuir exaustão">−</button><b id="exhv">0</b><button type="button" id="exhp" aria-label="Aumentar exaustão">+</button><button type="button" id="condclr" class="condclr">Limpar tudo</button></div>
+  <div id="condout" class="condout" aria-live="polite"></div>
+</details>
+
+<section class="page" aria-label="Página 1">
+  <div class="head">
+    <div class="b idbox">
+      <div class="idgrid">
+        <div class="full"><div class="w name">Ebenus</div><span class="l">Nome do personagem</span></div>
+        <div><div class="w">Eremita</div><span class="l">Antecedente</span></div>
+        <div><div class="w">Druida</div><span class="l">Classe</span></div>
+        <div><div class="w">Draconato (Prata)</div><span class="l">Espécie</span></div>
+        <div><div class="w">Círculo da Terra</div><span class="l">Subclasse</span></div>
+      </div>
+    </div>
+    <div class="b lvl">
+      <div class="num">7</div><span class="l" style="text-align:center">Nível</span>
+      <div class="w" style="font-size:13px;margin-top:6px">23.000</div><span class="l" style="text-align:center">XP</span>
+    </div>
+    <div class="b ca">
+      <span class="t" style="border:0;margin:0;padding:0">Classe de<br>Armadura</span>
+      <div class="num" style="font-size:40px" id="vca">14</div>
+      <div style="font:600 11px 'Barlow Condensed';text-transform:uppercase">Escudo<br><i class="dia on" style="margin-top:6px"></i></div>
+    </div>
+    <div class="b hpbox">
+      <span class="t">Pontos de vida</span>
+      <div class="hp">
+        <div><div class="w"><span class="f" contenteditable data-k="hpc" data-ph="58"></span></div><span class="l">Atual</span></div>
+        <div><div class="w"><span class="f" contenteditable data-k="hpt" data-ph="0" id="hpt"></span></div><span class="l">Temp</span><span id="hptnote" style="font-size:11px;font-weight:600;line-height:1.2" hidden></span><div class="w" style="font-size:20px;font-weight:600">58</div><span class="l">Máx.</span><span style="font-size:10px;color:var(--soft);line-height:1.2;margin-top:3px">8 + 8 + 3 + 4 + 5 + 8 + 8, +2 Con por nível</span></div>
+      </div>
+    </div>
+    <div class="b">
+      <span class="t">Dados de vida</span>
+      <div class="w"><span class="f" contenteditable data-k="hdu" data-ph="0"></span></div><span class="l">Gasto</span>
+      <div class="w" style="font-weight:600">7d8</div><span class="l">Máx.</span>
+    </div>
+    <div class="b death">
+      <span class="t">Salvag. contra morte</span>
+      <div class="row"><i class="dia dbox"></i><i class="dia dbox"></i><i class="dia dbox"></i></div>Sucessos
+      <div class="row" style="margin-top:10px"><i class="dia dbox"></i><i class="dia dbox"></i><i class="dia dbox"></i></div>Falhas
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="colA">
+      <div class="b prof"><span class="t">Bônus de proficiência</span><div class="num">+3</div></div>
+      <div class="b ab" id="ab0"></div>
+      <div class="b ab" id="ab1"></div>
+      <div class="b ab" id="ab2"></div>
+      <div class="b insp"><span class="t">Inspiração heroica</span><i class="dia dbox"></i></div>
+    </div>
+
+    <div class="colB">
+      <div class="b ab" id="ab3"></div>
+      <div class="b ab" id="ab4"></div>
+      <div class="b ab" id="ab5"></div>
+    </div>
+
+    <div class="colR">
+      <div class="quad">
+        <div class="b"><span class="t">Iniciativa</span><div class="num" id="vinit">+1</div></div>
+        <div class="b"><span class="t">Deslocamento</span><div class="num" id="vspd">9 m</div></div>
+        <div class="b"><span class="t">Tamanho</span><div class="num" id="vsize">Médio</div></div>
+        <div class="b"><span class="t">Percepção passiva</span><div class="num" id="vpp">17</div></div>
+      </div>
+      <div class="b"><span class="t">Armas e truques de dano</span>
+        <div class="scroll"><table>
+          <thead><tr><th>Nome</th><th>Bôn. de Atq/CD</th><th>Dano &amp; Tipo</th><th>Observações</th></tr></thead>
+          <tbody id="atk">
+            <tr><td>Cajado (Bordão Místico)</td><td class="n">+7</td><td class="n">1d10+4 contundente</td><td>Ou dano de força</td></tr>
+            <tr><td>Foice Lunar +1</td><td class="n">+4</td><td class="n">1d4+1 cortante</td><td>Leve</td></tr>
+            <tr><td>Criar Chamas</td><td class="n">+7 (+8)</td><td class="n">2d8+4 fogo</td><td>18 m; +4 da Conjuração Poderosa</td></tr>
+            <tr><td>Raio de Gelo</td><td class="n">+7 (+8)</td><td class="n">2d8+4 frio</td><td>18 m; −3 m de deslocamento; +4 da Conjuração Poderosa</td></tr>
+            <tr><td>Sopro (frio)</td><td class="n">CD 13 Des</td><td class="n">2d10 frio</td><td>Cone 4,5 m ou linha 9 m; 3 por descanso longo</td></tr>
+            <tr><td>Auxílio da Terra</td><td class="n">CD 15 (16) Con</td><td class="n">2d6 necrótico</td><td>Esfera 3 m a 18 m; cura 2d6; gasta Forma Selvagem</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:12px;margin:6px 0 0;color:var(--soft)" id="atknote">Entre parênteses: empunhando a Foice Lunar.</p>
+      </div>
+      <div class="b"><span class="t">Características de classe</span>
+        <div class="feat">
+          <p><b>Idioma Druídico:</b> língua secreta; Falar com Animais sempre preparada.</p>
+          <p><b>Ordem Primal: Xamã:</b> um truque extra; +4 em Arcanismo e Natureza.</p>
+          <p><b>Forma Selvagem:</b> 3 usos, +7 PV temporários, ação bônus. Mantém a concentração. ND máx. 1/2, sem voo. Recupera 1 uso no descanso curto. Formas: Urso-Negro, Lobo, Crocodilo, Aranha-Lobo Gigante, Gato, Cavalo de Montaria.</p>
+          <p><b>Companheiro Selvagem:</b> gaste Forma Selvagem ou espaço de magia para Convocar Familiar (coruja negra de pontas prateadas). É feérico e some no descanso longo.</p>
+          <p><b>Círculo da Terra:</b> escolhe o terreno a cada descanso longo (padrão: Polar).</p>
+          <p><b>Auxílio da Terra:</b> ação Mágica, gasta Forma Selvagem: esfera de 3 m a até 18 m, Con ou 2d6 necrótico; um aliado na área cura 2d6.</p>
+          <p><b>Ressurgimento Selvagem:</b> sem Forma Selvagem, gaste um espaço para recuperar um uso. 1/descanso longo: troque um uso por um espaço de 1º círculo.</p>
+          <p><b>Recuperação Natural (nível 6):</b> 1/descanso longo, conjura uma magia do Círculo (1º círculo ou maior) sem gastar espaço. E 1/descanso longo, num descanso curto, recupera espaços que somem até 4 círculos (nenhum de 6º ou maior).</p>
+          <p><b>Fúria Elemental: Conjuração Poderosa (nível 7):</b> está sempre ativa: não gasta ação, uso nem espaço. Soma a Sabedoria (+4) ao dano de todo truque de Druida que causa dano.</p>
+          <details class="fury"><summary>Como e quando usar</summary><p class="fx"><b>No Ebenus:</b> Chicote de Espinhos 2d6 + 4 (média 11, ainda puxa o alvo 3 m), Criar Chamas 2d8 + 4 (média 13) e Raio de Gelo 2d8 + 4 (média 13, e o alvo perde 3 m de deslocamento). Os outros truques de dano do Grimório também ganham o +4 se forem marcados.</p><p class="fx"><b>Não soma em:</b> magias de 1º círculo ou maior, Sopro Dracônico, Auxílio da Terra e ataques na Forma Selvagem. O Bordão Místico já usa a Sabedoria no dano da arma; somar de novo depende do mestre (pela leitura estrita, não soma).</p><p class="fx"><b>Quando usar:</b> é o ataque "de graça" do Ebenus. Use um truque de dano nos turnos em que não quer gastar espaço de magia, ou depois de lançar uma magia de Concentração (Emaranhar, Paralisar Pessoa), para seguir causando dano sem perder o efeito. Contra quem resiste a frio, troque Raio de Gelo por Criar Chamas.</p><p class="fx"><b>Nível 15 (Fúria Elemental Aprimorada):</b> truques de Druida com alcance de 3 m ou mais passam a ter alcance de 90 m. A outra opção do livro, Ataque Primal (+1d8 elemental uma vez por turno ao acertar com arma ou na Forma Selvagem), não foi escolhida.</p></details>
+        </div>
+      </div>
+      <div class="b txt"><span class="t">Talentos</span>
+          <p><b>Curandeiro (origem):</b> com Kit de Curandeiro, ação Usar: o aliado gasta um Dado de Vida e cura o resultado + 3. Rerrola 1 nos dados de cura.</p>
+          <p><b>Conjurador Bélico:</b> +1 Sab; vantagem para manter concentração; magia no lugar de ataque de oportunidade; gestos com as mãos ocupadas.</p>
+        </div>
+    </div>
+
+    <div class="b equip"><span class="t">Treinamento e proficiência em equipamentos</span>
+      <div class="armor"><small>Treinamento com armadura</small><span><i class="dia on"></i>Leve</span><span><i class="dia"></i>Média</span><span><i class="dia"></i>Pesada</span><span><i class="dia on"></i>Escudos</span></div>
+      <div class="w">Armas simples</div><span class="l">Armas</span>
+      <div class="w">Kit de Herbalismo · Suprimentos de Alquimista</div><span class="l">Ferramentas</span>
+    </div>
+      <div class="b txt spec"><span class="t">Traços de espécies</span>
+          <p><b>Ancestralidade Dracônica (Prata):</b> dano de frio.</p>
+          <p><b>Resistência a dano:</b> frio.</p>
+          <p><b>Sopro:</b> substitui um ataque; ver Armas.</p>
+          <p><b>Visão no Escuro:</b> 18 m.</p>
+          <p><b>Voo Dracônico:</b> ação bônus, voo igual ao deslocamento por 10 min; 1/descanso longo.</p>
+        </div>
+  </div>
+</section>
+
+<section class="page" aria-label="Página 2">
+  <div class="p2head">
+    <div class="b"><span class="t">Conjuração</span>
+      <div class="cast">
+        <div><div class="w" style="font-weight:600">Sabedoria</div><span class="l">Habilidade de conjuração</span></div>
+        <div><div class="num">+4</div><span class="l">Modificador</span></div>
+        <div><div class="num">15 <small style="font-size:15px">(16)</small></div><span class="l">CD de magia</span></div>
+        <div><div class="num">+7 <small style="font-size:15px">(+8)</small></div><span class="l">Ataque de magia</span></div>
+      </div>
+    </div>
+    <div class="b"><span class="t">Espaços de magia</span>
+      <div class="slots">
+        <div><span>Nível 1</span><em>4</em><i class="dia dbox"></i><i class="dia dbox"></i><i class="dia dbox"></i><i class="dia dbox"></i></div>
+        <div><span>Nível 2</span><em>3</em><i class="dia dbox"></i><i class="dia dbox"></i><i class="dia dbox"></i></div>
+        <div><span>Nível 3</span><em>3</em><i class="dia dbox"></i><i class="dia dbox"></i><i class="dia dbox"></i></div>
+        <div><span>Nível 4</span><em>1</em><i class="dia dbox"></i></div><div><span>Nível 5</span><em>—</em></div><div><span>Nível 6</span><em>—</em></div>
+        <div><span>Nível 7</span><em>—</em></div><div><span>Nível 8</span><em>—</em></div><div><span>Nível 9</span><em>—</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="p2body">
+    <div class="b"><span class="t">Truques e magias preparadas</span>
+      <p class="castban" id="castban" hidden></p>
+      <div class="scroll"><table>
+        <thead><tr><th>Nível</th><th>Nome</th><th>Tempo de conjuração</th><th>Alcance</th><th>C / R / M</th><th>Notas</th><th>Usos</th></tr></thead>
+        <tbody id="spells"></tbody>
+      </table></div>
+      <div class="sync"><span id="syncmsg">Lista salva na ficha. Conectando ao Grimório…</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="clearuses" type="button">Limpar usos (descanso longo)</button><button id="syncbtn" type="button">Atualizar do Grimório</button></span></div>
+      <p style="font-size:12px;margin:6px 0 0;color:var(--soft)">C = concentração · R = ritual · M = material com custo. Usos: um losango para cada vez planejada (coluna "Vezes" do Grimório); clique para riscar. As magias marcadas na coluna "Hoje" do Grimório do Ebenus aparecem aqui.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="b txt"><span class="t">Aparência</span>
+        <p>Escamas cor de ébano com reflexo prateado; olhos prateados; chifres curtos voltados para trás.</p>
+        <p>Idade 32 anos · Altura 1,90 m · Peso 120 kg</p>
+      </div>
+      <div class="b txt"><span class="t">Histórico e personalidade</span>
+        <p>Filho de uma draconato liberta da Ilha dos Dragões, nasceu no vilarejo élfico <span class="f" contenteditable data-k="village" data-ph="nome do vilarejo"></span>, ao norte de Sylvaran, onde o rio encontra o mar. Não foi criado por um círculo: aprendeu o Druídico e as artes da natureza com Finindor, um velho gnomo druida. Depois da morte da mãe e de Finindor, sonhou com um dragão negro e prateado; ao acordar, achou a Foice Lunar na mão de uma árvore e ouviu: "É chegada a hora da colheita."</p>
+        <p>Há 15 anos, na estrada, salvou o comerciante anão Din Fãn Thur e a menina foragida Sunniva dos asseclas de Kraven, o Implacável, que desde então procura o draconato sem saber quem ele é. O anão lhe deu a Pérola do Poder.</p>
+        <p><b>Dogma:</b> uma vida por outra; a morte tem que ser limpa. <b>Defeito:</b> inflexível com a corrupção. <b>Devoção:</b> Bahamut.</p>
+      </div>
+      <div class="duo">
+        <div class="b txt"><span class="t">Tendência</span><p style="text-align:center">Leal e Neutro</p></div>
+        <div class="b txt"><span class="t">Idiomas</span><p>Comum, Dracônico, Élfico, Druídico</p></div>
+      </div>
+      <div class="b txt"><span class="t">Equipamento</span>
+        <p>Armadura de Couro, Escudo, Foice Lunar +1 (foco de conjuração), Foice, Cajado, Kit de Explorador, Kit de Herbalismo, Suprimentos de Alquimista, Kit de Curandeiro (10 usos), saco de dormir, livro de filosofia, lâmpada, 3 frascos de óleo, roupas de viajante, Chifre do Tarrasque (presente de Nilor).</p><p style="font-size:12px;color:var(--soft)">Sintonização cheia: 3 de 3. Veja cada item no corpo na página “Equipamento no corpo”.</p>
+        <p>Próximas compras: <span class="f" contenteditable data-k="buy" data-ph="Couro Batido (45 po), Poção de Cura (50 po)"></span></p>
+        <span class="l" style="border:0;text-align:center">Sintonização de item mágico (3/3)</span>
+        <ul class="att">
+          <li><i class="dia on"></i>Foice Lunar +1: +1 ataque e CD de magia; cura +1d4</li>
+          <li><i class="dia on"></i>Pérola do Poder: 1/dia, recupera espaço até 3º</li>
+          <li><i class="dia on"></i>Chifre do Tarrasque (artefato): ação, resistência a todo dano em 9 m por 10 min; 6 cargas</li>
+        </ul>
+        <div class="coins">
+          <div><small>PC</small><span class="f" contenteditable data-k="cp" data-ph="0"></span></div>
+          <div><small>PP</small><span class="f" contenteditable data-k="sp" data-ph="0"></span></div>
+          <div><small>PE</small><span class="f" contenteditable data-k="ep" data-ph="0"></span></div>
+          <div><small>PO</small><b>100</b></div>
+          <div><small>PL</small><span class="f" contenteditable data-k="pp" data-ph="0"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" aria-label="Equipamento no corpo">
+  <div class="b"><span class="t">Equipamento no corpo</span>
+    <p class="dollnote">Clique numa posição do corpo para ver o que está ali e o que cada item faz. No 5.5 não existe regra de espaços no corpo como no 3.5: os limites reais são 3 itens sintonizados, uma armadura vestida, um escudo e o que as mãos conseguem segurar. As posições abaixo servem para organizar.</p>
+    <div class="doll">
+      <div class="fig">
+        <svg viewBox="0 0 300 520" aria-hidden="true" focusable="false">
+          <g fill="#cfd2d6" stroke="#6b7075" stroke-width="3" stroke-linejoin="round">
+                                    <ellipse cx="150" cy="50" rx="34" ry="38"/>
+            <path d="M136 86 L164 86 L168 106 L132 106 Z"/>
+            <path d="M104 108 C120 100 180 100 196 108 C214 118 216 150 210 196 C206 230 200 252 196 262 L104 262 C100 252 94 230 90 196 C84 150 86 118 104 108 Z"/>
+            <path d="M100 114 C78 120 66 150 60 196 C56 226 50 250 46 270 L66 274 C72 252 82 226 88 200 C92 180 96 160 100 150 Z"/>
+            <path d="M200 114 C222 120 234 150 240 196 C244 226 250 250 254 270 L234 274 C228 252 218 226 212 200 C208 180 204 160 200 150 Z"/>
+            <circle cx="56" cy="284" r="15"/><circle cx="244" cy="284" r="15"/>
+            <path d="M104 262 L196 262 L200 300 L104 300 Z"/>
+            <path d="M106 300 L148 300 L144 410 L140 470 L112 470 L110 410 Z"/>
+            <path d="M152 300 L196 300 L190 410 L188 470 L160 470 L156 410 Z"/>
+            <path d="M106 470 L144 470 L148 492 L98 492 Z M156 470 L194 470 L202 492 L152 492 Z"/>
+          </g>
+                  </svg>
+        <div id="slots"></div>
+      </div>
+      <div class="dpanel" id="dpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<div class="todo">
+  <h2>Campos em amarelo: o que falta</h2>
+  <ol>
+    <li>Nome do vilarejo natal (o prelúdio ainda não dá um).</li>
+    <li>Próximas compras com os 100 po.</li>
+    <li>Nível 7: escolhi Conjuração Poderosa e as magias novas Aura de Vitalidade e Polimorfia; troque se preferir.</li>
+    <li>Confirmar com o mestre a troca do Kit de Herbalismo repetido pelos Suprimentos de Alquimista.</li>
+  </ol>
+  <p style="font-size:13px;margin:8px 0 0;color:var(--soft)">Clique num campo amarelo para escrever; fica salvo neste navegador. Os losangos de morte, inspiração e espaços de magia marcam e desmarcam com um clique.</p>
+</div>
+</div>
+
+<script>
+{
+  const PB=3,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
+  const BASE={ab:[10,12,14,12,19,11],svp:[3,4],
+    sk:[[["Atletismo"]],[["Acrobacia"],["Furtividade"],["Prestidigitação"]],[],[["Arcanismo",0,1],["História"],["Investigação"],["Natureza",1,1],["Religião",1]],[["Lidar com Animais"],["Intuição"],["Medicina",1],["Percepção",1],["Sobrevivência"]],[["Atuação"],["Enganação"],["Intimidação"],["Persuasão"]]],
+    notes:{2:"Vantagem para manter concentração (Conjurador Bélico)",3:"* +4 da Ordem Primal: Xamã",4:"15 + 2 Eremita + 1 Conjurador Bélico + 1 bônus do mestre"}};
+  // Livro dos Monstros 2024. ab = For, Des, Con, Int, Sab, Car; sv = salvaguardas diferentes do modificador
+  const F=[
+   {id:"urso",g:"ws",n:"Urso-Negro",nd:"1/2",size:"Médio",ca:11,hp:19,init:1,spd:"9 m · escalar 9 · nadar 9",ab:[15,12,14,2,12,7],sk:{"Percepção":5},sen:"Visão no Escuro 18 m",atk:[["Dilacerar (×2, Ataque Múltiplo)","+4","1d6+2 cortante","Alcance 1,5 m"]]},
+   {id:"lobo",g:"ws",n:"Lobo",nd:"1/4",size:"Médio",ca:12,hp:11,init:2,spd:"12 m",ab:[14,15,12,3,12,6],sk:{"Percepção":5,"Furtividade":4},sen:"Visão no Escuro 18 m",tr:"Táticas de Matilha: vantagem no ataque se um aliado não Incapacitado estiver a até 1,5 m do alvo.",atk:[["Mordida","+4","1d6+2 perfurante","Alvo Médio ou menor fica Caído"]]},
+   {id:"croc",g:"ws",n:"Crocodilo",nd:"1/2",size:"Grande",ca:12,hp:13,init:0,spd:"6 m · nadar 9",ab:[15,10,13,2,10,5],sv:{2:3},sk:{"Furtividade":2},sen:"—",tr:"Prender a Respiração: até 1 hora.",atk:[["Mordida","+4","1d8+2 perfurante","Alvo Médio ou menor: Agarrado (CD 12) e Contido"]]},
+   {id:"aranha",g:"ws",n:"Aranha-Lobo Gigante",nd:"1/4",size:"Médio",ca:13,hp:11,init:3,spd:"12 m · escalar 12",ab:[12,16,13,3,12,4],sk:{"Percepção":3,"Furtividade":7},sen:"Percepção às Cegas 3 m · Visão no Escuro 18 m",tr:"Escalada de Aranha: escala paredes e teto sem teste.",atk:[["Mordida","+5","1d4+3 perfurante + 2d4 veneno","Alcance 1,5 m"]]},
+   {id:"gato",g:"ws",n:"Gato",nd:"0",size:"Miúdo",ca:12,hp:2,init:2,spd:"12 m · escalar 12",ab:[3,15,10,3,12,7],sv:{1:4},sk:{"Percepção":3,"Furtividade":4},sen:"Visão no Escuro 18 m",tr:"Saltador: o salto usa Destreza em vez de Força.",atk:[["Arranhão","+4","1 cortante","Alcance 1,5 m"]]},
+   {id:"cmont",g:"ws",n:"Cavalo de Montaria",nd:"1/4",size:"Grande",ca:11,hp:13,init:1,spd:"18 m",ab:[16,13,12,2,11,7],sk:{},sen:"—",tr:"Carga: 240 kg.",atk:[["Cascos","+5","1d8+3 contundente","Alcance 1,5 m"]]},
+   {id:"pantera",g:"wr",n:"Pantera",nd:"1/4",size:"Médio",ca:14,hp:13,init:2,spd:"15 m · escalar 12",ab:[14,15,10,3,14,7],sk:{"Percepção":4,"Furtividade":6},sen:"Visão no Escuro 18 m",tr:"Ação bônus – Escapada Ágil: Desengajar ou Esconder.",atk:[["Dilacerar","+5","1d6+3 cortante","Alcance 1,5 m"]]},
+   {id:"cguerra",g:"wr",n:"Cavalo de Guerra",nd:"1/2",size:"Grande",ca:11,hp:19,init:1,spd:"18 m",ab:[18,12,13,2,12,7],sv:{4:3},sk:{},sen:"—",tr:"Carga: 270 kg.",atk:[["Cascos","+6","2d4+4 contundente","Após 6 m em linha reta: +2d4 e alvo Enorme ou menor fica Caído"]]},
+   {id:"macaco",g:"wr",n:"Macaco",nd:"1/2",size:"Médio",ca:12,hp:19,init:2,spd:"9 m · escalar 9",ab:[16,14,14,6,12,7],sk:{"Atletismo":5,"Percepção":3},sen:"—",tr:"Tem mãos: abre portas e carrega objetos.",atk:[["Punho (×2, Ataque Múltiplo)","+5","1d4+3 contundente","Alcance 1,5 m"],["Pedra (Recarga 6)","+5","2d6+3 contundente","7,5/15 m"]]},
+   {id:"pgmacaco",g:"po",n:"Macaco Gigante",nd:"7",size:"Enorme",ca:12,hp:168,init:5,spd:"12 m · escalar 12",ab:[23,14,18,5,12,7],sk:{"Atletismo":9,"Percepção":4,"Sobrevivência":4},sen:"—",tr:"Ação bônus – Salto: até 9 m gastando 3 m de deslocamento.",atk:[["Punho (×2, Ataque Múltiplo)","+9","3d10+6 contundente","Alcance 3 m"],["Arremesso de Pedra (Recarga 6)","CD 17 Des","7d6 contundente","Até 27 m, esfera de 1,5 m; Grande ou menor fica Caído; metade no sucesso"]]},
+   {id:"pmamute",g:"po",n:"Mamute",nd:"6",size:"Enorme",ca:13,hp:126,init:2,spd:"15 m",ab:[24,9,21,3,11,6],sv:{0:10,2:8},sk:{},sen:"—",atk:[["Chifrada (×2, Ataque Múltiplo)","+10","2d10+7 perfurante","Alcance 3 m; após 6 m em linha reta, alvo Enorme ou menor fica Caído"],["Pisotear (ação bônus)","CD 18 Des","4d10+7 contundente","Criatura Caída a 1,5 m; metade no sucesso"]]},
+   {id:"ptrice",g:"po",n:"Tricerátops",nd:"5",size:"Enorme",ca:14,hp:114,init:-1,spd:"15 m",ab:[22,9,17,2,11,5],sk:{},sen:"—",atk:[["Chifrada (×2, Ataque Múltiplo)","+9","2d12+6 perfurante","Após 6 m em linha reta: +2d8 e alvo Enorme ou menor fica Caído"]]},
+   {id:"pcroc",g:"po",n:"Crocodilo Gigante",nd:"5",size:"Enorme",ca:14,hp:85,init:-1,spd:"9 m · nadar 15",ab:[21,9,17,2,10,7],sk:{"Furtividade":5},sen:"—",tr:"Prender a Respiração: até 1 hora.",atk:[["Mordida","+8","3d10+5 perfurante","Grande ou menor: Agarrado (CD 15) e Contido"],["Cauda","+8","3d8+5 contundente","Alcance 3 m; Grande ou menor fica Caído"]]},
+   {id:"ptubarao",g:"po",n:"Tubarão Gigante",nd:"5",size:"Enorme",ca:13,hp:92,init:3,spd:"1,5 m · nadar 18",ab:[23,11,21,1,10,5],sk:{"Percepção":3},sen:"Percepção às Cegas 18 m",tr:"Respiração Aquática: só respira debaixo d'água.",atk:[["Mordida (×2, Ataque Múltiplo)","+9","3d10+6 perfurante","Vantagem se o alvo não estiver com todos os PV"]]},
+   {id:"pelefante",g:"po",n:"Elefante",nd:"4",size:"Enorme",ca:12,hp:76,init:-1,spd:"12 m",ab:[22,9,17,3,11,6],sk:{},sen:"—",atk:[["Chifrada (×2, Ataque Múltiplo)","+8","2d8+6 perfurante","Após 6 m em linha reta, alvo Enorme ou menor fica Caído"],["Pisotear (ação bônus)","CD 16 Des","2d10+6 contundente","Criatura Caída a 1,5 m; metade no sucesso"]]},
+   {id:"porca",g:"po",n:"Orca",nd:"3",size:"Enorme",ca:12,hp:90,init:2,spd:"1,5 m · nadar 18",ab:[19,14,13,3,12,7],sk:{"Percepção":3,"Furtividade":4},sen:"Percepção às Cegas 36 m",tr:"Prender a Respiração: 30 minutos.",atk:[["Mordida","+6","5d6+4 perfurante","Alcance 1,5 m"]]},
+   {id:"pescorp",g:"po",n:"Escorpião Gigante",nd:"3",size:"Grande",ca:15,hp:52,init:1,spd:"12 m",ab:[16,13,15,1,9,3],sk:{},sen:"Percepção às Cegas 18 m",atk:[["Garra (×2, Ataque Múltiplo)","+5","1d6+3 contundente","Grande ou menor: Agarrado (CD 13)"],["Ferrão","+5","1d8+3 perfurante + 2d10 veneno","No mesmo Ataque Múltiplo"]]},
+   {id:"pursop",g:"po",n:"Urso-Polar",nd:"2",size:"Grande",ca:12,hp:42,init:2,spd:"12 m · nadar 12",ab:[20,14,16,2,13,7],sk:{"Percepção":5,"Furtividade":4},sen:"Visão no Escuro 18 m",tr:"Resistência a frio.",atk:[["Dilacerar (×2, Ataque Múltiplo)","+7","1d8+5 cortante","Alcance 1,5 m"]]}
+  ];
+  const G={ws:"Forma Selvagem – formas conhecidas",wr:"Forma Selvagem – recomendadas (trocar no descanso longo)",po:"Polimorfia em si mesmo (4º círculo, ND até 7)"};
+  const mod=v=>Math.floor((v-10)/2),sg=v=>(v>=0?"+":"")+v;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const sel=document.getElementById("formsel"),ban=document.getElementById("formban"),atk=document.getElementById("atk"),atkN=document.getElementById("atknote"),cast=document.getElementById("castban");
+  const ATK0=atk.innerHTML,ATKN0=atkN.textContent;
+  sel.innerHTML='<option value="">Forma normal (Ebenus)</option>'+Object.keys(G).map(g=>`<optgroup label="${esc(G[g])}">`+F.filter(f=>f.g===g).map(f=>`<option value="${f.id}">${esc(f.n)} · ND ${f.nd} · CA ${f.ca} · ${esc(f.spd)}</option>`).join("")+"</optgroup>").join("");
+  const set=(id,v,changed)=>{const e=document.getElementById(id);e.textContent=v;e.classList.toggle("chg",!!changed)};
+  const render=f=>{
+    const ws=f&&f.g!=="po",po=f&&f.g==="po";
+    const sc=f?(po?f.ab:[f.ab[0],f.ab[1],f.ab[2],...BASE.ab.slice(3)]):BASE.ab;
+    const wisM=mod(sc[4]);let perc=0;
+    for(let i=0;i<6;i++){
+      const m=mod(sc[i]),beastSv=f?(f.sv&&f.sv[i]!=null?f.sv[i]:mod(f.ab[i])):null;
+      const own=m+(!po&&BASE.svp.includes(i)?PB:0);
+      const sv=po?beastSv:(ws?Math.max(own,beastSv):own);
+      let h=`<span class="t">${AB[i]}</span><div class="abtop"><div class="mod${f&&(po||i<3)?" chg":""}">${sg(m)}</div><div class="sc${f&&(po||i<3)?" chg":""}">${sc[i]}</div></div><div class="cap"><span>Modificador</span><span>Valor</span></div><ul class="sk"><li class="sv"><i class="c${!po&&BASE.svp.includes(i)?" on":""}"></i><b>${sg(sv)}</b>Salvaguarda</li>`;
+      for(const [n,p,mag] of BASE.sk[i]){
+        const ownS=m+(!po&&p?PB:0)+(!po&&mag?Math.max(1,wisM):0);
+        const bS=f?(f.sk[n]!=null?f.sk[n]:mod(f.ab[i])):null;
+        const v=po?bS:(ws?Math.max(ownS,bS):ownS);
+        if(n==="Percepção")perc=v;
+        h+=`<li><i class="c${!po&&p?" on":""}"></i><b>${sg(v)}</b>${esc(n)}${!po&&mag?"*":""}</li>`;
+      }
+      h+="</ul>";
+      const note=po?"":BASE.notes[i];
+      if(note)h+=`<p style="font-size:12px;margin:6px 0 0;color:var(--soft)">${esc(note)}${ws&&i===2?" – usa a Constituição da fera":""}</p>`;
+      document.getElementById("ab"+i).innerHTML=h;
+    }
+    set("vca",f?f.ca:14,!!f);set("vinit",sg(f?f.init:1),!!f);set("vspd",f?f.spd:"9 m",!!f);document.getElementById("vspd").classList.toggle("long",!!f&&f.spd.length>6);set("vsize",f?f.size:"Médio",!!f);set("vpp",10+perc,!!f);
+    const hpt=document.getElementById("hpt"),hn=document.getElementById("hptnote");
+    hpt.dataset.ph=f?String(ws?7:f.hp):"0";hn.hidden=!f;hn.textContent=f?(ws?"+7 ao se transformar":`+${f.hp} da forma`):"";
+    if(!f){atk.innerHTML=ATK0;atkN.textContent=ATKN0;cast.hidden=true;ban.hidden=true;return}
+    let rows=f.atk.map(a=>`<tr><td>${esc(a[0])}</td><td class="n">${esc(a[1])}</td><td class="n">${esc(a[2])}</td><td>${esc(a[3])}</td></tr>`).join("");
+    if(ws)rows+='<tr><td>Auxílio da Terra</td><td class="n">CD 15 Con</td><td class="n">2d6 necrótico</td><td>Característica de classe, funciona transformado; gasta outro uso de Forma Selvagem</td></tr>';
+    atk.innerHTML=rows;
+    atkN.textContent=ws?"Ataques da fera. Truques e Sopro não funcionam nesta forma.":"Ataques da fera. Sem magias, sem Sopro e sem itens (o equipamento se fundiu à forma).";
+    cast.hidden=false;
+    cast.textContent=ws?"Forma Selvagem ativa: você não pode conjurar magias, mas a concentração em uma magia conjurada antes continua.":"Polimorfia ativa: você está concentrado nela, não pode falar nem conjurar magias.";
+    ban.hidden=false;
+    ban.innerHTML=`<h3>${ws?"Forma Selvagem":"Polimorfia"}: ${esc(f.n)} (ND ${f.nd}, ${esc(f.size)})</h3>`+
+      (ws?`<p><b>Regras:</b> ação bônus · dura até 3 horas · +7 PV temporários, e os seus 58 PV continuam · não conjura, mas mantém a concentração · acaba se usar Forma Selvagem de novo, ficar Incapacitado ou morrer; sair antes custa uma ação bônus.</p><p><b>Continua seu:</b> Inteligência, Sabedoria e Carisma, características de classe, talentos, idiomas e proficiências (usa o bônus da fera se for maior). Os traços de draconato (Sopro, Voo Dracônico, resistência a frio) não funcionam.</p>`
+         :`<p><b>Regras:</b> Polimorfia em si mesmo, 4º círculo · concentração, até 1 hora · ${f.hp} PV temporários (os PV da forma); a magia acaba quando eles zeram, e você volta com os PV que tinha · não fala nem conjura · o equipamento se funde e não funciona.</p><p><b>Vira tudo da fera:</b> os seis atributos, salvaguardas e perícias. Continuam seus só os PV, os dados de vida, a tendência e a personalidade.</p>`)+
+      `<p><b>Sentidos:</b> ${esc(f.sen)}${f.tr?` · <b>Traço:</b> ${esc(f.tr)}`:""}</p>`;
+  };
+  const FK="ficha-ebenus-forma",UK2="ficha-ebenus-ws";
+  const pick=id=>{const f=F.find(x=>x.id===id)||null;sel.value=f?f.id:"";render(f);try{localStorage.setItem(FK,f?f.id:"")}catch(e){}};
+  sel.addEventListener("change",()=>pick(sel.value));
+  document.getElementById("formreset").addEventListener("click",()=>pick(""));
+  let wu=[];try{wu=JSON.parse(localStorage.getItem(UK2)||"[]")}catch(e){wu=[]}
+  document.querySelectorAll("#wsuses .dia").forEach(d=>{
+    const i=+d.dataset.u,paint=()=>{d.classList.toggle("on",!!wu[i]);d.setAttribute("aria-checked",wu[i]?"true":"false")};paint();
+    const t=()=>{wu[i]=!wu[i];paint();try{localStorage.setItem(UK2,JSON.stringify(wu))}catch(e){}};
+    d.addEventListener("click",t);d.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();t()}});
+  });
+  let start="";try{start=localStorage.getItem(FK)||""}catch(e){}
+  pick(start);
+}
+</script>
+<script>
+{
+  const I={
+    perola:{n:"Pérola do Poder",k:"Item maravilhoso, incomum",s:true,img:"img/perola-de-poder.jpg",b:["Ação de Magia com a palavra de comando: recupera um espaço de magia gasto de 3º círculo ou menor.","Uma vez usada, só volta a funcionar no próximo amanhecer.","Origem: presente de Din Fãn Thur na estrada, há 15 anos."],c:{key:"perola",max:1,start:1,label:"Uso de hoje"}},
+    couro:{n:"Armadura de Couro",k:"Armadura leve",b:["CA 11 + modificador de Destreza (+1) = 12.","Sem desvantagem em Furtividade."]},
+    roupas:{n:"Roupas de Viajante",k:"Equipamento comum",b:["Roupas resistentes para estrada, por baixo da armadura."]},
+    foicel:{n:"Foice Lunar +1",k:"Arma simples (Foice), incomum, sintonização por druida ou patrulheiro",s:true,img:"img/foice-lunar.jpg",b:["Ataque +4, dano 1d4+1 cortante. Leve.","+1 no ataque de magia e na CD das magias de druida: ataque +8, CD 16.","Serve de foco de conjuração.","Cura Lunar: ao conjurar uma magia que recupera PV empunhando a foice, role +1d4 e some à cura."]},
+    escudo:{n:"Escudo",k:"Escudo",b:["+2 na CA (já somado: CA 14).","Conjurador Bélico permite os gestos das magias mesmo com escudo e arma nas mãos."]},
+    bordao:{n:"Cajado",k:"Arma simples, Versátil",b:["Ataque +3, dano 1d6 contundente (1d8 com as duas mãos).","Com Bordão Místico (ação bônus): ataque +7, dano 1d10+4, e pode trocar para dano de força."]},
+    mochila:{n:"Mochila",k:"Kit de Explorador + itens do Eremita",b:["Itens guardados aqui:"],l:["Saco de dormir (2: um do pacote, um do Eremita)","Rações (10 dias)","Odre","Corda de cânhamo (15 m)","Pederneira e isqueiro","Tochas (2)","Óleo (5 frascos: 2 do pacote, 3 do Eremita)","Lâmpada","Livro de filosofia"]},
+    chifre:{n:"Chifre do Tarrasque",k:"Item maravilhoso (artefato), sintonização",s:true,img:"img/chifre-do-tarrasque.jpg",b:["Ação: sopra o chifre e todas as criaturas num raio de 9 m ganham resistência a todos os tipos de dano por 10 minutos.","6 cargas; cada uso gasta 1.","Recarga: depois de cada descanso longo, faça um teste de 1d20+0 contra CD 20.","Origem: dado por Nilor, o taverneiro. O pagamento é uma missão extra: conseguir o olho de um dragão negro."],c:{key:"chifre",max:6,start:4,label:"Cargas"}},
+    bolsa:{n:"Bolsa de moedas",k:"Dinheiro",b:["100 PO."]},
+    kitcur:{n:"Kit de Curandeiro",k:"Equipamento",b:["Usado pelo talento Curandeiro: ação Usar, o aliado gasta um Dado de Vida e cura o resultado + 3.","Também estabiliza uma criatura a 0 PV sem teste de Medicina."],c:{key:"kitcur",max:10,start:10,label:"Usos"}},
+    herb:{n:"Kit de Herbalismo",k:"Ferramenta (proficiente)",b:["Soma +3 em testes com o kit.","Fabricação: Antitoxina, Kit de Curandeiro e Poção de Cura."]},
+    alq:{n:"Suprimentos de Alquimista",k:"Ferramenta (proficiente)",b:["Soma +3 em testes com os suprimentos.","Fabricação: Ácido, Fogo Alquímico, Óleo e outros."]},
+    foice:{n:"Foice",k:"Arma simples, Leve",b:["Ataque +3, dano 1d4 cortante.","Reserva, caso a Foice Lunar fique para trás."]}
+  };
+  const S=[
+    {id:"cab",n:"Cabeça",x:50,y:5,it:[],e:"Nada aqui. Espaço livre para um elmo, uma tiara ou um chapéu mágico."},
+    {id:"pes",n:"Pescoço",x:50,y:18,it:["perola"]},
+    {id:"cos",n:"Costas",x:83,y:23,it:["bordao","mochila"]},
+    {id:"tro",n:"Tronco",x:50,y:33,it:["couro","roupas"]},
+    {id:"mp",n:"Mão principal",x:15,y:47,it:["foicel"]},
+    {id:"cin",n:"Cintura",x:50,y:53,it:["chifre","bolsa","kitcur","herb","alq","foice"]},
+    {id:"mi",n:"Mão inábil",x:85,y:47,it:["escudo"]},
+    {id:"pe",n:"Pés",x:50,y:96,it:[],e:"Botas comuns. Espaço livre para botas mágicas."}
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const CK="ficha-ebenus-cargas";let ch={};try{ch=JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){ch={}}
+  const box=document.getElementById("slots"),pan=document.getElementById("dpanel");
+  box.innerHTML=S.map(s=>`<button type="button" class="slot${s.it.length?"":" empty"}" data-s="${s.id}" style="left:${s.x}%;top:${s.y}%" aria-pressed="false">${esc(s.n)}${s.it.length?`<span class="cnt">${s.it.length}</span>`:""}</button>`).join("");
+  const gems=c=>{const v=ch[c.key]==null?c.start:ch[c.key];let h=`<div class="chg2">${esc(c.label)} (${v}/${c.max}):`;for(let i=0;i<c.max;i++)h+=`<i class="gem${i<v?" on":""}" data-c="${c.key}" data-i="${i}" data-m="${c.max}" role="button" tabindex="0" aria-label="${esc(c.label)} ${i+1}"></i>`;return h+"</div>"};
+  let cur="cin";
+  const show=id=>{
+    cur=id;const s=S.find(x=>x.id===id);
+    box.querySelectorAll(".slot").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===id?"true":"false"));
+    let h=`<h3>${esc(s.n)}</h3>`;
+    if(!s.it.length)h+=`<p class="emptymsg">${esc(s.e)}</p>`;
+    for(const k of s.it){const it=I[k];
+      h+=`<div class="item"><h4>${esc(it.n)}${it.s?'<span class="badge">Sintonizado</span>':""}</h4><p class="kind">${esc(it.k)}</p><ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+      if(it.l)h+=`<ul>${it.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+      if(it.c)h+=gems(it.c);
+      if(it.img)h+=`<img src="${it.img}" alt="Carta do item ${esc(it.n)}" loading="lazy">`;
+      h+="</div>";}
+    pan.innerHTML=h;
+  };
+  box.addEventListener("click",e=>{const b=e.target.closest(".slot");if(b)show(b.dataset.s)});
+  const gem=g=>{const k=g.dataset.c,i=+g.dataset.i,c=Object.values(I).find(x=>x.c&&x.c.key===k).c,v=ch[k]==null?c.start:ch[k];ch[k]=(i<v)?i:i+1;try{localStorage.setItem(CK,JSON.stringify(ch))}catch(e){}show(cur);const n=pan.querySelector(`.gem[data-c="${k}"][data-i="${i}"]`);if(n)n.focus()};
+  pan.addEventListener("click",e=>{const g=e.target.closest(".gem");if(g)gem(g)});
+  pan.addEventListener("keydown",e=>{const g=e.target.closest(".gem");if(g&&(e.key===" "||e.key==="Enter")){e.preventDefault();gem(g)}});
+  show(cur);
+}
+</script>
+<script>
+{
+  const S=[
+    ["Truque","Arte Druídica","Ação","9 m","","Instantânea",0],
+    ["Truque","Bordão Místico","Ação bônus","Toque","","1 minuto (10 rodadas)",0],
+    ["Truque","Chicote de Espinhos","Ação","9 m","","Instantânea",0],
+    ["Truque","Criar Chamas","Ação bônus","Pessoal","","10 minutos (100 rodadas)",0],
+    ["Truque","Raio de Gelo","Ação","18 m","","Sempre (terreno Polar)",0],
+    ["1","Emaranhar","Ação","27 m","C","Até 1 minuto (10 rodadas)",1],
+    ["1","Névoa Obscurecente","Ação","36 m","C","Sempre (terreno Polar)",1],
+    ["1","Palavra Curativa","Ação bônus","18 m","","Instantânea",1],
+    ["2","Aumentar/Reduzir","Ação","9 m","C","Até 1 minuto (10 rodadas)",1],
+    ["2","Paralisar Pessoa","Ação","18 m","C","Sempre (terreno Polar)",1],
+    ["2","Passo Nebuloso","Ação bônus","Pessoal","","Terreno Temperado",1],
+    ["2","Restauração Menor","Ação bônus","Toque","","Instantânea",1],
+    ["3","Aura de Vitalidade","Ação","Pessoal (emanação 9 m)","C","Até 1 minuto (10 rodadas)",1],
+    ["3","Bola de Fogo","Ação","45 m","","Terreno Árido",1],
+    ["3","Dissipar Magia","Ação","36 m","","Instantânea",1],
+    ["3","Mesclar-se às Rochas","Ação","Toque","R","8 horas",1],
+    ["3","Revivificar","Ação","Toque","M","Instantânea",1],
+    ["4","Presságio","Ação","Pessoal","R, M","Instantânea",1],
+    ["4","Convocar Elemental","Ação","27 m","C, M","Até 1 hora (600 rodadas)",1],
+    ["4","Pele-Rocha","Ação","Toque","C, M","Até 1 hora (600 rodadas)",1],
+    ["4","Tempestade Glacial","Ação","90 m","","Sempre (terreno Polar)",1]
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const tb=document.getElementById("spells"),msg=document.getElementById("syncmsg"),btn=document.getElementById("syncbtn");
+  const UK="ficha-ebenus-usos";let used={};
+  try{used=JSON.parse(localStorage.getItem(UK)||"{}")}catch(e){used={}}
+  const saveUsed=()=>{try{localStorage.setItem(UK,JSON.stringify(used))}catch(e){}};
+  const marks=(r)=>{if(r[0]==="Truque")return '<span class="free">à vontade</span>';const n=Math.max(1,Math.min(12,r[6]|0||1));let h="";for(let i=0;i<n;i++){const k=r[1]+"#"+i;h+=`<i class="dia use${used[k]?" on":""}" data-k="${esc(k)}" role="checkbox" aria-checked="${used[k]?"true":"false"}" tabindex="0" title="Marcar uso"></i>`}return '<span class="uses">'+h+'</span>'};
+  const draw=L=>{tb.innerHTML=L.map(r=>`<tr><td class="n">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="n">${esc(r[3])}</td><td class="n">${esc(r[4])}</td><td>${esc(r[5])}</td><td class="n">${marks(r)}</td></tr>`).join("")};
+  const toggle=el=>{const k=el.dataset.k;used[k]=!used[k];if(!used[k])delete used[k];el.classList.toggle("on",!!used[k]);el.setAttribute("aria-checked",used[k]?"true":"false");saveUsed()};
+  tb.addEventListener("click",e=>{const el=e.target.closest(".use");if(el)toggle(el)});
+  tb.addEventListener("keydown",e=>{const el=e.target.closest(".use");if(el&&(e.key===" "||e.key==="Enter")){e.preventDefault();toggle(el)}});
+  document.getElementById("clearuses").addEventListener("click",()=>{used={};saveUsed();tb.querySelectorAll(".use.on").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-checked","false")})});
+  draw(S);
+  const txt=v=>v==null?"":typeof v==="object"?String(v.markdown??v.shown??v.value??""):String(v);
+  const ORD={"Truque":0,"1º":1,"2º":2,"3º":3,"4º":4,"5º":5,"6º":6,"7º":7,"8º":8,"9º":9};
+  const CALL={ref:{object:"node",id:"41e6bde6-4d74"},container:{kind:"project",id:"b2a6022c-ad0d-4b87-a1c7-a1574c9b37ec"},engine:"workbook",payload:{kind:"readCells",sheet:"Magias",range:"A6:P250"}};
+  let mcp=null,busy=false;
+  const parse=res=>{
+    let p=res&&res.payload;
+    if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){p=null}}
+    if(!p&&res&&Array.isArray(res.content)){for(const c of res.content){if(c.type==="text"){try{p=JSON.parse(c.text);break}catch(e){}}}}
+    const rows=(p&&(p.value&&p.value.rows||p.rows))||null;
+    if(!rows||!rows["6"])throw new Error("formato");
+    const h=rows["6"].map(txt),ix=n=>h.indexOf(n);
+    const c={hoje:ix("Hoje"),vez:ix("Vezes"),nome:ix("Magia"),circ:ix("Círculo"),tempo:Math.max(ix("Tempo"),ix("Tempo de conjuração")),alc:ix("Alcance / área"),mat:ix("Material (M)"),dur:ix("Duração"),conc:Math.max(ix("Concentr."),ix("Concentração")),rit:ix("Ritual"),orig:ix("Origem")};
+    if(c.hoje<0||c.nome<0||c.circ<0)throw new Error("colunas");
+    const out=[];
+    for(const k of Object.keys(rows)){
+      if(+k<7)continue;const r=rows[k];
+      if(r[c.hoje]!==true)continue;
+      const nome=txt(r[c.nome]);if(!nome)continue;
+      const circ=txt(r[c.circ]),orig=txt(r[c.orig]),mat=txt(r[c.mat]);
+      const crm=[txt(r[c.conc])==="Sim"?"C":"",txt(r[c.rit])==="Sim"?"R":"",/po\b/.test(mat)?"M":""].filter(Boolean).join(", ");
+      const nota=/^Sempre/.test(orig)?orig.replace("Sempre preparada","Sempre"):txt(r[c.dur]);
+      const vz=c.vez<0?1:(+txt(r[c.vez])||1);
+      out.push([circ==="Truque"?"Truque":circ.replace("º",""),nome,txt(r[c.tempo]),txt(r[c.alc]),crm,nota,vz,ORD[circ]??99]);
+    }
+    out.sort((a,b)=>a[7]-b[7]||a[1].localeCompare(b[1],"pt"));
+    return out;
+  };
+  const sync=async()=>{
+    if(!mcp||busy)return;busy=true;btn.disabled=true;msg.textContent="Lendo o Grimório…";
+    try{
+      const L=parse(await mcp.callTool("Claude Docs","read",CALL));
+      draw(L);
+      const n=L.filter(r=>r[0]!=="Truque").length,t=L.length-n;
+      const d=new Date();msg.textContent=`Ligada ao Grimório: ${t} truques e ${n} magias · atualizada às ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+    }catch(e){
+      msg.textContent="Não consegui ler o Grimório agora. Mostrando a lista salva na ficha.";
+    }finally{busy=false;btn.disabled=false}
+  };
+  btn.addEventListener("click",sync);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync()});
+  (async()=>{
+    try{mcp=window.claude&&window.claude.use?await window.claude.use("mcp"):null}catch(e){mcp=null}
+    if(!mcp){msg.textContent="Lista salva na ficha. A ligação com o Grimório funciona quando a ficha é aberta no Claude.";btn.hidden=true;return}
+    sync();
+  })();
+  const K="ficha-ebenus-v1";
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){saved={}}
+  document.querySelectorAll(".f[data-k]").forEach(f=>{
+    if(saved[f.dataset.k])f.textContent=saved[f.dataset.k];
+    f.addEventListener("input",()=>{
+      saved[f.dataset.k]=f.textContent.trim();
+      if(!saved[f.dataset.k])f.textContent="";
+      try{localStorage.setItem(K,JSON.stringify(saved))}catch(e){}
+    });
+  });
+  document.querySelectorAll(".dbox").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("on")));
+}
+</script>
+<script>
+(function(){
+  const KEY="ficha-unidades";
+  let mode="m";try{mode=localStorage.getItem(KEY)==="ft"?"ft":"m"}catch(e){}
+  const L="(?![A-Za-zÀ-ÿ²])",N="(\\d+(?:,\\d+)?)";
+  const pn=s=>parseFloat(s.replace(",","."));
+  const fm=n=>{const r=Math.round(n*10)/10;return String(r).replace(".",",")};
+  const pw=n=>n===1?"pé":"pés";
+  const reKm=new RegExp(N+"\\s?km"+L,"g"),reCm=new RegExp(N+"\\s?cm"+L,"g"),reM=new RegExp(N+"\\s?m"+L,"g");
+  const reSp=/(escalar|voo|natação|nadar|escavação)(\s)(\d+(?:,\d+)?)(?!\d|,\d|\s?(?:m|pés|pé|km|cm)(?![A-Za-zÀ-ÿ]))/gi;
+  function toFt(t){
+    t=t.replace(reSp,(a,w,s,n)=>w+s+n+" m");
+    t=t.replace(reKm,(a,n)=>{const mi=pn(n)/1.6;return fm(mi)+" "+(mi<=1?"milha":"milhas")});
+    t=t.replace(reCm,(a,n)=>{const i=pn(n)/2.5;if(Math.abs(i-Math.round(i))>1e-6)return a;const r=Math.round(i);return r%12===0?(r/12)+" "+pw(r/12):r+" pol."});
+    t=t.replace(reM,(a,n)=>{const f=pn(n)/0.3;if(Math.abs(f-Math.round(f))>1e-6)return a;const r=Math.round(f);return r+" "+pw(r)});
+    return t;
+  }
+  const reFtBack=/(\d+(?:,\d+)?)\s?(pés|pé)(?![A-Za-zÀ-ÿ])/g,reMiBack=/(\d+(?:,\d+)?)\s?(milhas|milha)(?![A-Za-zÀ-ÿ])/g,reInBack=/(\d+)\s?pol\./g;
+  function toM(t){
+    return t.replace(reFtBack,(a,n)=>fm(pn(n)*0.3)+" m").replace(reMiBack,(a,n)=>fm(pn(n)*1.6)+" km").replace(reInBack,(a,n)=>fm(pn(n)*2.5)+" cm");
+  }
+  const orig=new WeakMap(),conv=new WeakMap();
+  const SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/;
+  function proc(n){
+    if(n.nodeType===3){
+      const p=n.parentNode;if(!p||SKIP.test(p.nodeName))return;
+      const d=n.data;
+      if(mode==="ft"){
+        if(conv.get(n)===d)return;
+        const c=toFt(d);if(c!==d){orig.set(n,d);conv.set(n,c);n.data=c}
+      }else{
+        if(orig.has(n)&&conv.get(n)===d){const o=orig.get(n);orig.delete(n);conv.delete(n);n.data=o;return}
+        if(/\d\s?(pés|pé|milha|pol\.)/.test(d)){const c=toM(d);if(c!==d)n.data=c}
+      }
+    }else if(n.nodeType===1&&!SKIP.test(n.nodeName)&&!(n.closest&&n.closest(".unitsw"))){
+      for(const c of Array.from(n.childNodes))proc(c);
+    }
+  }
+  function paint(){
+    document.querySelectorAll(".unitsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.u===mode?"true":"false"));
+  }
+  function set(m){mode=m;try{localStorage.setItem(KEY,m)}catch(e){}paint();proc(document.body)}
+  document.querySelectorAll(".unitsw button").forEach(b=>b.addEventListener("click",()=>set(b.dataset.u)));
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")proc(m.target);else m.addedNodes.forEach(proc)}})
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+  paint();if(mode==="ft")proc(document.body);
+})();
+</script>
+<script>window.CONDCFG={key:"ficha-ebenus-cond",nome:"Ebenus",atk:[["Ataque mágico",7],["com a Foice Lunar",8]],ca:14,sv:[["For",0],["Des",1],["Con",2],["Int",4],["Sab",7],["Car",0]],concAdv:"Conjurador Bélico",init:1,pp:17,spd:9}</script>
+<script>
+(function(){
+  const C=window.CONDCFG;if(!C)return;
+  const KEY=C.key;
+  const LIST=[
+   ["amedrontado","Amedrontado","Desvantagem em testes de atributo e jogadas de ataque enquanto a fonte do medo estiver na linha de visão. Não pode se aproximar voluntariamente da fonte do medo."],
+   ["atordoado","Atordoado","Fica Incapacitado. Falha automaticamente em salvaguardas de Força e Destreza. Jogadas de ataque contra você têm Vantagem."],
+   ["caido","Caído","Só pode rastejar ou gastar metade do Deslocamento para se levantar (com Deslocamento 0 não levanta). Desvantagem nas suas jogadas de ataque. Ataque contra você tem Vantagem se o atacante estiver a até 1,5 m; senão, Desvantagem."],
+   ["cego","Cego","Não consegue ver e falha automaticamente em testes de atributo que dependam da visão. Ataques contra você têm Vantagem e os seus têm Desvantagem."],
+   ["contido","Contido","Deslocamento 0. Ataques contra você têm Vantagem e os seus têm Desvantagem. Desvantagem em salvaguardas de Destreza."],
+   ["enfeiticado","Enfeitiçado","Não pode atacar quem o enfeitiçou nem o ter como alvo de ataques ou efeitos mágicos nocivos. Quem o enfeitiçou tem Vantagem em testes de interação social com você."],
+   ["envenenado","Envenenado","Desvantagem em jogadas de ataque e testes de atributo."],
+   ["imobilizado","Imobilizado","Deslocamento 0. Desvantagem em jogadas de ataque contra qualquer alvo que não seja o imobilizador. O imobilizador pode arrastá-lo (cada metro custa 1 m a mais)."],
+   ["incapacitado","Incapacitado","Não pode executar ação, Ação Bônus nem Reação. A Concentração é interrompida. Não pode falar. Desvantagem na Iniciativa se estiver Incapacitado ao rolá-la."],
+   ["inconsciente","Inconsciente","Fica Caído e Incapacitado e solta o que segura. Deslocamento 0. Ataques contra você têm Vantagem e, a até 1,5 m, são Acerto Crítico. Falha automaticamente em salvaguardas de Força e Destreza. Não percebe o que há ao redor."],
+   ["invisivel","Invisível","Vantagem na Iniciativa. Não é afetado por efeitos que exijam ver o alvo. Ataques contra você têm Desvantagem e os seus têm Vantagem (não vale contra quem consegue vê-lo)."],
+   ["paralisado","Paralisado","Fica Incapacitado. Deslocamento 0. Ataques contra você têm Vantagem e, a até 1,5 m, são Acerto Crítico. Falha automaticamente em salvaguardas de Força e Destreza."],
+   ["petrificado","Petrificado","Vira pedra (peso ×10). Fica Incapacitado. Deslocamento 0. Ataques contra você têm Vantagem. Falha automaticamente em salvaguardas de Força e Destreza. Resistência a todo dano e Imunidade a Envenenado."],
+   ["surdo","Surdo","Não consegue ouvir e falha automaticamente em testes de atributo que dependam da audição."]
+  ];
+  const NAME=Object.fromEntries(LIST.map(x=>[x[0],x[1]]));
+  let st={on:{},exh:0};
+  try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.on)st=s}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+  const pick=document.getElementById("condpick"),out=document.getElementById("condout"),sum=document.getElementById("condsum");
+  pick.innerHTML=LIST.map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="false">${n}</button>`).join("");
+  const sg=n=>(n>=0?"+":"−")+Math.abs(n);
+  const fmtM=m=>{const ft=localStorage.getItem("ficha-unidades")==="ft";return ft?Math.round(m/0.3)+" pés":String(Math.round(m*10)/10).replace(".",",")+" m"};
+  function implied(on){
+    const a=new Set(Object.keys(on).filter(k=>on[k]));
+    if(a.has("inconsciente")){a.add("caido");a.add("incapacitado")}
+    ["atordoado","paralisado","petrificado"].forEach(k=>{if(a.has(k))a.add("incapacitado")});
+    if(a.has("petrificado"))a.delete("envenenado");
+    return a;
+  }
+  function advTxt(adv,dis,inv){const G=inv?"bad":"good",B=inv?"good":"bad";
+    if(adv.length&&dis.length)return `normal <span class="note">(Vantagem por ${adv.join(", ")} e Desvantagem por ${dis.join(", ")} se anulam)</span>`;
+    if(dis.length)return `<span class="${B}">Desvantagem</span> <span class="note">(${dis.join(", ")})</span>`;
+    if(adv.length)return `<span class="${G}">Vantagem</span> <span class="note">(${adv.join(", ")})</span>`;
+    return "normal";
+  }
+  function render(){
+    const A=implied(st.on),E=st.exh,pen=2*E,has=k=>A.has(k);
+    pick.querySelectorAll("button").forEach(b=>{const k=b.dataset.c,direct=!!st.on[k];b.setAttribute("aria-pressed",(direct||A.has(k))?"true":"false");b.classList.toggle("imp",!direct&&A.has(k));b.title=!direct&&A.has(k)?"Vem de outra condição":""});
+    document.getElementById("exhv").textContent=E;
+    const names=[...A].map(k=>NAME[k]);if(E)names.push("Exaustão "+E);
+    sum.textContent=names.length?names.join(" · "):"nenhuma condição";sum.classList.toggle("on",!!names.length);
+    if(!names.length){out.innerHTML='<p class="note">Marque uma ou mais condições para ver as penalidades nos números de '+C.nome+'. Os números são os da forma normal.</p>';return}
+    if(E>=6){out.innerHTML='<p class="dead">Exaustão 6: '+C.nome+' morre.</p>';return}
+    const rows=[];
+    // seus ataques
+    let aA=[],aD=[];
+    if(has("invisivel"))aA.push("Invisível");
+    ["amedrontado","caido","cego","contido","envenenado"].forEach(k=>{if(has(k))aD.push(NAME[k])});
+    let atk=C.atk.map(([n,v])=>`${n} ${sg(v-pen)}`).join(" · ");
+    let atkExtra=has("imobilizado")?'<br><span class="note">Imobilizado: Desvantagem contra quem não for o imobilizador.</span>':"";
+    if(has("enfeiticado"))atkExtra+='<br><span class="note">Enfeitiçado: não pode atacar quem o enfeitiçou.</span>';
+    if(has("amedrontado"))atkExtra+='<br><span class="note">Amedrontado: a Desvantagem só vale com a fonte do medo à vista.</span>';
+    rows.push(["Seus ataques",has("incapacitado")?'<span class="bad">não pode atacar (Incapacitado)</span>':`${atk}${pen?` <span class="note">(−${pen} da Exaustão)</span>`:""} — ${advTxt(aA,aD)}${atkExtra}`]);
+    // contra você
+    let vA=[],vD=[];
+    ["atordoado","cego","contido","inconsciente","paralisado","petrificado"].forEach(k=>{if(has(k))vA.push(NAME[k])});
+    if(has("invisivel"))vD.push("Invisível");
+    let vs=advTxt(vA,vD,true);
+    if(has("caido")){vs+=`<br><span class="note">Caído: corpo a corpo (até 1,5 m) com Vantagem; à distância com Desvantagem.</span>`}
+    if(has("inconsciente")||has("paralisado"))vs+='<br><span class="bad">Acerto a até 1,5 m é Acerto Crítico automático.</span>';
+    rows.push(["Ataques contra você",`CA ${C.ca} — `+vs]);
+    // testes
+    let tD=[];["amedrontado","envenenado"].forEach(k=>{if(has(k))tD.push(NAME[k])});
+    let t=advTxt([],tD)+(pen?` <span class="bad">−${pen}</span> em todo teste (Exaustão)`:"");
+    if(has("cego"))t+='<br><span class="bad">Falha automática</span> em testes que dependem da visão.';
+    if(has("surdo"))t+='<br><span class="bad">Falha automática</span> em testes que dependem da audição.';
+    if(has("enfeiticado"))t+='<br><span class="note">Quem o enfeitiçou tem Vantagem em testes sociais com você.</span>';
+    rows.push(["Testes de atributo e perícia",t]);
+    // salvaguardas
+    const auto=["atordoado","inconsciente","paralisado","petrificado"].filter(has).map(k=>NAME[k]);
+    const sv=C.sv.map(([n,v],i)=>{
+      if((i===0||i===1)&&auto.length)return `<span><b>${n}</b> <span class="bad">falha automática</span></span>`;
+      let s=`<b>${n}</b> ${sg(v-pen)}`;
+      if(i===1&&has("contido"))s+=' <span class="bad">Desv.</span>';
+      return `<span>${s}</span>`}).join("");
+    rows.push(["Salvaguardas",`<div class="sv">${sv}</div>${pen?`<span class="note">Já com −${pen} da Exaustão.</span> `:""}${auto.length?`<span class="note">Falha automática em Força e Destreza por ${auto.join(", ")}.</span>`:""}`]);
+    // concentração
+    let conc=has("incapacitado")?'<span class="bad">interrompida (Incapacitado)</span>':`salvaguarda de Constituição ${sg(C.sv[2][1]-pen)}${C.concAdv?" com Vantagem ("+C.concAdv+")":""}`;
+    rows.push(["Concentração",conc]);
+    // iniciativa
+    let iA=[],iD=[];if(has("invisivel"))iA.push("Invisível");if(has("incapacitado"))iD.push("Incapacitado");
+    rows.push(["Iniciativa",`${sg(C.init-pen)} — ${advTxt(iA,iD)}`]);
+    // percepção passiva
+    let pp=C.pp,ppn=[];
+    if(tD.length){pp-=5;ppn.push("−5 pela Desvantagem")}
+    let ppt=`${pp}${ppn.length?` <span class="note">(${ppn.join(", ")})</span>`:""}`;
+    if(has("cego"))ppt+='<br><span class="note">Cego: não percebe nada que dependa da visão.</span>';
+    if(has("surdo"))ppt+='<br><span class="note">Surdo: não percebe nada que dependa da audição.</span>';
+    if(has("inconsciente"))ppt='<span class="bad">não percebe nada (Inconsciente)</span>';
+    rows.push(["Percepção passiva",ppt]);
+    // deslocamento
+    const zero=["contido","imobilizado","inconsciente","paralisado","petrificado"].filter(has).map(k=>NAME[k]);
+    let sp;
+    if(zero.length)sp=`<span class="bad">0</span> <span class="note">(${zero.join(", ")})</span>`;
+    else{let v=Math.max(0,C.spd-1.5*E);sp=`${fmtM(v)}${E?` <span class="note">(${fmtM(C.spd)} − ${fmtM(1.5*E)} da Exaustão)</span>`:""}`;
+      if(has("caido"))sp+=`<br><span class="note">Caído: levantar custa ${fmtM(Math.floor(v/1.5/2)*1.5)} (metade); rastejar custa o dobro.</span>`;
+      if(has("amedrontado"))sp+='<br><span class="note">Não pode se aproximar da fonte do medo.</span>'}
+    rows.push(["Deslocamento",sp]);
+    // ações
+    let ac=has("incapacitado")?'<span class="bad">nenhuma ação, Ação Bônus ou Reação</span>':"normais";
+    if(has("incapacitado")||has("petrificado"))ac+='<br><span class="bad">Não pode falar</span>: magias com componente Verbal não saem.';
+    if(has("cego"))ac+='<br><span class="note">Magias que exigem ver o alvo não funcionam.</span>';
+    rows.push(["Ações e conjuração",ac]);
+    if(has("petrificado"))rows.push(["Dano",'<span class="good">Resistência a todo dano</span>; Imunidade a Envenenado.']);
+    if(has("inconsciente"))rows.push(["Equipamento",'Solta tudo o que estiver segurando (a Foice ou o foco cai no chão).']);
+    const rules=[...A].map(k=>LIST.find(x=>x[0]===k)).map(x=>`<li><b>${x[1]}:</b> ${x[2]}</li>`).join("")+(E?`<li><b>Exaustão ${E}:</b> todo Teste de D20 tem −${pen}; Deslocamento −${fmtM(1.5*E)}. Descanso Longo remove 1 nível; no nível 6, morte.</li>`:"");
+    out.innerHTML=`<table>${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table><ul class="rules">${rules}</ul><p class="note">Valores da forma normal de ${C.nome}. Condições tracejadas vêm de outra condição marcada.</p>`;
+  }
+  pick.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.c;st.on[k]=!st.on[k];if(!st.on[k])delete st.on[k];save();render()});
+  document.getElementById("exhp").addEventListener("click",()=>{st.exh=Math.min(6,st.exh+1);save();render()});
+  document.getElementById("exhm").addEventListener("click",()=>{st.exh=Math.max(0,st.exh-1);save();render()});
+  document.getElementById("condclr").addEventListener("click",()=>{st={on:{},exh:0};save();render()});
+  document.querySelectorAll(".unitsw button").forEach(b=>b.addEventListener("click",()=>setTimeout(render,0)));
+  render();
+})();
+</script>
+</body>
+</html>

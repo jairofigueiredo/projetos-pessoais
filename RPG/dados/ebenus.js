@@ -33,13 +33,10 @@ window.PERSONAGEM = {
     { nome: "Chifre do Tarrasque", dur: { min: 10 }, conc: false, liga: "chifre" },
     { nome: "Voo Dracônico", dur: { min: 10 }, conc: false }
   ],
-  criaturasPreset: [
-    { nome: "Coruja (familiar)", img: "../../img/personagens/coruja-token.png", ca: 11, pv: 1, notas: "Voo 18 m, Sobrevoo, Visão no Escuro 36 m, Percepção +5. Não ataca. Entrega magias de toque. Some no Descanso Longo.", someNoLongo: true },
-    { nome: "Espírito Elemental de Terra (4º)", ca: 15, pv: 50, notas: "Deslocamento 12 m, Escavação 12 m. 2 Pancadas: +7 (+8 com a Foice), 1d10 + 8 Contundente. Resistência a Cortante e Perfurante.", efeito: "Convocar Elemental" },
-    { nome: "Espírito Elemental de Ar (4º)", ca: 15, pv: 50, notas: "Voo 12 m (paira). 2 Pancadas: +7 (+8 com a Foice), 1d10 + 8 Elétrico. Estado Amorfo.", efeito: "Convocar Elemental" },
-    { nome: "Espírito Elemental de Água (4º)", ca: 15, pv: 50, notas: "Natação 12 m. 2 Pancadas: +7 (+8 com a Foice), 1d10 + 8 Gélido. Estado Amorfo.", efeito: "Convocar Elemental" },
-    { nome: "Espírito Elemental de Fogo (4º)", ca: 15, pv: 50, notas: "2 Pancadas: +7 (+8 com a Foice), 1d10 + 8 Ígneo. Estado Amorfo.", efeito: "Convocar Elemental" }
-  ],
+  familiar: "coruja",
+  ataqueTxt: "+7 (+8 com a Foice Lunar)",
+  cdTxt: "15 (16 com a Foice Lunar)",
+  criaturasPreset: [],
   recursos: [
     { id: "sopro", nome: "Sopro Dracônico", max: 3, marcador: "Sopro" },
     { id: "voo", nome: "Voo Dracônico", max: 1, marcador: "Voo Dracônico" }

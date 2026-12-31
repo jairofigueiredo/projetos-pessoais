@@ -25,9 +25,10 @@ window.PERSONAGEM = {
     { nome: "Movimentação Livre", dur: { h: 1 }, conc: false },
     { nome: "Revelação Celestial", dur: { min: 1 }, conc: false }
   ],
-  criaturasPreset: [
-    { nome: "Corvo (familiar)", ca: 12, pv: 2, notas: "Deslocamento 3 m, Voo 15 m, Percepção +3, Mímica. Não ataca. Entrega magias de toque. Some no Descanso Longo.", someNoLongo: true }
-  ],
+  familiar: "corvo",
+  ataqueTxt: "+7",
+  cdTxt: "15",
+  criaturasPreset: [],
   recursos: [
     { id: "maos", nome: "Mãos Curativas", max: 1, marcador: "Mãos Curativas" },
     { id: "revel", nome: "Revelação Celestial", max: 1, marcador: "Revelação Celestial" },

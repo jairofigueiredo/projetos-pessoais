@@ -1,6 +1,6 @@
-<script src="../../js/topo.js?v=202612311944" defer></script>
-<link rel="stylesheet" href="../../css/diario.css?v=202612311944">
-<script src="../../js/diario.js?v=202612311944" defer></script>
+<script src="../../js/topo.js?v=202612311957" defer></script>
+<link rel="stylesheet" href="../../css/diario.css?v=202612311957">
+<script src="../../js/diario.js?v=202612311957" defer></script>
 # Ebenus – notas de criação da ficha
 
 Personagem de Jairo.

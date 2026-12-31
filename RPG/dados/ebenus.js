@@ -40,6 +40,10 @@ window.PERSONAGEM = {
     { nome: "Espírito Elemental de Água (4º)", ca: 15, pv: 50, notas: "Natação 12 m. 2 Pancadas: +7 (+8 com a Foice), 1d10 + 8 Gélido. Estado Amorfo.", efeito: "Convocar Elemental" },
     { nome: "Espírito Elemental de Fogo (4º)", ca: 15, pv: 50, notas: "2 Pancadas: +7 (+8 com a Foice), 1d10 + 8 Ígneo. Estado Amorfo.", efeito: "Convocar Elemental" }
   ],
+  recursos: [
+    { id: "sopro", nome: "Sopro Dracônico", max: 3, marcador: "Sopro" },
+    { id: "voo", nome: "Voo Dracônico", max: 1, marcador: "Voo Dracônico" }
+  ],
   lembretesCurto: [
     "Recuperação Natural: até 4 círculos de espaços, uma vez por Descanso Longo.",
     "Forma Selvagem: 1 uso de volta."

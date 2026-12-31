@@ -200,9 +200,11 @@
   function pintarEspacos() {
     linhas.forEach((ln, i) => {
       ln.querySelectorAll(".dia").forEach((dm, j) => {
-        dm.classList.toggle("on", j < st.usados[i]);
+        const livre = j < P.espacos[i] - st.usados[i];
+        dm.classList.toggle("on", livre);
         dm.setAttribute("role", "checkbox"); dm.setAttribute("tabindex", "0");
-        dm.setAttribute("aria-checked", j < st.usados[i] ? "true" : "false");
+        dm.setAttribute("aria-checked", livre ? "true" : "false");
+        dm.title = livre ? "Disponível: clique para gastar" : "Gasto: clique para recuperar";
         dm.setAttribute("aria-label", `Espaço de ${i + 1}º círculo ${j + 1}`);
       });
     });
@@ -224,8 +226,7 @@
     const li = linhas.findIndex(l => l.contains(dm));
     if (li >= 0) {
       e.stopPropagation();
-      const j = Array.from(linhas[li].querySelectorAll(".dia")).indexOf(dm);
-      st.usados[li] = j < st.usados[li] ? j : j + 1;
+      st.usados[li] = dm.classList.contains("on") ? Math.min(P.espacos[li], st.usados[li] + 1) : Math.max(0, st.usados[li] - 1);
       salvar(); pintarEspacos();
       if (st.usados[li] === P.espacos[li]) {
         const maior = P.espacos.findIndex((n, k) => k > li && st.usados[k] < n);
@@ -250,7 +251,7 @@
 
   // ---------- Descansos ----------
   const rest = $("ferrRest");
-  const usosForma = () => Array.from(document.querySelectorAll("#wsuses .dia.on"));
+  const usosForma = () => Array.from(document.querySelectorAll("#wsuses .dia:not(.on)"));
   const lista = arr => arr.length ? `<ul class="ferr-list">${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
 
   $("ferrCurto").addEventListener("click", () => {
@@ -319,14 +320,16 @@
       guardarHist();
       gravar("hpc", P.pvMax); gravar("hpt", 0); gravar("hdu", 0);
       st.usados = P.espacos.map(() => 0); st.mortes = { s: 0, f: 0 }; st.recNatUsada = false;
-      st.ativos.forEach(a => ligar(a, false)); st.ativos = []; st.criaturas = [];
+      st.ativos.forEach(a => ligar(a, false)); st.ativos = []; st.criaturas = []; st.recursos = {};
+      try { localStorage.removeItem("ficha-" + P.id + "-usos"); } catch (e) {}
+      document.querySelectorAll("#spells .use").forEach(x => { x.classList.add("on"); x.setAttribute("aria-checked", "true"); });
       usosForma().forEach(x => x.click());
       const ex = document.getElementById("exhm"), exv = document.getElementById("exhv");
       let exTxt = "";
       if (ex && exv && +exv.textContent > 0) { ex.click(); exTxt = ` Exaustão agora ${exv.textContent}.`; }
       salvar(); pintarEspacos(); pintarMortes(); pintarPv(); rest.hidden = true;
-      pintarAtivos(); pintarCriaturas();
-      msg(`<b>Descanso Longo feito.</b> PV ${P.pvMax}/${P.pvMax}, Dados de Vida, espaços e Forma Selvagem completos. Efeitos e criaturas invocadas terminaram.${exTxt}`);
+      pintarAtivos(); pintarCriaturas(); pintarRecursos();
+      msg(`<b>Descanso Longo feito.</b> PV ${P.pvMax}/${P.pvMax}, Dados de Vida, espaços, usos de magias, Forma Selvagem e recursos completos. Efeitos e criaturas invocadas terminaram.${exTxt}`);
     };
   });
 
@@ -448,5 +451,25 @@
     salvar(); pintarCriaturas();
   });
 
-  pintarPv(); pintarEspacos(); pintarMortes(); pintarAtivos(); pintarCriaturas();
+  // ---------- Recursos por Descanso Longo (Sopro Dracônico etc.) ----------
+  if (!st.recursos) st.recursos = {};
+  const recs = P.recursos || [];
+  function pintarRecursos() {
+    recs.forEach(r => {
+      const el = document.getElementById("rec-" + r.id); if (!el) return;
+      const gastos = st.recursos[r.id] || 0, livres = r.max - gastos;
+      el.innerHTML = Array.from({ length: r.max }, (_, i) => `<i class="gem${i < livres ? " on" : ""}" role="checkbox" tabindex="0" aria-checked="${i < livres}" aria-label="${esc(r.nome)} ${i + 1}" title="${i < livres ? "Disponível: clique para gastar" : "Gasto: clique para recuperar"}"></i>`).join("") + `<span class="ferr-note">${livres}/${r.max}</span>`;
+    });
+  }
+  recs.forEach(r => {
+    const alvo = Array.from(document.querySelectorAll("section.page p b")).find(b => b.textContent.trim().indexOf(r.marcador) === 0);
+    if (!alvo) return;
+    const span = document.createElement("span"); span.className = "recgems"; span.id = "rec-" + r.id;
+    alvo.parentNode.appendChild(span);
+    const usar = g => { const on = g.classList.contains("on"); st.recursos[r.id] = Math.max(0, Math.min(r.max, (st.recursos[r.id] || 0) + (on ? 1 : -1))); salvar(); pintarRecursos(); };
+    span.addEventListener("click", e => { const g = e.target.closest(".gem"); if (g) { e.stopPropagation(); usar(g); } });
+    span.addEventListener("keydown", e => { const g = e.target.closest(".gem"); if (g && (e.key === " " || e.key === "Enter")) { e.preventDefault(); usar(g); } });
+  });
+
+  pintarPv(); pintarEspacos(); pintarMortes(); pintarAtivos(); pintarCriaturas(); pintarRecursos();
 })();

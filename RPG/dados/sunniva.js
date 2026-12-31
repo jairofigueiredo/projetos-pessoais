@@ -28,6 +28,11 @@ window.PERSONAGEM = {
   criaturasPreset: [
     { nome: "Corvo (familiar)", ca: 12, pv: 2, notas: "Deslocamento 3 m, Voo 15 m, Percepção +3, Mímica. Não ataca. Entrega magias de toque. Some no Descanso Longo.", someNoLongo: true }
   ],
+  recursos: [
+    { id: "maos", nome: "Mãos Curativas", max: 1, marcador: "Mãos Curativas" },
+    { id: "revel", nome: "Revelação Celestial", max: 1, marcador: "Revelação Celestial" },
+    { id: "pressagio", nome: "Presságio Cósmico", max: 4, marcador: "Presságio Cósmico" }
+  ],
   lembretesCurto: [
     "Forma Selvagem: 1 uso de volta (também serve para a Forma Estrelada)."
   ],

@@ -310,12 +310,9 @@ Se a teoria estiver certa, o ritual é levar as taças ao sarcófago na ordem do
 
 ## Perguntas em aberto para o mestre e o grupo
 
-- [ ] Respondida: o grupo ainda está em Aurindor.
-- [ ] Respondida: o Ebenus não ganhou o nível de bruxo nem as asas de fada, porque não estava no grupo na época do pacto. A ficha continua só de Druida.
 - [ ] A anotação “Ranger, atributo de conjuração 14” é do Rousef?
 - [ ] Nilor deu prazo para o olho do dragão negro? Ele disse onde encontrar o dragão?
 - [ ] Quantas poções de cada tipo o grupo tem, e quem carrega cada uma?
-- [ ] Respondida: os 3 dias de Desvantagem do Ebenus vêm da carta do baralho mágico (veja a seção do baralho). Hoje é o último dia.
 - [ ] A Estalagem do Cavalo Manco fica em Aurindor? Nilor é o dono?
 - [ ] Qual é a espécie de Koppa Kabana? No 5.5, o povo tartaruga é o dos tortles, mas pode ser uma espécie própria do mundo do mestre.
 - [ ] Quem é Levanda, que está em Veyra?
@@ -323,6 +320,4 @@ Se a teoria estiver certa, o ritual é levar as taças ao sarcófago na ordem do
 - [ ] O elmo de dragão do Rousef dá Sopro de Dragão Ácido 3 vezes por dia? Qual o dano e a CD?
 - [ ] Como funciona exatamente o benefício do Maug ao matar alguém (o teste adicional contra a morte)?
 - [ ] Narrar a parte da fada que liga a dominação do Gustav e a maldição dos 3 dias do Ebenus
-
-* [ ] O pacto com Falarandus tem prazo para matar Kassian? O que acontece se o grupo não cumprir, e quem é cobrado: o grupo todo ou Ebenus, que quebrou o selo?
-* [ ] Respondida: a dominação do Gustav veio da mesma fada caótica do pacto, que deu o nível de bruxo e as asas de fada. Falta narrar essa parte da história.
+- [ ] O pacto com Falarandus tem prazo para matar Kassian? O que acontece se o grupo não cumprir, e quem é cobrado: o grupo todo ou Ebenus, que quebrou o selo?

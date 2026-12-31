@@ -181,6 +181,14 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .fig img.figimg{display:block;width:100%;height:auto;border-radius:10px;border:2px solid var(--frame)}
 .tools2{margin:4px 0 0}
 @media(max-width:560px){.idbox .tok{width:64px;height:64px}}
+.slot{width:13%;aspect-ratio:1;min-height:0;padding:0;border-radius:50%;border:2px dashed rgba(255,255,255,.85);background:rgba(0,0,0,.12);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.slot.empty{border-color:rgba(255,255,255,.55);background:rgba(0,0,0,.05)}
+.slot:hover,.slot:focus-visible{border-style:solid;border-color:#fff;background:rgba(255,255,255,.15);outline:none}
+.slot[aria-pressed="true"]{border-style:solid;border-color:#ffd66b;background:rgba(255,214,107,.18)}
+.slot .tip{display:none;position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;font:700 12px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;background:#1d1f21;color:#fff;border-radius:6px;padding:3px 8px;pointer-events:none;z-index:3}
+.slot:hover .tip,.slot:focus-visible .tip,.slot[aria-pressed="true"] .tip{display:block}
+.recgems{display:inline-flex;gap:5px;align-items:center;margin-left:6px;vertical-align:middle}
+.recgems .gem{display:inline-block;width:16px;height:16px;box-sizing:border-box}
 </style>
 
 <div class="wrap">
@@ -191,7 +199,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     <select id="formsel" aria-describedby="formban"></select>
     <button type="button" id="formreset">Voltar à forma normal</button>
     <span class="unitsw" role="group" aria-label="Unidade de distância"><button type="button" data-u="m">Metros</button><button type="button" data-u="ft">Pés</button></span>
-    <span class="wsuses" id="wsuses" title="Usos de Forma Selvagem: clique para riscar">Forma Selvagem <i class="dia" data-u="0" role="checkbox" tabindex="0" aria-label="Uso 1"></i><i class="dia" data-u="1" role="checkbox" tabindex="0" aria-label="Uso 2"></i><i class="dia" data-u="2" role="checkbox" tabindex="0" aria-label="Uso 3"></i></span>
+    <span class="wsuses" id="wsuses" title="Usos de Forma Selvagem: cheio é disponível, clique para gastar">Forma Selvagem <i class="dia" data-u="0" role="checkbox" tabindex="0" aria-label="Uso 1"></i><i class="dia" data-u="1" role="checkbox" tabindex="0" aria-label="Uso 2"></i><i class="dia" data-u="2" role="checkbox" tabindex="0" aria-label="Uso 3"></i></span>
   </div>
   <div class="fban" id="formban" aria-live="polite" hidden></div>
 </div>
@@ -482,7 +490,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   document.getElementById("formreset").addEventListener("click",()=>pick(""));
   let wu=[];try{wu=JSON.parse(localStorage.getItem(UK2)||"[]")}catch(e){wu=[]}
   document.querySelectorAll("#wsuses .dia").forEach(d=>{
-    const i=+d.dataset.u,paint=()=>{d.classList.toggle("on",!!wu[i]);d.setAttribute("aria-checked",wu[i]?"true":"false")};paint();
+    const i=+d.dataset.u,paint=()=>{d.classList.toggle("on",!wu[i]);d.setAttribute("aria-checked",wu[i]?"false":"true")};paint();
     const t=()=>{wu[i]=!wu[i];paint();try{localStorage.setItem(UK2,JSON.stringify(wu))}catch(e){}};
     d.addEventListener("click",t);d.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();t()}});
   });
@@ -520,7 +528,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const CK="ficha-ebenus-cargas";let ch={};try{ch=JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){ch={}}
   const box=document.getElementById("slots"),pan=document.getElementById("dpanel");
-  box.innerHTML=S.map(s=>`<button type="button" class="slot${s.it.length?"":" empty"}" data-s="${s.id}" style="left:${s.x}%;top:${s.y}%" aria-pressed="false">${esc(s.n)}${s.it.length?`<span class="cnt">${s.it.length}</span>`:""}</button>`).join("");
+  box.innerHTML=S.map(s=>`<button type="button" class="slot${s.it.length?"":" empty"}" data-s="${s.id}" style="left:${s.x}%;top:${s.y}%" aria-pressed="false" aria-label="${esc(s.n)}${s.it.length?`, ${s.it.length} ${s.it.length>1?"itens":"item"}`:", vazio"}"><span class="tip">${esc(s.n)}${s.it.length?` (${s.it.length})`:""}</span></button>`).join("");
   const gems=c=>{const v=ch[c.key]==null?c.start:ch[c.key];let h=`<div class="chg2">${esc(c.label)} (${v}/${c.max}):`;for(let i=0;i<c.max;i++)h+=`<i class="gem${i<v?" on":""}" data-c="${c.key}" data-i="${i}" data-m="${c.max}" role="button" tabindex="0" aria-label="${esc(c.label)} ${i+1}"></i>`;return h+"</div>"};
   let cur="cin";
   const show=id=>{
@@ -543,7 +551,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   show(cur);
 }
 </script>
-<script src="../../dados/grimorio-ebenus.js?v=202612311301"></script>
+<script src="../../dados/grimorio-ebenus.js?v=202612311315"></script>
 <script>
 {
   const S=[
@@ -574,12 +582,12 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   const UK="ficha-ebenus-usos";let used={};
   try{used=JSON.parse(localStorage.getItem(UK)||"{}")}catch(e){used={}}
   const saveUsed=()=>{try{localStorage.setItem(UK,JSON.stringify(used))}catch(e){}};
-  const marks=(r)=>{if(r[0]==="Truque")return '<span class="free">à vontade</span>';const n=Math.max(1,Math.min(12,r[6]|0||1));let h="";for(let i=0;i<n;i++){const k=r[1]+"#"+i;h+=`<i class="dia use${used[k]?" on":""}" data-k="${esc(k)}" role="checkbox" aria-checked="${used[k]?"true":"false"}" tabindex="0" title="Marcar uso"></i>`}return '<span class="uses">'+h+'</span>'};
+  const marks=(r)=>{if(r[0]==="Truque")return '<span class="free">à vontade</span>';const n=Math.max(1,Math.min(12,r[6]|0||1));let h="";for(let i=0;i<n;i++){const k=r[1]+"#"+i;h+=`<i class="dia use${used[k]?"":" on"}" data-k="${esc(k)}" role="checkbox" aria-checked="${used[k]?"false":"true"}" tabindex="0" title="Cheio: disponível. Vazio: gasto." aria-label="Uso ${i+1}"></i>`}return '<span class="uses">'+h+'</span>'};
   const draw=L=>{tb.innerHTML=L.map(r=>`<tr><td class="n">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="n">${esc(r[3])}</td><td class="n">${esc(r[4])}</td><td>${esc(r[5])}</td><td class="n">${marks(r)}</td></tr>`).join("")};
-  const toggle=el=>{const k=el.dataset.k;used[k]=!used[k];if(!used[k])delete used[k];el.classList.toggle("on",!!used[k]);el.setAttribute("aria-checked",used[k]?"true":"false");saveUsed()};
+  const toggle=el=>{const k=el.dataset.k;used[k]=!used[k];if(!used[k])delete used[k];el.classList.toggle("on",!used[k]);el.setAttribute("aria-checked",used[k]?"false":"true");saveUsed()};
   tb.addEventListener("click",e=>{const el=e.target.closest(".use");if(el)toggle(el)});
   tb.addEventListener("keydown",e=>{const el=e.target.closest(".use");if(el&&(e.key===" "||e.key==="Enter")){e.preventDefault();toggle(el)}});
-  document.getElementById("clearuses").addEventListener("click",()=>{used={};saveUsed();tb.querySelectorAll(".use.on").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-checked","false")})});
+  document.getElementById("clearuses").addEventListener("click",()=>{used={};saveUsed();tb.querySelectorAll(".use").forEach(x=>{x.classList.add("on");x.setAttribute("aria-checked","true")})});
   draw(S);
   const txt=v=>v==null?"":typeof v==="object"?String(v.markdown??v.shown??v.value??""):String(v);
   const ORD={"Truque":0,"1º":1,"2º":2,"3º":3,"4º":4,"5º":5,"6º":6,"7º":7,"8º":8,"9º":9};
@@ -823,9 +831,9 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="ebenus"</script>
-<script src="../../js/estado.js?v=202612311301"></script>
-<script src="../../dados/ebenus.js?v=202612311301"></script>
-<script src="../../js/ferramentas.js?v=202612311301"></script>
+<script src="../../js/estado.js?v=202612311315"></script>
+<script src="../../dados/ebenus.js?v=202612311315"></script>
+<script src="../../js/ferramentas.js?v=202612311315"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;

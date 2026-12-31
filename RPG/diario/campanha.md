@@ -4,7 +4,7 @@ Notas de Jairo.
 
 ## Onde a história está agora
 
-O grupo está em **Aurindor**, a capital do **Império Humano de Valorian**, no leste de Eldravar. Na última sessão, o grupo saiu de Aurindor e foi até outro reino, cujo nome ainda falta confirmar. Lá, o mestre de Turin convenceu o grupo a abandonar a missão de matar o Lorde Kassian, dizendo que todos morreriam se seguissem em frente.
+O grupo está em **Aurindor**, a capital do **Império Humano de Valorian**, no leste de Eldravar. Lá, na última sessão, o mestre de Turin convenceu o grupo a abandonar a missão de matar o Lorde Kassian, dizendo que todos morreriam se seguissem em frente.
 
 O casco de tartaruga do sonho de Ebenus já foi encontrado: é **Koppa Kabana**, um homem-tartaruga.
 
@@ -152,6 +152,25 @@ O mestre considera Serafine a mais fraca dos três, ainda assim forte demais par
 
 O Lorde Kassian continua alvo, mas não é para já. O grupo tem uma semana até a viagem dele e pode usar esse tempo para buscar o **olho do dragão negro** para Nilor, que não precisa necessariamente matar o dragão, e para ficar mais forte.
 
+## O baralho mágico e o pacto com a fada
+
+O grupo tem um **baralho mágico**. Cada carta tem um efeito extremamente poderoso, e quem revela a carta sofre o efeito dela, sem exceção.
+
+Uma **entidade feérica caótica** fez um pacto com quem estava no grupo na época. Ela deu a essas pessoas um nível de bruxo e asas de fada, e também está por trás da dominação do Gustav. O Ebenus ainda não estava no grupo e não recebeu nada disso.
+
+Há duas ou três sessões, a fada exigiu que a **Turin** tirasse uma carta e a colocasse no peito de cada jogador enquanto ele dormia:
+
+| Personagem | O que a carta trouxe |
+| --- | --- |
+| Rousef | Um **elmo de dragão** que dá Sopro de Dragão Ácido 3 vezes por dia (confirmar) |
+| Ebenus | Uma **maldição**: 3 dias de Desvantagem, ou tirar mais 2 cartas. Hoje é o último dia dos 3 |
+| Maug | Sempre que mata alguém, ganha para sempre o benefício de um teste adicional contra a morte |
+| Gustav | O **Tharok**, seu ajudante |
+
+Depois disso, o pacto com a fada acabou. A Turin trocou o nível de bruxo por um nível de ladino, a classe dela.
+
+Falta narrar a parte da fada que liga a dominação do Gustav e a maldição dos 3 dias do Ebenus: os dois problemas vêm da mesma entidade.
+
 ## A tumba necrótica
 
 Depois da conversa sobre a profecia e as divindades que o pai da Turin explicou, o grupo não podia seguir para o destino principal. O taverneiro Nilor ofereceu uma missão alternativa: buscar **um escudo mágico** numa tumba necrótica (o nome do escudo ainda é desconhecido: o grupo não lembra).
@@ -251,15 +270,19 @@ Se a teoria estiver certa, o ritual é levar as taças ao sarcófago na ordem do
 
 ## Perguntas em aberto para o mestre e o grupo
 
-- [ ] Qual era o reino para onde o grupo foi na última sessão? O grupo voltou para Aurindor ou ainda está lá?
-- [ ] Ebenus também ganhou o nível de bruxo e as asas de fada do pacto, ou só quem estava no grupo na época? Se ganhou, a ficha precisa de um nível de bruxo.
+- [ ] Respondida: o grupo ainda está em Aurindor.
+- [ ] Respondida: o Ebenus não ganhou o nível de bruxo nem as asas de fada, porque não estava no grupo na época do pacto. A ficha continua só de Druida.
 - [ ] A anotação “Ranger, atributo de conjuração 14” é do Rousef?
 - [ ] Nilor deu prazo para o olho do dragão negro? Ele disse onde encontrar o dragão?
 - [ ] Quantas poções de cada tipo o grupo tem, e quem carrega cada uma?
-- [ ] Quando começaram os 3 dias de desvantagem de Ebenus?
+- [ ] Respondida: os 3 dias de Desvantagem do Ebenus vêm da carta do baralho mágico (veja a seção do baralho). Hoje é o último dia.
 - [ ] A Estalagem do Cavalo Manco fica em Aurindor? Nilor é o dono?
 - [ ] Qual é a espécie de Koppa Kabana? No 5.5, o povo tartaruga é o dos tortles, mas pode ser uma espécie própria do mundo do mestre.
 - [ ] Quem é Levanda, que está em Veyra?
+- [ ] A Desvantagem dos 3 dias do Ebenus vale para quais testes: todo Teste de D20, só ataques, ou outra coisa?
+- [ ] O elmo de dragão do Rousef dá Sopro de Dragão Ácido 3 vezes por dia? Qual o dano e a CD?
+- [ ] Como funciona exatamente o benefício do Maug ao matar alguém (o teste adicional contra a morte)?
+- [ ] Narrar a parte da fada que liga a dominação do Gustav e a maldição dos 3 dias do Ebenus
 
 * [ ] O pacto com Falarandus tem prazo para matar Kassian? O que acontece se o grupo não cumprir, e quem é cobrado: o grupo todo ou Ebenus, que quebrou o selo?
-* [ ] A dominação de Gustav veio da mesma entidade que deu o nível de bruxo e as asas de fada, de Falarandus ou de outra coisa?
+* [ ] Respondida: a dominação do Gustav veio da mesma fada caótica do pacto, que deu o nível de bruxo e as asas de fada. Falta narrar essa parte da história.

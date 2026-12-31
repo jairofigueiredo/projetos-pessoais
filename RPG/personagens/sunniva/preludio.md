@@ -1,3 +1,4 @@
+<script src="../../js/topo.js" defer></script>
 # Prelúdio de Sunniva
 
 *Sunniva: nome antigo do norte que significa “presente do sol”.*

@@ -1,0 +1,20 @@
+// Botão fixo para voltar ao menu principal (RPG/index.html) em todas as subpáginas.
+(function () {
+  "use strict";
+  const ready = f => document.readyState !== "loading" ? f() : document.addEventListener("DOMContentLoaded", f);
+  ready(() => {
+    const p = location.pathname, i = p.indexOf("/RPG/");
+    if (i < 0) return;
+    const home = p.slice(0, i) + "/RPG/" + (location.protocol === "file:" ? "index.html" : "");
+    const st = document.createElement("style");
+    st.textContent = ".topo-menu{position:fixed;top:10px;right:10px;z-index:90;display:flex;gap:6px}" +
+      ".topo-menu a{display:inline-flex;align-items:center;gap:5px;font:600 13px 'Barlow Condensed',Barlow,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;color:#1d1f21;background:rgba(255,255,255,.92);border:1.5px solid #1d1f21;border-radius:999px;padding:5px 12px;box-shadow:0 1px 4px rgba(0,0,0,.18)}" +
+      ".topo-menu a:hover{background:#1d1f21;color:#fff}.topo-menu a:focus-visible{outline:2px solid #1f5f8b;outline-offset:2px}" +
+      "@media print{.topo-menu{display:none}}";
+    document.head.appendChild(st);
+    const nav = document.createElement("nav");
+    nav.className = "topo-menu"; nav.setAttribute("aria-label", "Navegação");
+    nav.innerHTML = `<a href="${home}">⌂ Menu principal</a>`;
+    document.body.appendChild(nav);
+  });
+})();

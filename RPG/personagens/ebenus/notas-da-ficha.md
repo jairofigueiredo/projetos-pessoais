@@ -1,3 +1,4 @@
+<script src="../../js/topo.js" defer></script>
 # Ebenus – notas de criação da ficha
 
 Personagem de Jairo.

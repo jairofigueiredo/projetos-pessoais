@@ -1,3 +1,4 @@
+<script src="../../js/topo.js" defer></script>
 # Prelúdio de Ebenus
 
 Personagem de Jairo.

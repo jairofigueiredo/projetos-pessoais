@@ -1,3 +1,4 @@
+<script src="../js/topo.js" defer></script>
 <link rel="stylesheet" href="../css/diario.css">
 <script src="../js/diario.js" defer></script>
 
@@ -252,7 +253,7 @@ Depois da conversa sobre a profecia e as divindades que o pai da Turin explicou,
 ### Ao sair
 
 - Quando o grupo abriu a porta improvisada, já havia **inimigos esperando do lado de fora**.
-- Eram dois esqueletos simples e, logo atrás deles, o chefe: um \*\*Cavaleiro da Morte\*\* Grande.
+- Eram dois esqueletos simples e, logo atrás deles, o chefe: um **Cavaleiro da Morte** Grande.
 
 ### Terceiro combate: o Cavaleiro da Morte
 
@@ -266,7 +267,7 @@ Depois da conversa sobre a profecia e as divindades que o pai da Turin explicou,
 ### O salão central
 
 - Depois do Cavaleiro, o grupo chegou ao centro da tumba necrótica, um salão gigante. É o salão do enigma, logo abaixo.
-- No centro há um sarcófago grande, aparentemente o túmulo de um \*\*rei dragão azul\*\* (ou de um servo dele; confirmar a inscrição), com \*\*um escudo à frente do sarcófago\*\*. Pode ser o escudo da missão.
+- No centro há um sarcófago grande, aparentemente o túmulo de um **rei dragão azul** (ou de um servo dele; confirmar a inscrição), com **um escudo à frente do sarcófago**. Pode ser o escudo da missão.
 - No sarcófago estava o enigma, escrito em **Abissal**. Quem leu foi o Rousef, que conhece o idioma.
 - O Rousef mandou o seu familiar explorar a tumba e viu pelos olhos dele: um **poço de água** (como um chafariz sem jato) em uma das salas e um **invocador** em algum canto da tumba.
 - Teoria do grupo: o invocador é quem está criando os mortos-vivos que aparecem pelo caminho e impedem outro Descanso Longo. Vencê-lo acalmaria a tumba.

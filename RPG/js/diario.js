@@ -18,7 +18,13 @@
       const as = Array.from(nav.querySelectorAll("a"));
       if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver(es => {
-          es.forEach(e => { if (e.isIntersecting) { as.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); } });
+          es.forEach(e => {
+            if (!e.isIntersecting) return;
+            as.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+            const idx = hs.indexOf(e.target); let pai = idx;
+            while (pai > 0 && hs[pai].tagName !== "H2") pai--;
+            as.forEach((a, k) => { if (a.classList.contains("h3")) { let q = k; while (q > 0 && hs[q].tagName !== "H2") q--; a.classList.toggle("mostra", q === pai); } });
+          });
         }, { rootMargin: "0px 0px -70% 0px" });
         hs.forEach(h => io.observe(h));
       }

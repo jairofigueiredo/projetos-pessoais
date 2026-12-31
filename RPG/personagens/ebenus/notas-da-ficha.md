@@ -211,13 +211,13 @@ Pacote inicial do druida mais o do Eremita; no nível 5 o mestre costuma dar our
 
 Ebenus é um draconato de linhagem prata, de escamas cor de ébano com reflexo prateado na luz, criado longe do próprio povo por um círculo de druidas, que o ensinou que toda vida volta ao ciclo. Viveu anos como eremita, curando quem cruzava o caminho e estudando ervas.
 
-**O sonho do dragão de platina.** Uma noite, Ebenus sonhou que um dragão colossal passava sobre o vilarejo. O vento das asas sacudia as casas. Ele saiu correndo para ver e viu o dragão pousar numa clareira da floresta.
+**O sonho do dragão de platina.** Uma noite, Ebenus sonhou que um dragão colossal passava sobre Forhel-Cais, o vilarejo onde cresceu. O vento das asas sacudia as casas. Ele saiu correndo para ver e viu o dragão pousar numa clareira da floresta.
 
 Uma força o puxou para lá, como se o corpo não fosse dele. Correu pela mata até a clareira. No lugar do dragão havia só a marca do pouso e um homem, de mão estendida, segurando algo que brilhava. Uma névoa veio até os pés de Ebenus. Ele piscou e acordou.
 
 Acordou ali mesmo, na clareira, sem saber como tinha chegado. No lugar do homem havia uma árvore, com um galho em forma de mão estendida. A bruma ainda cobria o chão, e o brilho continuava lá. Na mão da árvore estava uma foice de lâmina prateada, que brilhava como a lua: a Foice Lunar. Quando Ebenus a tocou, uma voz que parecia vir da floresta inteira disse: "A hora da colheita é chegada!"
 
-Ebenus entendeu o chamado. A foice era o símbolo: era hora de ceifar a corrupção pela raiz, a mesma que lhe causava tanto desconforto no sangue. Naquela mesma manhã, deixou o vilarejo em busca de uma cura. Desde então reverencia Bahamut, não como sacerdote, mas como quem recebeu um chamado. A foice é o elo entre os dois, um presente dado pela própria divindade.
+Ebenus entendeu o chamado. A foice era o símbolo: era hora de ceifar a corrupção pela raiz, a mesma que lhe causava tanto desconforto no sangue. Naquela mesma manhã, deixou Forhel-Cais em busca de uma cura. Desde então reverencia Bahamut, não como sacerdote, mas como quem recebeu um chamado. A foice é o elo entre os dois, um presente dado pela própria divindade.
 
 **A estrada até o grupo.** Ebenus viajou sozinho por meses, de batalha em batalha, enfrentando inimigos aqui e ali e salvando pequenas caravanas de bandidos. Numa dessas vezes, salvou um jovem comerciante que atravessava a floresta com a filha, a caminho da cidade para fazer negócios. Como agradecimento, o comerciante lhe deu uma Pérola de Poder. Contou que tinha sentido uma mensagem: na hora certa, encontraria alguém a quem retribuir com aquela pérola. Pouco depois, Ebenus cruzou o caminho dos aventureiros.
 

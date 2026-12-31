@@ -1,0 +1,9 @@
+#!/bin/sh
+# Troca o número de versão dos scripts e estilos nas páginas, para o navegador
+# baixar os arquivos novos depois de cada atualização (evita o cache antigo).
+cd "$(dirname "$0")" || exit 1
+V=$(date +%Y%m%d%H%M)
+for f in fichas/*/index.html grimorios/*.html index.html; do
+  sed -i -E "s#(src=\"[^\"]*(js|dados)/[a-z-]+\.js)(\?v=[0-9]+)?\"#\1?v=$V\"#g; s#(href=\"[^\"]*css/paginas\.css)(\?v=[0-9]+)?\"#\1?v=$V\"#g" "$f"
+done
+echo "Versão $V"

@@ -330,3 +330,7 @@ Se a teoria estiver certa, o ritual é levar as taças ao sarcófago na ordem do
 - [ ] Como funciona exatamente o benefício do Maug ao matar alguém (o teste adicional contra a morte)?
 - [ ] Narrar a parte da fada que liga a dominação do Gustav e a maldição dos 3 dias do Ebenus
 - [ ] O pacto com Falarandus tem prazo para matar Kassian? O que acontece se o grupo não cumprir, e quem é cobrado: o grupo todo ou Ebenus, que quebrou o selo?
+
+---
+
+Mesa da campanha no Owlbear Rodeo: [The Mimic Bonus](https://www.owlbear.rodeo/room/B5oDoehq7cZT/The%20Mimic%20Bonus)

@@ -1,6 +1,6 @@
-<script src="../../js/topo.js?v=202612311957" defer></script>
-<link rel="stylesheet" href="../../css/diario.css?v=202612311957">
-<script src="../../js/diario.js?v=202612311957" defer></script>
+<script src="../../js/topo.js?v=202612312006" defer></script>
+<link rel="stylesheet" href="../../css/diario.css?v=202612312006">
+<script src="../../js/diario.js?v=202612312006" defer></script>
 # Ebenus – notas de criação da ficha
 
 Personagem de Jairo.
@@ -163,10 +163,10 @@ As formas cobrem as quatro situações de sobrevivência: lutar, rastrear, espio
 
 | Forma | ND | Uso principal |
 | --- | --- | --- |
-| Urso-Negro | 1/2 | Aguentar pancada na linha de frente enquanto a invocação bate |
+| Urso Negro | 1/2 | Aguentar pancada na linha de frente enquanto a invocação bate |
 | Lobo | 1/4 | Rastrear pelo faro e derrubar inimigos junto com os aliados |
 | Crocodilo | 1/2 | Água e pântanos; agarra e segura a respiração |
-| Aranha-Lobo Gigante | 1/4 | Escalar paredes e tetos, chegar onde ninguém chega |
+| Aranha-lobo Gigante | 1/4 | Escalar paredes e tetos, chegar onde ninguém chega |
 | Gato | 0 | Espionar cidades e acampamentos sem chamar atenção |
 | Cavalo de Montaria | 1/4 | Viagens longas e fugas |
 
@@ -174,7 +174,7 @@ As formas cobrem as quatro situações de sobrevivência: lutar, rastrear, espio
 
 O segredo do personagem é a concentração: uma magia segurando o campo enquanto você cura e se protege. Regra de ouro do 5.5: se você lançar uma magia com espaço como ação bônus, no mesmo turno só pode lançar truques.
 
-1. **Matilha e Urso.** Turno 1: Conjurar Animais. Turno 2: ação bônus para virar Urso-Negro (+5 PV temporários). A matilha continua causando dano enquanto você aguenta golpes. O Conjurador de Guerra dá vantagem para não perder a concentração.
+1. **Matilha e Urso.** Turno 1: Conjurar Animais. Turno 2: ação bônus para virar Urso Negro (+5 PV temporários). A matilha continua causando dano enquanto você aguenta golpes. O Conjurador de Guerra dá vantagem para não perder a concentração.
 2. **Paralisar e entregar.** Imobilizar Pessoa (CD 15) em um humanoide. Ele fica Paralisado: ataques contra ele têm vantagem, e golpes a 1,5 m são críticos automáticos. Com dois bárbaros e dois ladinos (Ataque Furtivo garantido), o alvo raramente sobrevive.
 3. **Prender e soprar.** Constrição deixa inimigos Contidos, e Contido dá desvantagem em salvaguardas de Destreza. Em seguida, Sopro em cone (2d10 de frio, Destreza CD 13) nos que ficaram presos.
 4. **Cura sem perder o turno.** Ação bônus: Palavra Curativa em quem caiu. Ação: Produzir Chamas ou Sopro. O aliado levanta e você ainda causa dano.

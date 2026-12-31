@@ -1,6 +1,6 @@
-<script src="../../js/topo.js?v=202612311957" defer></script>
-<link rel="stylesheet" href="../../css/diario.css?v=202612311957">
-<script src="../../js/diario.js?v=202612311957" defer></script>
+<script src="../../js/topo.js?v=202612312006" defer></script>
+<link rel="stylesheet" href="../../css/diario.css?v=202612312006">
+<script src="../../js/diario.js?v=202612312006" defer></script>
 # Forma Selvagem do Ebenus
 
 Personagem de Jairo.
@@ -56,14 +56,14 @@ O Livro dos Monstros 2024 tem dezenas de feras com ND 1/2 ou menor e sem voo. Ab
 
 | Forma | ND | Tam. | CA | Deslocamento | Ataque principal | Melhor para |
 | --- | --- | --- | --- | --- | --- | --- |
-| ★ Urso-Negro | 1/2 | Médio | 11 | 9 m, escalar 9 m, nadar 9 m | 2× Dilacerar +4, 1d6+2 cortante | Combate versátil |
+| ★ Urso Negro | 1/2 | Médio | 11 | 9 m, escalar 9 m, nadar 9 m | 2× Dilacerar +4, 1d6+2 cortante | Combate versátil |
 | Macaco | 1/2 | Médio | 12 | 9 m, escalar 9 m | 2× Punho +5, 1d4+3; Pedra +5, 2d6+3 | Combate e escalada |
 | Cavalo de Guerra | 1/2 | Grande | 11 | 18 m | Cascos +6, 2d4+4 (+2d4 e Caído na investida) | Combate, fuga e carga |
 | ★ Crocodilo | 1/2 | Grande | 12 | 6 m, nadar 9 m | Mordida +4, 1d8+2 + Agarrado e Contido | Água e controle |
 | Tubarão-de-Recife | 1/2 | Médio | 12 | 1,5 m, nadar 9 m | Mordida +4, 2d4+2 | Combate só na água |
 | ★ Lobo | 1/4 | Médio | 12 | 12 m | Mordida +4, 1d6+2 + Caído | Combate em grupo e rastreio |
 | Pantera | 1/4 | Médio | 14 | 15 m, escalar 12 m | Dilacerar +5, 1d6+3 | Fuga e furtividade |
-| ★ Aranha-Lobo Gigante | 1/4 | Médio | 13 | 12 m, escalar 12 m (paredes e teto) | Mordida +5, 1d4+3 + 2d4 veneno | Dano, emboscada e fuga vertical |
+| ★ Aranha-lobo Gigante | 1/4 | Médio | 13 | 12 m, escalar 12 m (paredes e teto) | Mordida +5, 1d4+3 + 2d4 veneno | Dano, emboscada e fuga vertical |
 | ★ Cavalo de Montaria | 1/4 | Grande | 11 | 18 m | Cascos +5, 1d8+3 | Viagem e fuga |
 | Cavalo de Tração | 1/4 | Grande | 10 | 12 m | Cascos +6, 1d4+4 | Carga máxima |
 | Mula | 1/8 | Médio | 10 | 12 m | Cascos +4, 1d4+2 | Carga discreta |
@@ -80,7 +80,7 @@ Força, Destreza e Constituição são as da fera. Inteligência, Sabedoria e Ca
 
 ### Combate
 
-**★ Urso-Negro** (Médio, ND 1/2)
+**★ Urso Negro** (Médio, ND 1/2)
 
 - **Ficha:** CA 11, iniciativa +1, deslocamento 9 m, escalar 9 m e nadar 9 m.
 - **Atributos:** For 15 (+2), Des 12 (+1), Con 14 (+2).
@@ -113,7 +113,7 @@ Força, Destreza e Constituição são as da fera. Inteligência, Sabedoria e Ca
 - **Ação – Mordida:** +4, 1d6+2 perfurante. Um alvo Médio ou menor fica Caído.
 - **Por que usar:** com dois bárbaros e dois ladinos no grupo, quase sempre terá vantagem. Derrubar o alvo dá vantagem aos aliados que atacam corpo a corpo.
 
-**★ Aranha-Lobo Gigante** (Médio, ND 1/4)
+**★ Aranha-lobo Gigante** (Médio, ND 1/4)
 
 - **Ficha:** CA 13, iniciativa +3, deslocamento 12 m e escalar 12 m.
 - **Atributos:** For 12 (+1), Des 16 (+3), Con 13 (+1).
@@ -231,7 +231,7 @@ No 5.5, a capacidade de carga é **Força × 7 kg** para criaturas Médias e **F
 | Cavalo de Montaria | 16 | 240 kg | 480 kg |
 | Mula (Besta de Carga) | 14 | 210 kg | 420 kg |
 | Macaco | 16 | 112 kg | 216 kg |
-| Urso-Negro | 15 | 105 kg | 202,5 kg |
+| Urso Negro | 15 | 105 kg | 202,5 kg |
 
 **Na prática:**
 
@@ -253,8 +253,8 @@ Para cobrir versatilidade, fuga, espionagem, carga, água e combate com apenas 6
 
 | Função | Forma | Situação |
 | --- | --- | --- |
-| Versatilidade | Urso-Negro | Já conhece |
-| Combate | Aranha-Lobo Gigante | Já conhece |
+| Versatilidade | Urso Negro | Já conhece |
+| Combate | Aranha-lobo Gigante | Já conhece |
 | Água e controle | Crocodilo | Já conhece |
 | Espionagem | Gato | Já conhece |
 | Fuga | **Pantera** | Trocar pelo Lobo |
@@ -269,8 +269,8 @@ Como só dá para trocar **uma forma por descanso longo**, faça a primeira troc
 
 **Comparando o dano por turno:**
 
-- **Urso-Negro:** 2 golpes +4 de 1d6+2, cerca de 11 se os dois acertarem.
-- **Aranha-Lobo Gigante:** 1 golpe +5 de 1d4+3 + 2d4 veneno, cerca de 10,5.
+- **Urso Negro:** 2 golpes +4 de 1d6+2, cerca de 11 se os dois acertarem.
+- **Aranha-lobo Gigante:** 1 golpe +5 de 1d4+3 + 2d4 veneno, cerca de 10,5.
 - **Cavalo de Guerra:** 1 golpe +6 de 2d4+4, 9 parado ou cerca de 14 com investida e derrubada.
 
 Nenhuma forma bate mais que um truque com Conjuração Potente. As formas servem para ganhar PV temporários, mobilidade e controle, enquanto a concentração de uma magia conjurada antes continua ativa.

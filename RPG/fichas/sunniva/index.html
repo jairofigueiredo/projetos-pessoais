@@ -196,7 +196,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .fig img.figimg{border:0;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);filter:sepia(.12) saturate(.95)}
 @media(max-width:760px){.doll{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px}}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202612311957">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202612312006">
 
 <div class="wrap">
 
@@ -296,7 +296,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
         <div class="feat">
           <p><b>Idioma Druídico:</b> língua secreta; Falar com Animais sempre preparada.</p>
           <p><b>Ordem Primal: Protetor:</b> armas marciais e armadura média.</p>
-          <p><b>Forma Selvagem:</b> 3 usos, +7 PV temporários, ação bônus, até 3 horas. Mantém a concentração. ND máx. 1/2, sem voo. Recupera 1 uso no descanso curto. Formas: Pantera, Gato, Aranha-Lobo Gigante, Cavalo de Montaria, Urso-Negro, Rato.</p>
+          <p><b>Forma Selvagem:</b> 3 usos, +7 PV temporários, ação bônus, até 3 horas. Mantém a concentração. ND máx. 1/2, sem voo. Recupera 1 uso no descanso curto. Formas: Pantera, Gato, Aranha-lobo Gigante, Cavalo de Montaria, Urso Negro, Rato.</p>
           <p><b>Companheiro Selvagem:</b> gaste Forma Selvagem ou espaço de magia para Convocar Familiar. O espírito se une ao corvo adestrado (regra da casa a confirmar). Some no descanso longo.</p>
           <p><b>Mapa Estelar:</b> o prisma do rio gelado, foco de conjuração. Na mão: Orientação e Raio Guia sempre preparados; Raio Guia sem espaço 4 vezes por descanso longo.</p>
           <p><b>Forma Estrelada:</b> ação bônus, gasta 1 uso de Forma Selvagem, 10 minutos. Taça, Arqueiro ou Dragão (seletor no topo).</p>
@@ -417,6 +417,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 </div>
 
+<script src="../../dados/feras.js?v=202612312006"></script>
 <script>
 {
   const PB=3,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -427,9 +428,9 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   const F=[
    {id:"pantera",g:"ws",n:"Pantera",nd:"1/4",size:"Médio",ca:14,hp:13,init:2,spd:"15 m · escalar 12",ab:[14,15,10,3,14,7],sk:{"Percepção":4,"Furtividade":6},sen:"Visão no Escuro 18 m",tr:"Ação bônus – Escapada Ágil: Desengajar ou Esconder.",atk:[["Dilacerar","+5","1d6+3 cortante","Alcance 1,5 m"]]},
    {id:"gato",g:"ws",n:"Gato",nd:"0",size:"Miúdo",ca:12,hp:2,init:2,spd:"12 m · escalar 12",ab:[3,15,10,3,12,7],sv:{1:4},sk:{"Percepção":3,"Furtividade":4},sen:"Visão no Escuro 18 m",tr:"Saltador: o salto usa Destreza em vez de Força.",atk:[["Arranhão","+4","1 cortante","Alcance 1,5 m"]]},
-   {id:"aranha",g:"ws",n:"Aranha-Lobo Gigante",nd:"1/4",size:"Médio",ca:13,hp:11,init:3,spd:"12 m · escalar 12",ab:[12,16,13,3,12,4],sk:{"Percepção":3,"Furtividade":7},sen:"Percepção às Cegas 3 m · Visão no Escuro 18 m",tr:"Escalada de Aranha: escala paredes e teto sem teste.",atk:[["Mordida","+5","1d4+3 perfurante + 2d4 veneno","Alcance 1,5 m"]]},
+   {id:"aranha",g:"ws",n:"Aranha-lobo Gigante",nd:"1/4",size:"Médio",ca:13,hp:11,init:3,spd:"12 m · escalar 12",ab:[12,16,13,3,12,4],sk:{"Percepção":3,"Furtividade":7},sen:"Percepção às Cegas 3 m · Visão no Escuro 18 m",tr:"Escalada de Aranha: escala paredes e teto sem teste.",atk:[["Mordida","+5","1d4+3 perfurante + 2d4 veneno","Alcance 1,5 m"]]},
    {id:"cmont",g:"ws",n:"Cavalo de Montaria",nd:"1/4",size:"Grande",ca:11,hp:13,init:1,spd:"18 m",ab:[16,13,12,2,11,7],sk:{},sen:"—",tr:"Carga: 240 kg.",atk:[["Cascos","+5","1d8+3 contundente","Alcance 1,5 m"]]},
-   {id:"urso",g:"ws",n:"Urso-Negro",nd:"1/2",size:"Médio",ca:11,hp:19,init:1,spd:"9 m · escalar 9 · nadar 9",ab:[15,12,14,2,12,7],sk:{"Percepção":5},sen:"Visão no Escuro 18 m",atk:[["Dilacerar (×2, Ataque Múltiplo)","+4","1d6+2 cortante","Alcance 1,5 m"]]},
+   {id:"urso",g:"ws",n:"Urso Negro",nd:"1/2",size:"Médio",ca:11,hp:19,init:1,spd:"9 m · escalar 9 · nadar 9",ab:[15,12,14,2,12,7],sk:{"Percepção":5},sen:"Visão no Escuro 18 m",atk:[["Dilacerar (×2, Ataque Múltiplo)","+4","1d6+2 cortante","Alcance 1,5 m"]]},
    {id:"rato",g:"ws",n:"Rato",nd:"0",size:"Miúdo",ca:10,hp:1,init:0,spd:"6 m · escalar 6",ab:[2,11,9,2,10,4],sk:{"Percepção":2},sen:"Visão no Escuro 9 m",tr:"Ágil: sai do alcance de um inimigo sem provocar ataque de oportunidade.",atk:[["Mordida","+2","1 perfurante","Alcance 1,5 m"]]},
    {id:"pgmacaco",g:"po",n:"Macaco Gigante",nd:"7",size:"Enorme",ca:12,hp:168,init:5,spd:"12 m · escalar 12",ab:[23,14,18,5,12,7],sk:{"Atletismo":9,"Percepção":4,"Sobrevivência":4},sen:"—",tr:"Ação bônus – Salto: até 9 m gastando 3 m de deslocamento.",atk:[["Punho (×2, Ataque Múltiplo)","+9","3d10+6 contundente","Alcance 3 m"],["Arremesso de Pedra (Recarga 6)","CD 17 Des","7d6 contundente","Até 27 m, esfera de 1,5 m; Grande ou menor fica Caído; metade no sucesso"]]},
    {id:"pmamute",g:"po",n:"Mamute",nd:"6",size:"Enorme",ca:13,hp:126,init:2,spd:"15 m",ab:[24,9,21,3,11,6],sv:{0:10,2:8},sk:{},sen:"—",atk:[["Chifrada (×2, Ataque Múltiplo)","+10","2d10+7 perfurante","Alcance 3 m; após 6 m em linha reta, alvo Enorme ou menor fica Caído"],["Pisotear (ação bônus)","CD 18 Des","4d10+7 contundente","Criatura Caída a 1,5 m; metade no sucesso"]]},
@@ -444,6 +445,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
    {id:"arqueiro",g:"st",n:"Arqueiro",tx:"Ao entrar na forma e como ação bônus nos turnos seguintes: ataque de magia à distância de 18 m, +7, 1d8 + 4 radiante.",row:["Arqueiro (ação bônus)","+7","1d8+4 radiante","18 m; ao entrar na forma e a cada turno"]},
    {id:"dragao",g:"st",n:"Dragão",tx:"Em testes de Inteligência e Sabedoria e em salvaguardas de Constituição para manter concentração, um 9 ou menos no d20 conta como 10."}
   ];
+  if(window.aplicarFeras)aplicarFeras(F);
   const G={st:"Forma Estrelada (gasta 1 uso de Forma Selvagem)",ws:"Forma Selvagem – formas conhecidas",po:"Polimorfia em si mesmo (4º círculo, ND até 7; precisa estar preparada)"};
   const mod=v=>Math.floor((v-10)/2),sg=v=>(v>=0?"+":"")+v;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -485,7 +487,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     ban.innerHTML=`<h3>${ws?"Forma Selvagem":"Polimorfia"}: ${esc(f.n)} (ND ${f.nd}, ${esc(f.size)})</h3>`+
       (ws?`<p><b>Regras:</b> ação bônus · dura até 3 horas · +7 PV temporários, e os seus 47 PV continuam · não conjura, mas mantém a concentração · acaba se usar Forma Selvagem de novo, ficar Incapacitado ou morrer; sair antes custa uma ação bônus.</p><p><b>Continua seu:</b> Inteligência, Sabedoria e Carisma, características de classe, talentos, idiomas e proficiências (usa o bônus da fera se for maior). Os traços de aasimar (Mãos Curativas, Revelação Celestial, resistências) não funcionam.</p>`
          :`<p><b>Regras:</b> Polimorfia em si mesmo, 4º círculo · concentração, até 1 hora · ${f.hp} PV temporários (os PV da forma); a magia acaba quando eles zeram, e você volta com os PV que tinha · não fala nem conjura · o equipamento se funde e não funciona.</p><p><b>Vira tudo da fera:</b> os seis atributos, salvaguardas e perícias. Continuam seus só os PV, os dados de vida, a tendência e a personalidade.</p>`)+
-      `<p><b>Sentidos:</b> ${esc(f.sen)}${f.tr?` · <b>Traço:</b> ${esc(f.tr)}`:""}</p>`;
+      `<p><b>Sentidos:</b> ${esc(f.sen)}${f.tr?` · <b>Traços:</b> ${esc(f.tr)}`:""}</p>`+(f.ficha&&window.fichaFeraHtml?fichaFeraHtml(f.ficha):"");
   };
   const render=f=>{
     if(!f||f.g!=="st"){render0(f);return}
@@ -602,7 +604,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   show(cur);
 }
 </script>
-<script src="../../dados/grimorio-sunniva.js?v=202612311957"></script>
+<script src="../../dados/grimorio-sunniva.js?v=202612312006"></script>
 <script>
 {
   const S=[
@@ -879,18 +881,18 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="sunniva"</script>
-<script src="../../js/estado.js?v=202612311957"></script>
-<script src="../../dados/invocacoes.js?v=202612311957"></script>
-<script src="../../dados/sunniva.js?v=202612311957"></script>
-<script src="../../js/ferramentas.js?v=202612311957"></script>
-<script src="../../js/magia-info.js?v=202612311957"></script>
+<script src="../../js/estado.js?v=202612312006"></script>
+<script src="../../dados/invocacoes.js?v=202612312006"></script>
+<script src="../../dados/sunniva.js?v=202612312006"></script>
+<script src="../../js/ferramentas.js?v=202612312006"></script>
+<script src="../../js/magia-info.js?v=202612312006"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
 const w=document.createElement("div");w.className="tools2";pg[1].parentNode.insertBefore(w,pg[1]);
 ["formbar","condbar"].forEach(id=>{const e=document.getElementById(id);if(e)w.appendChild(e)});
-[".ferr",".est"].forEach(q=>{const e=document.querySelector(q);if(e)w.appendChild(e)});})();
+document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=document.querySelector(".est");if(es)w.appendChild(es);})();
 </script>
-<script src="../../js/topo.js?v=202612311957"></script>
+<script src="../../js/topo.js?v=202612312006"></script>
 </body>
 </html>

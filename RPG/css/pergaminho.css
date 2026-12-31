@@ -149,3 +149,20 @@ table td,table th{border-color:var(--rule) !important}
 .htip.r{left:auto;right:-30%;transform:none}
 .htip b{display:block;font:700 15px Cinzel,Georgia,serif;color:#3a2716;margin-bottom:3px}
 .phab:hover .htip,.phab:focus-visible .htip,.phab.open .htip{display:block}
+
+/* Ficha completa da fera (Forma Selvagem e Polimorfia) */
+.ffera{margin-top:8px;border-top:1px solid var(--rule);padding-top:6px}
+.ffera summary{cursor:pointer;font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.ffera p{margin:4px 0;font-size:14px}
+.ffera .ffera-t{font-style:italic;color:var(--soft)}
+.ffera h5{margin:10px 0 3px;font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;border-bottom:1px solid var(--rule)}
+.ffera table{border-collapse:collapse;margin:6px 0;font-size:13px;text-align:center;width:auto}
+.ffera th{font:600 11px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--soft);padding:0 8px}
+.ffera td{padding:1px 8px}
+.ffera small{color:var(--soft)}
+
+/* Painéis acima da página 2 (forma, condições, PV, efeitos, criaturas): papel sólido */
+.tools2 > .b{background:var(--paper) url("../../img/papel.jpg");background-clip:padding-box;margin-bottom:10px}
+.ferr-sep .ferr-msg:empty{display:none}
+.ferr-cards .ferr-tok{width:64px;height:64px;object-fit:cover}
+.fban{background:var(--card) !important;border-left-color:var(--frame) !important}

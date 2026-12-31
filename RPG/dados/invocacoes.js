@@ -164,7 +164,7 @@ window.FAMILIARES = {
     nome: "Corvo (familiar)", img: "../../img/itens/sunniva/corvo.jpg", tipo: "Feérico Minúsculo (forma de Corvo)", ca: 12, pv: 2, desl: "3 m, Voo 15 m",
     atr: [["For", 2, "−4"], ["Des", 14, "+2"], ["Con", 10, "+0"], ["Int", 5, "−3"], ["Sab", 13, "+1"], ["Car", 6, "−2"]],
     pericias: "Percepção +3", sentidos: "Percepção Passiva 13", idiomas: "—",
-    tracos: [["Mímica", "Imita sons simples que ouviu, como um sussurro ou um piado. Quem ouve percebe a imitação com Sabedoria (Intuição) CD 10."]],
+    tracos: [["Mimetismo", "Imita sons simples que ouviu, como um sussurro ou um piado. Quem ouve percebe a imitação com Sabedoria (Intuição) CD 10."]],
     acoes: [["Sem ataques", "Como familiar, não pode atacar; usa as outras ações normalmente (Ajudar, Esconder, Disparada…)."]],
     regra: "Telepatia com você a até 30 m. Ação bônus: você vê e ouve pelos sentidos dele até o início do seu próximo turno. Entrega suas magias de toque a até 30 m usando a reação dele. Age na própria Iniciativa. Convocado com Forma Selvagem ou espaço de magia; some no Descanso Longo.",
     someNoLongo: true

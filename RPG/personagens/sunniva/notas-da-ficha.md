@@ -1,6 +1,6 @@
-<script src="../../js/topo.js?v=202612311957" defer></script>
-<link rel="stylesheet" href="../../css/diario.css?v=202612311957">
-<script src="../../js/diario.js?v=202612311957" defer></script>
+<script src="../../js/topo.js?v=202612312006" defer></script>
+<link rel="stylesheet" href="../../css/diario.css?v=202612312006">
+<script src="../../js/diario.js?v=202612312006" defer></script>
 # Sunniva – Aasimar, Druida do Círculo das Estrelas (nível 7)
 
 Segundo personagem de Jairo em Eldravar, curandeira e sobrevivente. História completa no Prelúdio de Sunniva. [Ficha visual](../../fichas/sunniva/) · [Grimório](../../grimorios/sunniva.html)
@@ -283,5 +283,5 @@ O Cálice dispara uma vez **por magia conjurada com espaço**, seja qual for o n
 - [x] Personalidade: traço, ideal, vínculo e defeito
 - [ ] Grimório e ficha visual criados; confirmar as magias marcadas no Grimório
 - [ ] Aprovações do mestre: idioma Celestial e a regra da casa do corvo adestrado como familiar
-- [ ] Trocar formas de Forma Selvagem, se quiser (sugeridas: Pantera, Gato, Aranha-Lobo Gigante, Cavalo de Montaria, Urso-Negro, Rato)
+- [ ] Trocar formas de Forma Selvagem, se quiser (sugeridas: Pantera, Gato, Aranha-lobo Gigante, Cavalo de Montaria, Urso Negro, Rato)
 - [ ] Validar regras, preços e nomes das magias nos livros (a pasta ainda não está acessível)

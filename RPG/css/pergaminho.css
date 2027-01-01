@@ -229,3 +229,8 @@ table td,table th{border-color:var(--rule) !important}
   .dpanel .item .kind{margin:0 !important;font-size:10.5px !important}
   .dpanel .item p{margin:2px 0 0 !important;font-size:10.5px !important}
 }
+
+/* Caixas pequenas do topo (Iniciativa, Deslocamento...): título cabe dentro */
+.quad .t{font-size:10.5px !important;letter-spacing:0 !important;line-height:1.15;white-space:normal}
+.quad .b{padding-left:6px !important;padding-right:6px !important}
+#vsize{font-size:22px !important}

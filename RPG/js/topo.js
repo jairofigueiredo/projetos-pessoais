@@ -14,7 +14,8 @@
     document.head.appendChild(st);
     const nav = document.createElement("nav");
     nav.className = "topo-menu"; nav.setAttribute("aria-label", "Navegação");
-    nav.innerHTML = `<a href="${home}">⌂ Menu principal</a>`;
+    const camp = /\/RPG\/(diario|personagens)\//.test(p) ? `<a href="${p.slice(0, i)}/RPG/campanhas/eldravar/${location.protocol === "file:" ? "index.html" : ""}">Eldravar</a>` : "";
+    nav.innerHTML = `<a href="${home}">⌂ Menu principal</a>${camp}`;
     document.body.appendChild(nav);
   });
 })();

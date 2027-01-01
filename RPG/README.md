@@ -34,3 +34,8 @@ Página inicial: `RPG/index.html` (no GitHub Pages: https://jairofigueiredo.gith
 
 1. Imagens dos personagens, do familiar, das invocações e das formas.
 2. Ficha modelo única para todos os personagens.
+
+## Organização
+
+- `index.html`: página inicial com **Campanhas** e **Personagens**. Um personagem pode estar numa campanha, em várias ou em nenhuma.
+- `campanhas/eldravar/`: a campanha Eldravar – Os Oito Tronos, com o diário, o grupo e os atalhos dos personagens dela.

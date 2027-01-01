@@ -3,78 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RPG – Eldravar, Os Oito Tronos</title>
+<title>RPG – Campanhas e personagens</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/paginas.css?v=202701011242">
+<link rel="stylesheet" href="css/paginas.css?v=202701011304">
 <style>
-.blocos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;margin-top:14px}
-.bloco h2{margin-top:0}
-.camp{display:grid;gap:10px}
-.camp a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#f7efdc;border:1.5px solid var(--ink);border-radius:10px;padding:10px}
-.camp a:hover,.pers .lk a:hover{box-shadow:0 2px 0 var(--ink)}
-.camp img{width:92px;height:62px;object-fit:cover;border-radius:6px;flex:none}
-.camp b{display:block;font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.bloco{margin-top:18px}
+.bloco h2{margin:0 0 10px}
+.camps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.camp{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#f7efdc;border:1.5px solid var(--ink);border-radius:10px;padding:10px}
+.camp img{width:120px;height:80px;object-fit:cover;border-radius:6px;flex:none}
+.camp b{display:block;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase}
 .camp span{font-size:13px;color:var(--soft)}
-.pers{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.pc{background:#f7efdc;border:1.5px solid var(--ink);border-radius:10px;padding:12px;text-align:center}
-.pc h3{margin:0;font:700 22px "Barlow Condensed",sans-serif;text-transform:uppercase}
-.pc .sub{font-size:13px;color:var(--soft);margin:2px 0 8px}
-.pc .tok{display:block;width:140px;height:140px;object-fit:contain;margin:0 auto 10px}
-.pc .tag{display:inline-block;margin-bottom:8px}
-.lk{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.lk a{display:block;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:6px 4px;font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase}
-.lk a.full{grid-column:1/-1}
-.rodape{margin-top:18px;padding-top:10px;border-top:1px solid var(--rule);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-.rodape a{font-weight:600}
-@media(max-width:720px){.blocos{grid-template-columns:1fr}}
+.pers{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.pc{display:block;text-decoration:none;color:var(--ink);background:#f7efdc;border:1.5px solid var(--ink);border-radius:10px;padding:12px;text-align:center}
+.pc img{display:block;width:110px;height:110px;object-fit:contain;margin:0 auto 8px}
+.pc b{display:block;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.pc .sub{display:block;font-size:13px;margin-top:2px}
+.pc .onde{display:block;font-size:12px;color:var(--soft);margin-top:6px}
+.camp:hover,.pc:hover{box-shadow:0 2px 0 var(--ink)}
+.camp:focus-visible,.pc:focus-visible{outline:2px solid #1f5f8b;outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="wrap"><main class="folha">
-  <h1>Eldravar – Os Oito Tronos</h1>
-  <p class="nota">Fichas e ferramentas de D&amp;D 5.5 (regras de 2024) da campanha.</p>
-  <div class="blocos">
-    <section class="bloco" aria-labelledby="hCamp">
-      <h2 id="hCamp">Campanha</h2>
-      <div class="camp">
-        <a href="diario/campanha.html"><img src="img/campanha/mapa-eldravar.jpg" alt=""><span><b>Diário da campanha</b><span>História, o grupo, a tumba necrótica, o enigma e as perguntas em aberto</span></span></a>
-        <a href="diario/campanha.html#o-grupo"><img src="img/campanha/grupo.jpg" alt=""><span><b>O grupo</b><span>Quem é quem, com a imagem do acampamento</span></span></a>
-      </div>
-    </section>
-    <section class="bloco" aria-labelledby="hPers">
-      <h2 id="hPers">Personagens</h2>
-      <div class="pers">
-        <article class="pc">
-          <h3>Ebenus</h3>
-          <p class="sub">Draconato de Prata · Druida do Círculo da Terra · nível 7</p>
-          <img class="tok" src="img/personagens/ebenus-token.png" alt="Token de Ebenus">
-          <div class="lk">
-            <a href="fichas/ebenus/">Ficha</a>
-            <a href="personagens/ebenus/preludio.html">Prelúdio</a>
-            <a href="grimorios/ebenus.html">Grimório</a>
-            <a href="personagens/ebenus/notas-da-ficha.html">Notas</a>
-            <a href="personagens/ebenus/forma-selvagem.html">Forma Selvagem</a>
-            <a href="evolucao/ebenus.html">Evolução</a>
-            <a class="full" href="compras/ebenus.html">Compras e itens mágicos</a>
-          </div>
-        </article>
-        <article class="pc">
-          <h3>Sunniva</h3>
-          <p class="sub">Aasimar · Druida do Círculo das Estrelas · nível 7</p>
-          <img class="tok" src="img/personagens/sunniva-token.png" alt="Token de Sunniva">
-          <span class="tag">Personagem reserva</span>
-          <div class="lk">
-            <a href="fichas/sunniva/">Ficha</a>
-            <a href="personagens/sunniva/preludio.html">Prelúdio</a>
-            <a href="grimorios/sunniva.html">Grimório</a>
-            <a href="personagens/sunniva/notas-da-ficha.html">Notas</a>
-          </div>
-        </article>
-      </div>
-    </section>
-  </div>
-  <footer class="rodape"><span>Mesa da campanha:</span><a href="https://www.owlbear.rodeo/room/B5oDoehq7cZT/The%20Mimic%20Bonus" target="_blank" rel="noopener">Owlbear Rodeo – The Mimic Bonus ↗</a></footer>
+  <h1>RPG</h1>
+  <p class="nota">Campanhas e personagens do Jairo, de qualquer sistema. Um personagem pode estar numa campanha, em várias ou em nenhuma, e a ficha fica pronta para uma one-shot.</p>
+
+  <section class="bloco" aria-labelledby="hCamp">
+    <h2 id="hCamp">Campanhas</h2>
+    <div class="camps">
+      <a class="camp" href="campanhas/eldravar/"><img src="img/campanha/mapa-eldravar.jpg" alt=""><span><b>Eldravar – Os Oito Tronos</b><span>D&amp;D 5.5 (2024) · mestre Leonardo · diário, o grupo e as fichas</span></span></a>
+    </div>
+  </section>
+
+  <section class="bloco" aria-labelledby="hPers">
+    <h2 id="hPers">Personagens</h2>
+    <div class="pers">
+      <a class="pc" href="fichas/ebenus/"><img src="img/personagens/ebenus-token.png" alt=""><b>Ebenus</b><span class="sub">Draconato de Prata · Druida do Círculo da Terra · nível 7</span><span class="onde">D&amp;D 5.5 · Eldravar</span></a>
+      <a class="pc" href="fichas/sunniva/"><img src="img/personagens/sunniva-token.png" alt=""><b>Sunniva</b><span class="sub">Aasimar · Druida do Círculo das Estrelas · nível 7</span><span class="onde">D&amp;D 5.5 · Eldravar (reserva)</span></a>
+    </div>
+  </section>
 </main></div>
 </body>
 </html>

@@ -196,8 +196,9 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .fig img.figimg{border:0;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);filter:sepia(.12) saturate(.95)}
 @media(max-width:760px){.doll{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px}}
 .dvbox[hidden]{display:none!important}.aparencia3{margin-bottom:10px}.aparencia3 p{margin:3px 0}.bolsa3{margin-top:14px}.bolsa3 .att{margin-top:4px}
+.campnota{grid-column:1/-1;margin:2px 0 0;font-size:12px;color:var(--soft)}.campnota a{color:inherit;font-weight:600}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011242">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011304">
 
 <div class="wrap">
 
@@ -229,6 +230,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
         <div><div class="w">Druida</div><span class="l">Classe</span></div>
         <div><div class="w">Aasimar</div><span class="l">Espécie</span></div>
         <div><div class="w">Círculo das Estrelas</div><span class="l">Subclasse</span></div>
+        <div class="full campnota">Campanha: <a href="../../campanhas/eldravar/">Eldravar – Os Oito Tronos</a> (personagem reserva)</div>
       </div>
     </div>
     <div class="b lvl">
@@ -419,7 +421,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 </div>
 
-<script src="../../dados/feras.js?v=202701011242"></script>
+<script src="../../dados/feras.js?v=202701011304"></script>
 <script>
 {
   const PB=3,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -606,7 +608,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   show(cur);
 }
 </script>
-<script src="../../dados/grimorio-sunniva.js?v=202701011242"></script>
+<script src="../../dados/grimorio-sunniva.js?v=202701011304"></script>
 <script>
 {
   const S=[
@@ -891,13 +893,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="sunniva"</script>
-<script src="../../js/estado.js?v=202701011242"></script>
-<script src="../../dados/invocacoes.js?v=202701011242"></script>
-<script src="../../dados/sunniva.js?v=202701011242"></script>
-<script src="../../js/ferramentas.js?v=202701011242"></script>
-<script src="../../js/magia-info.js?v=202701011242"></script>
-<script src="../../js/rituais.js?v=202701011242"></script>
-<script src="../../js/conjurar.js?v=202701011242"></script>
+<script src="../../js/estado.js?v=202701011304"></script>
+<script src="../../dados/invocacoes.js?v=202701011304"></script>
+<script src="../../dados/sunniva.js?v=202701011304"></script>
+<script src="../../js/ferramentas.js?v=202701011304"></script>
+<script src="../../js/magia-info.js?v=202701011304"></script>
+<script src="../../js/rituais.js?v=202701011304"></script>
+<script src="../../js/conjurar.js?v=202701011304"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -905,6 +907,6 @@ const w=document.createElement("div");w.className="tools2";pg[1].parentNode.inse
 ["formbar","condbar"].forEach(id=>{const e=document.getElementById(id);if(e)w.appendChild(e)});
 document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=document.querySelector(".est");if(es)w.appendChild(es);})();
 </script>
-<script src="../../js/topo.js?v=202701011242"></script>
+<script src="../../js/topo.js?v=202701011304"></script>
 </body>
 </html>

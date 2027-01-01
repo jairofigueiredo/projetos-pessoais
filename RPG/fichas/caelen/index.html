@@ -203,7 +203,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .prodv{font:700 26px "Barlow Condensed",sans-serif;min-width:2.2em;text-align:center}
 .prodbtn{display:block;width:100%;margin-top:8px;font:600 13px Barlow,sans-serif;min-height:36px;border:2px solid var(--frame);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011517">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011528">
 
 <div class="wrap">
 
@@ -397,7 +397,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
             <div><small>PC</small><span class="f" contenteditable data-k="cp" data-ph="0"></span></div>
             <div><small>PP</small><span class="f" contenteditable data-k="sp" data-ph="0"></span></div>
             <div><small>PE</small><span class="f" contenteditable data-k="ep" data-ph="0"></span></div>
-            <div><small>PO</small><span class="f" contenteditable data-k="gp" data-ph="5d100"></span></div>
+            <div><small>PO</small><span class="f" contenteditable data-k="gp" data-ph="357">357</span></div>
             <div><small>PL</small><span class="f" contenteditable data-k="pp" data-ph="0"></span></div>
           </div>
           <p>Próximas compras: <span class="f" contenteditable data-k="buy" data-ph="pérola de 100 PO (Identificar), foco de 100 PO (Clarividência)"></span></p>
@@ -413,14 +413,14 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 <div class="todo">
   <h2>O que falta</h2>
   <ol>
-        <li>Rolar os 5d100 PO e comprar o que falta (pérola e focos de componentes).</li>
+        <li>Gastar os 357 PO (5d100 = 344, mais 13 PO dos kits de Mago e Sábio): pérola de 100 PO, foco de 100 PO, incenso de 10 PO.</li>
     <li>Convocar a aranha familiar antes da sessão (ritual do livro: 1 hora e 10 minutos, incenso de 10 PO).</li>
   </ol>
   <p style="font-size:13px;margin:8px 0 0;color:var(--soft)">Clique num campo amarelo para escrever; fica salvo neste navegador.</p>
 </div>
 </div>
 
-<script src="../../dados/feras.js?v=202701011517"></script>
+<script src="../../dados/feras.js?v=202701011528"></script>
 <script>
 {
   const PB=4,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -511,6 +511,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     {n:"Livro de Magias",k:"Foco de conjuração",b:["Tomo de capa de couro cinza, fechado com fecho de latão e cifras nas margens: só ele entende as anotações.","29 magias de 1º a 5º círculo (veja o Grimório). Serve como foco de conjuração.","Perder o livro é perder tudo: vale fazer uma cópia reserva (1 hora e 10 PO por círculo de cada magia)."]},
     {n:"Cajado (foco arcano)",k:"Arma simples, Versátil · foco arcano",b:["Ataque +3, dano 1d6−1 contundente (1d8−1 com as duas mãos).","Foco de conjuração para magias de Mago (não substitui componentes com custo)."]},
     {n:"Adagas (2)",k:"Arma simples, Acuidade, Leve, Arremesso 6/18 m",b:["Ataque +6, dano 1d4+2 perfurante."]},
+    {n:"Itens do Sábio",k:"Equipamento do antecedente",b:["Um segundo cajado (dá para vender), livro de história, 8 folhas de pergaminho e túnica."]},
     {n:"Kit de Erudito",k:"Equipamento",b:["Livro de estudo, tinta, pena, pergaminhos, faca pequena, saquinho de areia."]},
     {n:"Suprimentos de Calígrafo",k:"Ferramenta (proficiente)",b:["Copiar magias para o livro e fazer Pergaminhos Mágicos."]},
     {n:"Roupas de couro exótico e capa de pantera deslocadora",k:"Roupa (não mágica)",b:["Couro de criaturas que ele estudou. A capa de pantera deslocadora é só visual: a Capa Deslocadora mágica seria outro item.","Sem armadura: a CA vem da Armadura Arcana."]},
@@ -528,7 +529,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   document.getElementById("attList").innerHTML=[0,1,2].map(i=>att[i]?`<li><i class="dia on"></i>${esc(att[i].n)}</li>`:`<li><i class="dia"></i><span class="f" contenteditable data-k="att${i+1}" data-ph="vazio"></span></li>`).join("");
 }
 </script>
-<script src="../../dados/grimorio-caelen.js?v=202701011517"></script>
+<script src="../../dados/grimorio-caelen.js?v=202701011528"></script>
 <script>
 {
   const S=[
@@ -801,13 +802,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="caelen"</script>
-<script src="../../js/estado.js?v=202701011517"></script>
-<script src="../../dados/invocacoes.js?v=202701011517"></script>
-<script src="../../dados/caelen.js?v=202701011517"></script>
-<script src="../../js/ferramentas.js?v=202701011517"></script>
-<script src="../../js/magia-info.js?v=202701011517"></script>
-<script src="../../js/rituais.js?v=202701011517"></script>
-<script src="../../js/conjurar.js?v=202701011517"></script>
+<script src="../../js/estado.js?v=202701011528"></script>
+<script src="../../dados/invocacoes.js?v=202701011528"></script>
+<script src="../../dados/caelen.js?v=202701011528"></script>
+<script src="../../js/ferramentas.js?v=202701011528"></script>
+<script src="../../js/magia-info.js?v=202701011528"></script>
+<script src="../../js/rituais.js?v=202701011528"></script>
+<script src="../../js/conjurar.js?v=202701011528"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -820,6 +821,6 @@ document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=documen
  b.addEventListener("click",()=>{const f=[...document.querySelectorAll(".prodv")];
   f.forEach(x=>{x.textContent=String(1+Math.floor(Math.random()*20));x.dispatchEvent(new Event("input"))});});})();
 </script>
-<script src="../../js/topo.js?v=202701011517"></script>
+<script src="../../js/topo.js?v=202701011528"></script>
 </body>
 </html>

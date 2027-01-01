@@ -1,6 +1,6 @@
-<script src="../../js/topo.js?v=202612312254" defer></script>
-<link rel="stylesheet" href="../../css/diario.css?v=202612312254">
-<script src="../../js/diario.js?v=202612312254" defer></script>
+<script src="../../js/topo.js?v=202701010712" defer></script>
+<link rel="stylesheet" href="../../css/diario.css?v=202701010712">
+<script src="../../js/diario.js?v=202701010712" defer></script>
 # Prelúdio de Ebenus
 
 Personagem de Jairo.
@@ -18,6 +18,11 @@ Mas tudo tem a sua estação, e a do grão-mestre chegou ao fim. Em meio a uma g
 Grávida aos dezessete anos, quase uma menina, arrancada de tudo o que conhecia, a mãe de Ebenus foi empurrada para a fuga junto com os outros libertos, fugindo de uma ilha que ela nunca quis deixar, para longe de um senhor por quem ainda chorava. Pelo resto da vida, ela repetiria a mesma queixa, entre lágrimas e rancor: que não deviam ter matado o seu grão-mestre, que ele era bom, que nada daquilo precisava ter acontecido. Para os outros, aquela era a noite da liberdade. Para ela, foi a noite em que o mundo acabou. Era jovem demais para entender a liberdade que lhe deram, e tinha sido moldada demais pelos salões para desejar qualquer outra vida. A devoção ao grão-mestre, que nela nunca amadureceu, ficou para sempre do tamanho de uma paixão de menina.
 
 ## II. Forhel-Cais, onde o rio encontra o mar
+
+<figure class="mapa" style="margin:0 0 18px">
+  <a href="../../img/lugares/forhel-cais.jpg"><img src="../../img/lugares/forhel-cais.jpg" alt="Forhel-Cais no inverno: pequena cidade portuária élfica coberta de neve, com casarões nobres na encosta, cais com guindastes e barcos de pesca, navios mercantes no rio que deságua no mar, e uma flor prateada no alto do bosque" style="width:100%;height:auto;border-radius:8px"></a>
+  <figcaption style="font-size:13px;text-align:center;opacity:.8">Forhel-Cais, onde o rio encontra o mar. No alto do bosque, à direita, a flor prateada sobre o túmulo da mãe de Ebenus. Toque para ampliar.</figcaption>
+</figure>
 
 A fuga terminou num lugar que ninguém escolheu. Ela e muitos outros refugiados atravessaram o mar em barcos tomados aos dragões e desembarcaram no continente de Eldravar sem nada além da roupa do corpo e das memórias de uma vida que já não existia. Foram jogados em carroças e caravanas, empurrados daqui para acolá, de estrada em estrada, de cidade em cidade que não os queria, como bagagem que ninguém sabe onde guardar.
 

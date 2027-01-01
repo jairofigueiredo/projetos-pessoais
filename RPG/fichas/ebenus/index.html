@@ -59,7 +59,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Barlow,system-
 .c{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;flex:none}
 .c.on{background:var(--ink)}
 .insp{text-align:center}
-.insp .dia{width:18px;height:18px;margin:10px auto 6px;display:block;cursor:pointer}
+.insp .dia{width:18px;height:18px;margin:10px auto 6px;display:block;cursor:pointer}.insp-txt{display:block;font-size:11px;color:var(--soft)}
 .equip{grid-column:1/3;grid-row:2}
 .spec{grid-column:1/3;grid-row:3}
 
@@ -196,7 +196,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .fig img.figimg{border:0;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);filter:sepia(.12) saturate(.95)}
 @media(max-width:760px){.doll{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px}}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202701010712">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011011">
 
 <div class="wrap">
 
@@ -264,7 +264,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
       <div class="b ab" id="ab0"></div>
       <div class="b ab" id="ab1"></div>
       <div class="b ab" id="ab2"></div>
-      <div class="b insp"><span class="t">Inspiração heroica</span><i class="dia dbox"></i></div>
+      <div class="b insp" title="Inspiração Heroica: gaste para jogar de novo qualquer dado logo depois de jogá-lo, e use o novo resultado. Só se tem uma por vez. O mestre concede por algo heroico, de personagem ou divertido."><span class="t">Inspiração heroica</span><i class="dia insp-box" role="checkbox" tabindex="0" aria-label="Inspiração heroica"></i><span class="insp-txt">clique para marcar</span></div>
     </div>
 
     <div class="colB">
@@ -411,7 +411,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </div>
 
-<script src="../../dados/feras.js?v=202701010712"></script>
+<script src="../../dados/feras.js?v=202701011011"></script>
 <script>
 {
   const PB=3,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -593,7 +593,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   show(cur);
 }
 </script>
-<script src="../../dados/grimorio-ebenus.js?v=202701010712"></script>
+<script src="../../dados/grimorio-ebenus.js?v=202701011011"></script>
 <script>
 {
   const S=[
@@ -699,6 +699,11 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     });
   });
   document.querySelectorAll(".dbox").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("on")));
+  {const ib=document.querySelector(".insp-box"),it=document.querySelector(".insp-txt"),IK="ficha-ebenus-inspiracao";
+   const pinta=on=>{ib.classList.toggle("on",on);ib.setAttribute("aria-checked",on);it.textContent=on?"você tem: gaste para rolar de novo":"clique para marcar"};
+   let on=false;try{on=localStorage.getItem(IK)==="1"}catch(e){}pinta(on);
+   const troca=()=>{on=!on;pinta(on);try{localStorage.setItem(IK,on?"1":"0")}catch(e){}};
+   ib.addEventListener("click",troca);ib.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();troca()}});}
 }
 </script>
 <script>
@@ -873,11 +878,11 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="ebenus"</script>
-<script src="../../js/estado.js?v=202701010712"></script>
-<script src="../../dados/invocacoes.js?v=202701010712"></script>
-<script src="../../dados/ebenus.js?v=202701010712"></script>
-<script src="../../js/ferramentas.js?v=202701010712"></script>
-<script src="../../js/magia-info.js?v=202701010712"></script>
+<script src="../../js/estado.js?v=202701011011"></script>
+<script src="../../dados/invocacoes.js?v=202701011011"></script>
+<script src="../../dados/ebenus.js?v=202701011011"></script>
+<script src="../../js/ferramentas.js?v=202701011011"></script>
+<script src="../../js/magia-info.js?v=202701011011"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -885,6 +890,6 @@ const w=document.createElement("div");w.className="tools2";pg[1].parentNode.inse
 ["formbar","condbar"].forEach(id=>{const e=document.getElementById(id);if(e)w.appendChild(e)});
 document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=document.querySelector(".est");if(es)w.appendChild(es);})();
 </script>
-<script src="../../js/topo.js?v=202701010712"></script>
+<script src="../../js/topo.js?v=202701011011"></script>
 </body>
 </html>

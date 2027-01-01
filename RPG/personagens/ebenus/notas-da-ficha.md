@@ -214,7 +214,7 @@ Pacote inicial do druida mais o do Eremita; no nível 5 o mestre costuma dar our
 
 Ebenus é um draconato de linhagem prata, de escamas cor de ébano com reflexo prateado na luz, criado longe do próprio povo por um círculo de druidas, que o ensinou que toda vida volta ao ciclo. Viveu anos como eremita, curando quem cruzava o caminho e estudando ervas.
 
-**O sonho do dragão de platina.** Uma noite, Ebenus sonhou que um dragão colossal passava sobre Forhel-Cais, o vilarejo onde cresceu. O vento das asas sacudia as casas. Ele saiu correndo para ver e viu o dragão pousar numa clareira da floresta.
+**O sonho do dragão de platina.** Uma noite, Ebenus sonhou que um dragão colossal passava sobre Forhel-Cais, a cidade portuária onde cresceu. O vento das asas sacudia as casas. Ele saiu correndo para ver e viu o dragão pousar numa clareira da floresta.
 
 Uma força o puxou para lá, como se o corpo não fosse dele. Correu pela mata até a clareira. No lugar do dragão havia só a marca do pouso e um homem, de mão estendida, segurando algo que brilhava. Uma névoa veio até os pés de Ebenus. Ele piscou e acordou.
 

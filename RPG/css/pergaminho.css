@@ -222,4 +222,10 @@ table td,table th{border-color:var(--rule) !important}
   .item ul{font-size:10px !important;margin:2px 0 !important}
   .item li{margin-bottom:1px !important}
   .item img,.item .ico{display:none !important}
+  /* Itens retraídos: só nome, tipo e cargas */
+  .dpanel .item ul,.dpanel .dollnote{display:none !important}
+  .dpanel .item{padding:3px 8px !important;margin-bottom:4px !important}
+  .dpanel .item h4{font-size:12.5px !important}
+  .dpanel .item .kind{margin:0 !important;font-size:10.5px !important}
+  .dpanel .item p{margin:2px 0 0 !important;font-size:10.5px !important}
 }

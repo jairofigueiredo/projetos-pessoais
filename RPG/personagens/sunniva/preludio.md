@@ -1,6 +1,6 @@
-<script src="../../js/topo.js?v=202701011011" defer></script>
-<link rel="stylesheet" href="../../css/diario.css?v=202701011011">
-<script src="../../js/diario.js?v=202701011011" defer></script>
+<script src="../../js/topo.js?v=202701011019" defer></script>
+<link rel="stylesheet" href="../../css/diario.css?v=202701011019">
+<script src="../../js/diario.js?v=202701011019" defer></script>
 # Prelúdio de Sunniva
 
 *Sunniva: nome antigo do norte que significa “presente do sol”.*
@@ -53,7 +53,12 @@ O guia, porém, não é infalível. Ilvaren vê o mundo de longe, como quem olha
 
 ## V. O Enclave
 
-O bosque do sonho existia. Ficava num vale protegido por menires antigos, e nele vivia a **Ordem do Carvalho Estrelado**, um círculo de druidas que acredita que as raízes da terra e as estrelas do céu guardam a mesma memória do mundo. Receberam a menina sem perguntar de onde vinha. Uma das anciãs olhou para os olhos de âmbar, depois para o céu, e disse apenas: “Ela já tem quem a guie. Nós só vamos ensinar a ouvir.”
+<figure class="mapa" style="margin:0 0 18px">
+  <a href="../../img/lugares/enclave-carvalho-estrelado.jpg"><img src="../../img/lugares/enclave-carvalho-estrelado.jpg" alt="O Enclave da Ordem do Carvalho Estrelado à noite: vale protegido por menires com runas prateadas, um carvalho colossal com luzes como estrelas na copa, círculo de pedras entre as raízes, cabanas nas árvores, hortas e um riacho sob a Via Láctea" style="width:100%;height:auto;border-radius:8px"></a>
+  <figcaption style="font-size:13px;text-align:center;opacity:.8">O Enclave da Ordem do Carvalho Estrelado. Toque para ampliar.</figcaption>
+</figure>
+
+O bosque do sonho existia. Ficava num vale protegido por menires antigos, e nele vivia a **Ordem do Carvalho Estrelado**, um círculo de druidas que acredita que as raízes da terra e as estrelas do céu guardam a mesma memória do mundo. No centro do vale ergue-se o carvalho que dá nome à Ordem, mais alto que qualquer árvore da floresta, com luzes prateadas presas na copa como estrelas; entre as raízes dele fica o círculo de pedras onde o Conselho das Raízes se reúne. Receberam a menina sem perguntar de onde vinha. Uma das anciãs olhou para os olhos de âmbar, depois para o céu, e disse apenas: “Ela já tem quem a guie. Nós só vamos ensinar a ouvir.”
 
 Bem diferente de Ebenus, que aprendeu a magia sozinho, aos pedaços, entre os ensinamentos de um velho gnomo e a própria teimosia, Sunniva cresceu dentro de uma tradição. Por quinze anos aprendeu o Druídico, os ritos das estações, a leitura dos astros e as leis que regem quem fala em nome da natureza. Deixou o cabelo de fogo crescer de novo, e a ordem não pediu que o escondesse.
 

@@ -1,6 +1,6 @@
-<script src="../../js/topo.js?v=202701011540" defer></script>
-<link rel="stylesheet" href="../../css/diario.css?v=202701011540">
-<script src="../../js/diario.js?v=202701011540" defer></script>
+<script src="../../js/topo.js?v=202701011542" defer></script>
+<link rel="stylesheet" href="../../css/diario.css?v=202701011542">
+<script src="../../js/diario.js?v=202701011542" defer></script>
 # Forma Selvagem do Ebenus
 
 Personagem de Jairo.

@@ -30,6 +30,7 @@ window.PERSONAGEM = {
   ],
   ataqueTxt: "+9",
   cdTxt: "17",
+  familiar: "aranha",
   invocacoes: false,
   criaturasPreset: [
     { nome: "Cobra Constritora Gigante (Cajado da Píton)", img: "", ca: 12, pv: 60, ficha: {

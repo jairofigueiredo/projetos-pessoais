@@ -160,6 +160,15 @@ window.FAMILIARES = {
     regra: "Telepatia com você a até 30 m. Ação bônus: você vê e ouve pelos sentidos dele até o início do seu próximo turno. Entrega suas magias de toque a até 30 m usando a reação dele. Age na própria Iniciativa. Convocado com Forma Selvagem ou espaço de magia; some no Descanso Longo.",
     someNoLongo: true
   },
+  aranha: {
+    nome: "Aranha (familiar)", img: "", tipo: "Ínfero Minúsculo (forma de Aranha)", ca: 12, pv: 1, desl: "6 m, escalada 6 m",
+    atr: [["For", 2, "−4"], ["Des", 14, "+2"], ["Con", 8, "−1"], ["Int", 1, "−5"], ["Sab", 10, "+0"], ["Car", 2, "−4"]],
+    pericias: "Furtividade +4", sentidos: "Visão no Escuro 9 m, Percepção Passiva 10", idiomas: "—",
+    tracos: [["Escalada de Aranha", "Escala superfícies difíceis, inclusive tetos, sem teste."], ["Andar na Teia", "Ignora as restrições de movimento de teias e sabe onde está qualquer criatura que toque a mesma teia."]],
+    acoes: [["Sem ataques", "Como familiar, não pode atacar (a Mordida do Livro dos Monstros não vale); usa as outras ações normalmente (Ajudar, Esconder, Disparada…)."]],
+    regra: "Convocar Familiar (ritual do livro: 1 hora + 10 min, incenso de 10 PO consumido). Telepatia com você a até 30 m. Ação Bônus: você vê e ouve pelos sentidos dela até o início do seu próximo turno. Entrega suas magias de toque (Toque Vampírico, Toque Necrótico) a até 30 m usando a Reação dela. Age na própria Iniciativa. A 0 PV some até ser convocada de novo. Ação Usar Magia: guarda na minidimensão ou chama de volta a até 9 m.",
+    someNoLongo: false
+  },
   corvo: {
     nome: "Corvo (familiar)", img: "../../img/itens/sunniva/corvo.jpg", tipo: "Feérico Minúsculo (forma de Corvo)", ca: 12, pv: 2, desl: "3 m, Voo 15 m",
     atr: [["For", 2, "−4"], ["Des", 14, "+2"], ["Con", 10, "+0"], ["Int", 5, "−3"], ["Sab", 13, "+1"], ["Car", 6, "−2"]],

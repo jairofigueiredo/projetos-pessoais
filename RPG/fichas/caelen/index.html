@@ -203,7 +203,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .prodv{font:700 26px "Barlow Condensed",sans-serif;min-width:2.2em;text-align:center}
 .prodbtn{display:block;width:100%;margin-top:8px;font:600 13px Barlow,sans-serif;min-height:36px;border:2px solid var(--frame);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011504">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011509">
 
 <div class="wrap">
 
@@ -388,7 +388,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     <div class="duo">
       <div>
         <div class="b txt aparencia3"><span class="t">Aparência</span>
-          <p>Gnomo de pele negra, olhos grandes e atentos que parecem medir tudo. Dreadlocks presos no alto, laterais raspadas, piercing no nariz e alargador na orelha. Veste couro de criaturas incomuns que ele mesmo estudou e esfolou; a peça principal é uma capa feita do couro de uma pantera deslocadora. <span class="f" contenteditable data-k="apar" data-ph="mais detalhes"></span></p>
+          <p>Gnomo de pele negra, olhos grandes e atentos que parecem medir tudo. Dreadlocks presos no alto, laterais raspadas, piercing no nariz e alargador na orelha. Veste couro de criaturas incomuns que ele mesmo estudou e esfolou; a peça principal é uma capa feita do couro de uma pantera deslocadora. A familiar é uma aranha de carapaça escura, remendada com pontos de costura (um Ínfero que ele dissecou e remontou), que anda pelos ombros e pela capa. <span class="f" contenteditable data-k="apar" data-ph="mais detalhes"></span></p>
           <p>Idade <span class="f" contenteditable data-k="idade" data-ph="?"></span> · Altura <span class="f" contenteditable data-k="alt" data-ph="~1 m"></span> · Peso <span class="f" contenteditable data-k="peso" data-ph="?"></span></p>
         </div>
         <div class="b txt bolsa3"><span class="t">Bolsa e sintonização</span>
@@ -413,13 +413,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   <h2>O que falta</h2>
   <ol>
         <li>Rolar os 5d100 PO e comprar o que falta (pérola e focos de componentes).</li>
-    <li>Decidir a forma do familiar (Convocar Familiar é ritual do livro).</li>
+    <li>Convocar a aranha familiar antes da sessão (ritual do livro: 1 hora e 10 minutos, incenso de 10 PO).</li>
   </ol>
   <p style="font-size:13px;margin:8px 0 0;color:var(--soft)">Clique num campo amarelo para escrever; fica salvo neste navegador.</p>
 </div>
 </div>
 
-<script src="../../dados/feras.js?v=202701011504"></script>
+<script src="../../dados/feras.js?v=202701011509"></script>
 <script>
 {
   const PB=4,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -512,7 +512,8 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     {n:"Adagas (2)",k:"Arma simples, Acuidade, Leve, Arremesso 6/18 m",b:["Ataque +6, dano 1d4+2 perfurante."]},
     {n:"Kit de Erudito",k:"Equipamento",b:["Livro de estudo, tinta, pena, pergaminhos, faca pequena, saquinho de areia."]},
     {n:"Suprimentos de Calígrafo",k:"Ferramenta (proficiente)",b:["Copiar magias para o livro e fazer Pergaminhos Mágicos."]},
-    {n:"Túnica",k:"Roupa",b:["Sem armadura: a CA vem da Armadura Arcana."]}
+    {n:"Roupas de couro exótico e capa de pantera deslocadora",k:"Roupa (não mágica)",b:["Couro de criaturas que ele estudou. A capa de pantera deslocadora é só visual: a Capa Deslocadora mágica seria outro item.","Sem armadura: a CA vem da Armadura Arcana."]},
+    {n:"Aranha familiar",k:"Convocar Familiar · Ínfero Minúsculo",b:["CA 12, 1 PV, 6 m e escalada 6 m, Visão no Escuro 9 m, Furtividade +4. Escala tetos e anda em teias.","Telepatia a 30 m; você vê pelos olhos dela com Ação Bônus; ela entrega Toque Vampírico e Toque Necrótico com a Reação dela. Não ataca.","Ficha completa no painel Criaturas invocadas."]}
   ];
   const MAG=[
     {n:"Varinha Imobilizadora",s:true,k:"Varinha, rara (requer sintonização)",b:["7 cargas. Empunhando a varinha, conjura Paralisar Pessoa por 2 cargas ou Paralisar Monstro por 5 cargas, com CD 17, sem gastar espaço. Continua exigindo concentração.","Recupera 1d6 + 1 cargas ao amanhecer.","Se gastar a última carga, role 1d20: com 1, a varinha vira cinzas e é destruída.","O Livro do Mestre chama as magias de \"Imobilizar Pessoa\" e \"Imobilizar Monstro\"; no Livro do Jogador são Paralisar Pessoa e Paralisar Monstro."],rec:"Cargas da Varinha Imobilizadora"},
@@ -526,7 +527,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   document.getElementById("attList").innerHTML=[0,1,2].map(i=>att[i]?`<li><i class="dia on"></i>${esc(att[i].n)}</li>`:`<li><i class="dia"></i><span class="f" contenteditable data-k="att${i+1}" data-ph="vazio"></span></li>`).join("");
 }
 </script>
-<script src="../../dados/grimorio-caelen.js?v=202701011504"></script>
+<script src="../../dados/grimorio-caelen.js?v=202701011509"></script>
 <script>
 {
   const S=[
@@ -799,13 +800,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="caelen"</script>
-<script src="../../js/estado.js?v=202701011504"></script>
-<script src="../../dados/invocacoes.js?v=202701011504"></script>
-<script src="../../dados/caelen.js?v=202701011504"></script>
-<script src="../../js/ferramentas.js?v=202701011504"></script>
-<script src="../../js/magia-info.js?v=202701011504"></script>
-<script src="../../js/rituais.js?v=202701011504"></script>
-<script src="../../js/conjurar.js?v=202701011504"></script>
+<script src="../../js/estado.js?v=202701011509"></script>
+<script src="../../dados/invocacoes.js?v=202701011509"></script>
+<script src="../../dados/caelen.js?v=202701011509"></script>
+<script src="../../js/ferramentas.js?v=202701011509"></script>
+<script src="../../js/magia-info.js?v=202701011509"></script>
+<script src="../../js/rituais.js?v=202701011509"></script>
+<script src="../../js/conjurar.js?v=202701011509"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -818,6 +819,6 @@ document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=documen
  b.addEventListener("click",()=>{const f=[...document.querySelectorAll(".prodv")];
   f.forEach(x=>{x.textContent=String(1+Math.floor(Math.random()*20));x.dispatchEvent(new Event("input"))});});})();
 </script>
-<script src="../../js/topo.js?v=202701011504"></script>
+<script src="../../js/topo.js?v=202701011509"></script>
 </body>
 </html>

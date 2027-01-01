@@ -562,7 +562,7 @@
   $("crAdd").addEventListener("click", () => {
     const x = CRLISTA[+$("crPre").value]; if (!x || $("crPre").value === "") { msg("Escolha uma magia ou o familiar na lista."); return; }
     if (x.tipo === "fixo") { msg(invocar(x.c)); return; }
-    if (x.tipo === "fam") { const f = x.f; msg(invocar({ nome: f.nome, img: f.img, ca: f.ca, pv: f.pv, someNoLongo: true, ficha: f })); return; }
+    if (x.tipo === "fam") { const f = x.f; msg(invocar({ nome: f.nome, img: f.img, ca: f.ca, pv: f.pv, someNoLongo: f.someNoLongo !== false, ficha: f })); return; }
     const m = x.m, c = +$("crCirc").value || m.circ, g = m.gerar(c, m.formas ? $("crForma").value : null);
     g.cabe = m.cabe;
     msg(invocar({ nome: g.nome, img: g.img, ca: g.ca, pv: g.pv, ficha: g, area: !!m.area, efeito: m.magia, efeitoDef: { nome: m.magia, dur: m.dur, conc: m.conc } }));

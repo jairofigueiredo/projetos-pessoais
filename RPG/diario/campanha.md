@@ -1,6 +1,6 @@
-<script src="../js/topo.js?v=202612312058" defer></script>
-<link rel="stylesheet" href="../css/diario.css?v=202612312058">
-<script src="../js/diario.js?v=202612312058" defer></script>
+<script src="../js/topo.js?v=202612312254" defer></script>
+<link rel="stylesheet" href="../css/diario.css?v=202612312254">
+<script src="../js/diario.js?v=202612312254" defer></script>
 
 # Apêndice da campanha
 
@@ -13,7 +13,9 @@ Notas de Jairo.
 
 ## Onde a história está agora
 
-O grupo está em **Aurindor**, a capital do **Império Humano de Valorian**, no leste de Eldravar. Lá, na última sessão, o mestre de Turin convenceu o grupo a abandonar a missão de matar o Lorde Kassian, dizendo que todos morreriam se seguissem em frente.
+O grupo partiu de **Aurindor**, a capital do **Império Humano de Valorian**, no leste de Eldravar. Lá, o mestre de Turin convenceu o grupo a deixar de lado, por enquanto, a missão de matar o Lorde Kassian, dizendo que todos morreriam se seguissem em frente.
+
+Sem seguir para a missão principal por ora, o grupo aceitou a oferta de **Nilor**: grandes recompensas em troca de um **escudo** guardado numa **tumba necrótica**. É lá que o grupo está agora, no meio da masmorra.
 
 O casco de tartaruga do sonho de Ebenus já foi encontrado: é **Koppa Kabana**, um tortle (o povo tartaruga), personagem antigo do mestre.
 
@@ -37,7 +39,7 @@ Este apêndice parte das suas notas. O resumo do vídeo da sessão entra mais ab
 <div class="grupo">
   <img src="../img/campanha/grupo.jpg" alt="O grupo acampado em volta da fogueira: Maug, Gustav, Turin, Tharok, Rousef e Ebenus">
   <button type="button" class="gp" style="left:17%;top:40%" aria-label="Maug">
-    <span class="gpc"><img src="../img/personagens/maug.jpg" alt="Maug"><b>Maug</b><i>Humano · Bárbaro</i><span>Licantropo. Usa magias que recebeu das cartas do baralho mágico. Ao matar alguém, ganha um teste adicional contra a morte.</span></span>
+    <span class="gpc"><img src="../img/personagens/maug.jpg" alt="Maug"><b>Maug</b><i>Yuan-ti · Bárbaro</i><span>Licantropo. Usa magias que recebeu das cartas do baralho mágico. Ao matar alguém, ganha um teste adicional contra a morte.</span></span>
   </button>
   <button type="button" class="gp" style="left:37%;top:48%" aria-label="Gustav">
     <span class="gpc"><img src="../img/personagens/gustav.jpg" alt="Gustav"><b>Gustav</b><i>Humano · Bárbaro</i><span>Tentou matar o Ebenus quando estava possuído pela fada. Carrega 3 dos 5 fragmentos da espada que mata deuses.</span></span>
@@ -46,7 +48,7 @@ Este apêndice parte das suas notas. O resumo do vídeo da sessão entra mais ab
     <span class="gpc"><img src="../img/personagens/turin.jpg" alt="Turin"><b>Turin</b><i>Tiferina · Ladina</i><span>Chama de mestre o pai do Rousef. Foi ela quem tirou as cartas do baralho para cada um do grupo.</span></span>
   </button>
   <button type="button" class="gp" style="left:60%;top:46%" aria-label="Tharok">
-    <span class="gpc"><img src="../img/personagens/tharok-token.png" alt="Tharok"><b>Tharok</b><i>Servo do Gustav</i><span>Chegou ao grupo pela carta do Gustav. Morreu na tumba necrótica e voltou com o Revivificar do Ebenus.</span></span>
+    <span class="gpc"><img src="../img/personagens/tharok-token.png" alt="Tharok"><b>Tharok</b><i>Orc · Servo do Gustav</i><span>Chegou ao grupo pela carta do Gustav. Morreu na tumba necrótica e voltou com o Revivificar do Ebenus.</span></span>
   </button>
   <button type="button" class="gp" style="left:74%;top:68%" aria-label="Rousef">
     <span class="gpc"><img src="../img/personagens/rousef.jpg" alt="Rousef"><b>Rousef</b><i>Elfo · Caçador</i><span>Filho do mestre da Turin. A mãe dele foi uma das primeiras vítimas da doença. Ganhou o elmo de dragão pela carta.</span></span>
@@ -65,9 +67,9 @@ Este apêndice parte das suas notas. O resumo do vídeo da sessão entra mais ab
 | Ebenus | Draconato de Prata | Druida do Círculo da Terra; cura e controle | Você. Chegou no nível 5, guiado pelo sonho do casco |
 | Rousef | Elfo | Caçador | Filho do mestre de Turin. A mãe dele foi uma das primeiras vítimas da doença, há quase 20 anos |
 | Turin | Tiferino | Ladina | Chama de mestre o pai de Rousef, que a usa em invasões ligadas à maldição |
-| Maug | Humano | Bárbaro | Licantropo |
+| Maug | Yuan-ti | Bárbaro | Licantropo |
 | Gustav | Humano | Bárbaro | Tentou matar Ebenus quando estava possuído por uma entidade; a confiança entre os dois está abalada. Carrega 3 dos 5 fragmentos da espada que mata deuses |
-| Tharok | — | Servo de Gustav | Acompanha Gustav |
+| Tharok | Orc | Servo de Gustav | Acompanha Gustav. Morreu contra as múmias e voltou com o Revivificar do Ebenus |
 | Unnie | Ursoruja | Companheira do grupo | Adotada pelo Maug depois que o grupo enfrentou a mãe dela. Hoje puxa a carroça |
 
 ## Personagens importantes (NPCs)
@@ -87,7 +89,7 @@ Este apêndice parte das suas notas. O resumo do vídeo da sessão entra mais ab
 
 * **A missão de Falarandus.** O dragão do sol, irmão de Tiamat, pediu ao grupo que matasse o Lorde Kassian. O mestre de Turin pediu que a missão fosse abortada, avisando que o grupo morreria. Na última sessão ficou definido que Kassian continua alvo, mas não é para já: o plano é interceptá-lo daqui a cerca de uma semana, na viagem dele a Veyra, com Nilor bloqueando o teletransporte. Detalhes no resumo do vídeo.
 * **O pacto com a entidade.** Os jogadores fizeram um trato com uma entidade, e cada um ganhou um nível de bruxo e asas de fada. Depois, essa mesma entidade possuiu Gustav, que tentou matar Ebenus.
-* **Ebenus e Gustav.** A amizade e a confiança entre os dois ficaram abaladas depois do ataque. Pelo jeito do Ebenus, é terreno fértil para uma conversa de mediador: ele sabe que Gustav não estava no controle, mas não esquece.
+* **Ebenus e Gustav.** A amizade e a confiança entre os dois ficaram abaladas depois do ataque. Pelo jeito do Ebenus, é terreno fértil para uma conversa de mediador: ele sabe que Gustav não estava no controle, mas não esquece. Na tumba, porém, foi o Ebenus quem **salvou o Gustav**, caído e já com uma falha nos testes de morte, e quem **trouxe de volta o Tharok**, servo do Gustav, com Revivificar, na mesma luta contra as múmias. Isso pesa a favor de uma reconciliação.
 
 ### O pacto com Falarandus (penúltima sessão)
 
@@ -242,7 +244,7 @@ Depois da conversa sobre a profecia e as divindades que o pai da Turin explicou,
 
 - No caminho, mais alguns inimigos. Depois, um salão com **4 múmias** em sarcófagos e **chuveiros no teto**, como os de apagar incêndio.
 - As múmias eram **imortais**: a vida delas estava presa a **totens**. Quebrar um totem fazia os chuveiros soltarem **ácido**, que causava muito dano em todos e roubava a vida das múmias. Era o único jeito de matá-las.
-- O grupo venceu, mas todos sofreram muito dano. O Gustav caiu, e o **Tharok morreu** na hora, sem testes de morte.
+- O grupo venceu, mas todos sofreram muito dano. O **Gustav caiu** e já tinha **uma falha nos testes de morte** quando o Ebenus o resgatou. O **Tharok morreu** na hora, sem testes de morte.
 - O Ebenus usou **Revivificar** e trouxe o Tharok de volta.
 
 ### Descanso Longo na tumba

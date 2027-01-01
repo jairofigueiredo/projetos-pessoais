@@ -144,7 +144,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -162,7 +163,8 @@ window.GRIMORIO = {
    "duracao": "1 minuto (10 rodadas)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -183,7 +185,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Necromancia"
   },
   {
    "hoje": false,
@@ -207,7 +210,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -228,7 +232,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -255,7 +260,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -282,7 +288,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": true,
@@ -306,7 +313,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": true,
@@ -327,7 +335,8 @@ window.GRIMORIO = {
    "duracao": "1 hora",
    "conc": false,
    "ritual": false,
-   "origem": "Aasimar (Portador da Luz)"
+   "origem": "Aasimar (Portador da Luz)",
+   "escola": "Evocação"
   },
   {
    "hoje": false,
@@ -351,7 +360,8 @@ window.GRIMORIO = {
    "duracao": "1 rodada (6 segundos)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": true,
@@ -369,7 +379,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Sempre preparada (Mapa Estelar)"
+   "origem": "Sempre preparada (Mapa Estelar)",
+   "escola": "Adivinhação"
   },
   {
    "hoje": false,
@@ -393,7 +404,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Necromancia"
   },
   {
    "hoje": false,
@@ -414,7 +426,8 @@ window.GRIMORIO = {
    "duracao": "10 minutos (100 rodadas)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": true,
@@ -432,7 +445,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Abjuração"
   },
   {
    "hoje": false,
@@ -453,7 +467,8 @@ window.GRIMORIO = {
    "duracao": "24 horas",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Encantamento"
   },
   {
    "hoje": true,
@@ -471,7 +486,8 @@ window.GRIMORIO = {
    "duracao": "24 horas",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": false,
@@ -498,7 +514,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": false,
@@ -522,7 +539,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": true,
@@ -543,7 +561,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Abjuração"
   },
   {
    "hoje": false,
@@ -567,7 +586,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Adivinhação"
   },
   {
    "hoje": false,
@@ -591,7 +611,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Adivinhação"
   },
   {
    "hoje": false,
@@ -612,7 +633,8 @@ window.GRIMORIO = {
    "duracao": "1 hora (600 rodadas)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Encantamento"
   },
   {
    "hoje": false,
@@ -639,7 +661,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": true,
@@ -657,7 +680,8 @@ window.GRIMORIO = {
    "duracao": "10 minutos (100 rodadas)",
    "conc": false,
    "ritual": true,
-   "origem": "Sempre preparada (Druídico)"
+   "origem": "Sempre preparada (Druídico)",
+   "escola": "Adivinhação"
   },
   {
    "hoje": false,
@@ -684,7 +708,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": false,
@@ -711,7 +736,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 hora (600 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": false,
@@ -738,7 +764,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": true,
@@ -762,7 +789,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Abjuração"
   },
   {
    "hoje": false,
@@ -783,7 +811,8 @@ window.GRIMORIO = {
    "duracao": "1 hora (600 rodadas)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -801,7 +830,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Abjuração"
   },
   {
    "hoje": true,
@@ -828,7 +858,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": true,
@@ -849,7 +880,8 @@ window.GRIMORIO = {
    "duracao": "1 rodada",
    "conc": false,
    "ritual": false,
-   "origem": "Sempre preparada (Mapa Estelar)"
+   "origem": "Sempre preparada (Mapa Estelar)",
+   "escola": "Evocação"
   },
   {
    "hoje": false,
@@ -870,7 +902,8 @@ window.GRIMORIO = {
    "duracao": "1 minuto (10 rodadas)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -888,7 +921,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 hora (600 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -906,7 +940,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Adivinhação"
   },
   {
    "hoje": false,
@@ -927,7 +962,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -948,7 +984,8 @@ window.GRIMORIO = {
    "duracao": "8 horas",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Abjuração"
   },
   {
    "hoje": false,
@@ -969,7 +1006,8 @@ window.GRIMORIO = {
    "duracao": "Até ser dissipada",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": false,
@@ -996,7 +1034,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -1020,7 +1059,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Adivinhação"
   },
   {
    "hoje": false,
@@ -1047,7 +1087,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": false,
@@ -1068,7 +1109,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -1092,7 +1134,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Encantamento"
   },
   {
    "hoje": false,
@@ -1113,7 +1156,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 hora (600 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": false,
@@ -1134,7 +1178,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": false,
@@ -1155,7 +1200,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Adivinhação"
   },
   {
    "hoje": false,
@@ -1176,7 +1222,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Adivinhação"
   },
   {
    "hoje": false,
@@ -1203,7 +1250,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": false,
@@ -1227,7 +1275,8 @@ window.GRIMORIO = {
    "duracao": "24 horas",
    "conc": false,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Encantamento"
   },
   {
    "hoje": true,
@@ -1254,7 +1303,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 hora (600 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Abjuração"
   },
   {
    "hoje": false,
@@ -1272,7 +1322,8 @@ window.GRIMORIO = {
    "duracao": "1 hora (600 rodadas)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -1290,7 +1341,8 @@ window.GRIMORIO = {
    "duracao": "1 hora (600 rodadas)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Abjuração"
   },
   {
    "hoje": true,
@@ -1314,7 +1366,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": true,
@@ -1332,7 +1385,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Abjuração"
   },
   {
    "hoje": false,
@@ -1350,7 +1404,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 hora (600 rodadas)",
    "conc": true,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Adivinhação"
   },
   {
    "hoje": false,
@@ -1371,7 +1426,8 @@ window.GRIMORIO = {
    "duracao": "8 horas",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -1395,7 +1451,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -1419,7 +1476,8 @@ window.GRIMORIO = {
    "duracao": "1 hora (600 rodadas)",
    "conc": false,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -1437,7 +1495,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 hora (600 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": true,
@@ -1461,7 +1520,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Abjuração"
   },
   {
    "hoje": false,
@@ -1488,7 +1548,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": false,
@@ -1515,7 +1576,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": true,
@@ -1536,7 +1598,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Abjuração"
   },
   {
    "hoje": false,
@@ -1563,7 +1626,8 @@ window.GRIMORIO = {
    "duracao": "10 minutos (100 rodadas)",
    "conc": false,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -1581,7 +1645,8 @@ window.GRIMORIO = {
    "duracao": "1 hora (600 rodadas)",
    "conc": false,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Necromancia"
   },
   {
    "hoje": false,
@@ -1602,7 +1667,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 hora (600 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": false,
@@ -1629,7 +1695,8 @@ window.GRIMORIO = {
    "duracao": "1 hora (600 rodadas)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": false,
@@ -1647,7 +1714,8 @@ window.GRIMORIO = {
    "duracao": "8 horas",
    "conc": false,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -1671,7 +1739,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": false,
@@ -1698,7 +1767,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": true,
@@ -1716,7 +1786,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 hora (600 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Abjuração"
   },
   {
    "hoje": false,
@@ -1737,7 +1808,8 @@ window.GRIMORIO = {
    "duracao": "24 horas",
    "conc": false,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -1755,7 +1827,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Necromancia"
   },
   {
    "hoje": false,
@@ -1773,7 +1846,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": true,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Adivinhação"
   },
   {
    "hoje": false,
@@ -1800,7 +1874,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Encantamento"
   },
   {
    "hoje": false,
@@ -1827,7 +1902,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": false,
@@ -1854,7 +1930,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": false,
@@ -1881,7 +1958,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -1902,7 +1980,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Encantamento"
   },
   {
    "hoje": false,
@@ -1923,7 +2002,8 @@ window.GRIMORIO = {
    "duracao": "1 hora (600 rodadas)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Encantamento"
   },
   {
    "hoje": false,
@@ -1944,7 +2024,8 @@ window.GRIMORIO = {
    "duracao": "10 minutos (100 rodadas)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": false,
@@ -1965,7 +2046,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": false,
@@ -1986,7 +2068,8 @@ window.GRIMORIO = {
    "duracao": "Até 10 minutos (100 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": false,
@@ -2007,7 +2090,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 hora (600 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   },
   {
    "hoje": false,
@@ -2028,7 +2112,8 @@ window.GRIMORIO = {
    "duracao": "1 hora (600 rodadas)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Abjuração"
   },
   {
    "hoje": false,
@@ -2049,7 +2134,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 hora (600 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Adivinhação"
   },
   {
    "hoje": false,
@@ -2070,7 +2156,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -2094,7 +2181,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": false,
@@ -2112,7 +2200,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 hora (600 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": true,
@@ -2133,7 +2222,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 hora (600 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Transmutação"
   },
   {
    "hoje": false,
@@ -2154,7 +2244,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Necromancia"
   },
   {
    "hoje": false,
@@ -2181,7 +2272,8 @@ window.GRIMORIO = {
    "duracao": "Instantânea (na hora)",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Evocação"
   },
   {
    "hoje": false,
@@ -2208,7 +2300,8 @@ window.GRIMORIO = {
    "duracao": "24 horas",
    "conc": false,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Ilusão"
   },
   {
    "hoje": false,
@@ -2232,7 +2325,8 @@ window.GRIMORIO = {
    "duracao": "Até 1 minuto (10 rodadas)",
    "conc": true,
    "ritual": false,
-   "origem": "Lista do druida"
+   "origem": "Lista do druida",
+   "escola": "Invocação"
   }
  ]
 };

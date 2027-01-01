@@ -123,7 +123,12 @@
     return `<div class="ev-campo"><b>Talento do nível ${n}</b>
       <select data-n="${n}" data-k="talento"><option value="">escolher…</option>${grupos}</select>${atr}
       ${t ? `<p class="ev-desc">${est(t.nota)} <b>${esc(t.nome)}</b>${t.req ? ` <span class="nota">· Pré-requisito: ${esc(t.req)}</span>` : ""}<br>${esc(t.texto)}<span class="an">Para o Ebenus: ${esc(t.analise)}</span></p>` : ""}
+      ${t && t.lista ? listaTalento(t) : ""}
       <details><summary class="nota">Ver todas as opções com a análise</summary>${E.talentos.map(x => `<p class="ev-desc">${est(x.nota)} <b>${esc(x.nome)}</b> <span class="nota">(${x.cat}${x.req ? " · " + esc(x.req) : ""})</span><br>${esc(x.texto)}<span class="an">${esc(x.analise)}</span></p>`).join("")}</details></div>`;
+  }
+  function listaTalento(t) {
+    return `<details class="ev-magtal" open><summary class="nota">Magias de 1º círculo que você pode escolher (${t.id === "fadas" ? "Encantamento ou Adivinhação" : "Ilusão ou Necromancia"}), de qualquer lista</summary>
+      <table class="cp-tab"><tr><th>Magia</th><th>Escola</th><th>Listas</th><th>Para o Ebenus</th></tr>${E[t.lista].map(m => `<tr><td><b>${esc(m.nome)}</b>${m.ja ? '<br><span class="nota">já na sua lista</span>' : ""}</td><td>${esc(m.escola)}</td><td class="nota">${esc(m.listas)}</td><td>${est(m.nota)} ${esc(m.txt)}</td></tr>`).join("")}</table></details>`;
   }
   function campoDadiva(n) {
     const c = N(n), d = DAD[c.dadiva];

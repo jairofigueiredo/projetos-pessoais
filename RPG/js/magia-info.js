@@ -36,7 +36,7 @@
     }
     return `<button type="button" class="x" data-a="fechar" aria-label="Fechar">×</button>
       <h4>${esc(m.nome)}</h4>
-      <p class="mc">${m.circulo === "Truque" ? "Truque" : esc(m.circulo) + " círculo"}${tags}</p>
+      <p class="mc">${m.circulo === "Truque" ? "Truque" : esc(m.circulo) + " círculo"}${m.escola ? " · " + esc(m.escola) : ""}${tags}</p>
       <dl><dt>Tempo</dt><dd>${esc(m.tempo)}</dd><dt>Alcance</dt><dd>${esc(t(m.alcance))}</dd>
       <dt>Alvos</dt><dd>${esc(t(m.alvos))}</dd><dt>Componentes</dt><dd>${comp || "—"}</dd>
       <dt>Duração</dt><dd>${esc(m.duracao)}</dd></dl>

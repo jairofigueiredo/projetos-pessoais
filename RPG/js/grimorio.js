@@ -20,9 +20,12 @@
   const circs = [...new Set(G.magias.map(m => m.circulo))].sort((a, b) => (ORD[a] ?? 99) - (ORD[b] ?? 99));
   document.getElementById("fCirc").innerHTML = '<option value="">Todos</option>' + circs.map(c => `<option>${esc(c)}</option>`).join("");
 
-  const F = { q: "", circ: "", hoje: false, conc: false, rit: false, cura: false, toque: false };
+  const escs = [...new Set(G.magias.map(m => m.escola).filter(Boolean))].sort();
+  if (document.getElementById("fEsc")) document.getElementById("fEsc").innerHTML = '<option value="">Todas</option>' + escs.map(c => `<option>${esc(c)}</option>`).join("");
+  const F = { q: "", circ: "", esc: "", hoje: false, conc: false, rit: false, cura: false, toque: false };
   const passa = m => {
     if (F.circ && m.circulo !== F.circ) return false;
+    if (F.esc && m.escola !== F.esc) return false;
     if (F.hoje && !marcada(m)) return false;
     if (F.conc && !m.conc) return false;
     if (F.rit && !m.ritual) return false;
@@ -52,11 +55,11 @@
         const i = G.magias.indexOf(m), badges = [m.conc ? "Concentração" : "", m.ritual ? "Ritual" : "", m.origem && !contaLista(m) ? m.origem : ""].filter(Boolean);
         return `<details class="sp${marcada(m) ? " on" : ""}">
           <summary><label class="ck" onclick="event.stopPropagation()"><input type="checkbox" data-i="${i}" ${marcada(m) ? "checked" : ""} aria-label="Preparar ${esc(m.nome)}"></label>
-            <span class="nm">${esc(m.nome)}</span><span class="mt">${esc(m.tempo)} · ${esc(t(m.alcance))} · ${esc(m.duracao)}</span>
+            <span class="nm">${esc(m.nome)}</span><span class="mt">${m.escola ? esc(m.escola) + " · " : ""}${esc(m.tempo)} · ${esc(t(m.alcance))} · ${esc(m.duracao)}</span>
             ${badges.map(b => `<span class="tag">${esc(b)}</span>`).join("")}</summary>
           <div class="bd">
             <p>${esc(t(m.efeito))}</p>
-            <dl><dt>Alvos</dt><dd>${esc(t(m.alvos))}</dd><dt>Componentes</dt><dd>${[m.v, m.s].filter(x => x && x !== "—").join(", ")}${m.m && m.m !== "—" ? ", M (" + esc(m.m) + ")" : ""}</dd>
+            <dl>${m.escola ? `<dt>Escola</dt><dd>${esc(m.escola)}</dd>` : ""}<dt>Alvos</dt><dd>${esc(t(m.alvos))}</dd><dt>Componentes</dt><dd>${[m.v, m.s].filter(x => x && x !== "—").join(", ")}${m.m && m.m !== "—" ? ", M (" + esc(m.m) + ")" : ""}</dd>
             ${fala(m) ? `<dt>Fala</dt><dd><i>${esc(fala(m))}</i></dd>` : ""}<dt>Origem</dt><dd>${esc(m.origem)}</dd></dl>
           </div></details>`;
       }).join("")).join("");
@@ -70,7 +73,7 @@
     salvar(); c.closest(".sp").classList.toggle("on", c.checked); contagem();
   });
   const bind = (id, k, ev) => document.getElementById(id).addEventListener(ev || "change", e => { F[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value; desenhar(); });
-  bind("fQ", "q", "input"); bind("fCirc", "circ"); bind("fHoje", "hoje"); bind("fConc", "conc"); bind("fRit", "rit"); bind("fCura", "cura"); bind("fToque", "toque");
+  bind("fQ", "q", "input"); bind("fCirc", "circ"); if (document.getElementById("fEsc")) bind("fEsc", "esc"); bind("fHoje", "hoje"); bind("fConc", "conc"); bind("fRit", "rit"); bind("fCura", "cura"); bind("fToque", "toque");
   const pintaUn = () => document.querySelectorAll("[data-un]").forEach(b => b.setAttribute("aria-pressed", b.dataset.un === un ? "true" : "false"));
   document.querySelectorAll("[data-un]").forEach(b => b.addEventListener("click", () => { un = b.dataset.un; try { localStorage.setItem(KU, un); } catch (e) {} pintaUn(); desenhar(); }));
   document.getElementById("gTermos").innerHTML = G.termos.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");

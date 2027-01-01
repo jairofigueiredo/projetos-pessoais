@@ -203,7 +203,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .prodv{font:700 26px "Barlow Condensed",sans-serif;min-width:2.2em;text-align:center}
 .prodbtn{display:block;width:100%;margin-top:8px;font:600 13px Barlow,sans-serif;min-height:36px;border:2px solid var(--frame);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011528">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011533">
 
 <div class="wrap">
 
@@ -272,18 +272,18 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
       <div class="b ab" id="ab1"></div>
       <div class="b ab" id="ab2"></div>
       <div class="b insp" title="Inspiração Heroica: gaste para jogar de novo qualquer dado logo depois de jogá-lo, e use o novo resultado. Só se tem uma por vez. O mestre concede por algo heroico, de personagem ou divertido."><span class="t">Inspiração heroica</span><i class="dia insp-box" role="checkbox" tabindex="0" aria-label="Inspiração heroica"></i><span class="insp-txt">clique para marcar</span></div>
-      <div class="b prod"><span class="t">Prodígio</span>
-        <p class="prodtx">Depois do Descanso Longo, role 2d20 e anote. Antes de um Teste de D20 seu ou de uma criatura à sua vista, troque o dado por um destes números. Um por turno; cada número vale uma vez.</p>
-        <div class="prodrow"><span class="f prodv" contenteditable data-k="prod1" data-ph="—" aria-label="Jogada de previsão 1"></span><span class="f prodv" contenteditable data-k="prod2" data-ph="—" aria-label="Jogada de previsão 2"></span></div>
-        <button type="button" class="prodbtn" id="prodRol">Rolar 2d20 (descanso longo)</button>
-        <p class="prodtx" style="margin-top:4px">Usou um número? Apague o campo.</p>
-      </div>
     </div>
 
     <div class="colB">
       <div class="b ab" id="ab3"></div>
       <div class="b ab" id="ab4"></div>
       <div class="b ab" id="ab5"></div>
+      <div class="b prod"><span class="t">Prodígio</span>
+        <p class="prodtx">Depois do Descanso Longo, role 2d20 e anote. Antes de um Teste de D20 seu ou de uma criatura à sua vista, troque o dado por um destes números. Um por turno; cada número vale uma vez.</p>
+        <div class="prodrow"><span class="f prodv" contenteditable data-k="prod1" data-ph="—" aria-label="Jogada de previsão 1"></span><span class="f prodv" contenteditable data-k="prod2" data-ph="—" aria-label="Jogada de previsão 2"></span></div>
+        <button type="button" class="prodbtn" id="prodRol">Rolar 2d20 (descanso longo)</button>
+        <p class="prodtx" style="margin-top:4px">Usou um número? Apague o campo.</p>
+      </div>
     </div>
 
     <div class="colR">
@@ -420,7 +420,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 </div>
 
-<script src="../../dados/feras.js?v=202701011528"></script>
+<script src="../../dados/feras.js?v=202701011533"></script>
 <script>
 {
   const PB=4,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -529,7 +529,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   document.getElementById("attList").innerHTML=[0,1,2].map(i=>att[i]?`<li><i class="dia on"></i>${esc(att[i].n)}</li>`:`<li><i class="dia"></i><span class="f" contenteditable data-k="att${i+1}" data-ph="vazio"></span></li>`).join("");
 }
 </script>
-<script src="../../dados/grimorio-caelen.js?v=202701011528"></script>
+<script src="../../dados/grimorio-caelen.js?v=202701011533"></script>
 <script>
 {
   const S=[
@@ -802,13 +802,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="caelen"</script>
-<script src="../../js/estado.js?v=202701011528"></script>
-<script src="../../dados/invocacoes.js?v=202701011528"></script>
-<script src="../../dados/caelen.js?v=202701011528"></script>
-<script src="../../js/ferramentas.js?v=202701011528"></script>
-<script src="../../js/magia-info.js?v=202701011528"></script>
-<script src="../../js/rituais.js?v=202701011528"></script>
-<script src="../../js/conjurar.js?v=202701011528"></script>
+<script src="../../js/estado.js?v=202701011533"></script>
+<script src="../../dados/invocacoes.js?v=202701011533"></script>
+<script src="../../dados/caelen.js?v=202701011533"></script>
+<script src="../../js/ferramentas.js?v=202701011533"></script>
+<script src="../../js/magia-info.js?v=202701011533"></script>
+<script src="../../js/rituais.js?v=202701011533"></script>
+<script src="../../js/conjurar.js?v=202701011533"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -821,6 +821,6 @@ document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=documen
  b.addEventListener("click",()=>{const f=[...document.querySelectorAll(".prodv")];
   f.forEach(x=>{x.textContent=String(1+Math.floor(Math.random()*20));x.dispatchEvent(new Event("input"))});});})();
 </script>
-<script src="../../js/topo.js?v=202701011528"></script>
+<script src="../../js/topo.js?v=202701011533"></script>
 </body>
 </html>

@@ -34,11 +34,14 @@
       st2.textContent = ".ficha-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}" +
         ".ficha-links b{font:700 13px 'Barlow Condensed',Barlow,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#f1e6cc;margin-right:4px}" +
         ".ficha-links a{font:600 14px Barlow,system-ui,sans-serif;text-decoration:none;color:#3a2716;background:#f7efdc;border:1.5px solid #6e4f33;border-radius:8px;padding:5px 12px}" +
+        ".ficha-links .ficha-print{margin-left:auto;font:600 14px Barlow,system-ui,sans-serif;color:#f7efdc;background:#4b3420;border:1.5px solid #f1e6cc;border-radius:8px;padding:5px 12px;cursor:pointer}.ficha-links .ficha-print:hover{background:#6e4f33}" +
         ".ficha-links a:hover{background:#4b3420;color:#f7efdc}.ficha-links a:focus-visible{outline:2px solid #1f5f8b;outline-offset:2px}@media print{.ficha-links{display:none}}";
       document.head.appendChild(st2);
       const bar = document.createElement("nav");
       bar.className = "ficha-links"; bar.setAttribute("aria-label", "Páginas do personagem");
-      bar.innerHTML = "<b>Páginas do personagem</b>" + L.map(([n, u]) => `<a href="${url(u)}">${n}</a>`).join("");
+      bar.innerHTML = "<b>Páginas do personagem</b>" + L.map(([n, u]) => `<a href="${url(u)}">${n}</a>`).join("") +
+        '<button type="button" class="ficha-print" title="Imprime só a ficha, sem painéis de PV, simulador, histórico e botões">🖨 Imprimir ficha</button>';
+      bar.querySelector(".ficha-print").addEventListener("click", () => window.print());
       const w = document.querySelector(".wrap") || document.body;
       w.insertBefore(bar, w.firstChild);
     }

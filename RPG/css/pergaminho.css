@@ -166,3 +166,60 @@ table td,table th{border-color:var(--rule) !important}
 .ferr-sep .ferr-msg:empty{display:none}
 .ferr-cards .ferr-tok{width:64px;height:64px;object-fit:cover}
 .fban{background:var(--card) !important;border-left-color:var(--frame) !important}
+
+/* ---------- Impressão (A4): só a ficha, sem as ferramentas de mesa ---------- */
+@page{size:A4;margin:8mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff !important;padding:0 !important;font-size:11.5px}
+  .wrap{zoom:.72}
+  .wrap{max-width:none !important;padding:0 !important}
+  .topo-menu,.ficha-links,.tools2,#formbar,#condbar,.ferr,.est,.todo,.sync,.cj-menu,.mpop,.prodbtn,.figsw,#slots,.pxtra,.unitsw,.rit details,.inv,.castban,.fban,.cj-x,.cj-per,#hptnote,.fury summary{display:none !important}
+  .page{box-shadow:none !important;margin:0 !important;background:#fffdf6 !important;border-width:8px;padding:8px !important;break-after:page;page-break-after:always}
+  .page:last-of-type{break-after:auto;page-break-after:auto}
+  .b{background:#fffdf6 !important;break-inside:avoid;padding:5px 7px !important;border-width:7px}
+  .item{break-inside:avoid}
+  tr{break-inside:avoid}
+  .f{background:transparent !important;border-bottom:1px solid #9a8466 !important;min-width:3em}
+  .f:empty::before{content:"" !important}
+  /* Mantém a diagramação de duas páginas do computador, mesmo na largura do papel */
+  .head{grid-template-columns:minmax(0,2.5fr) 70px 86px minmax(0,1.5fr) minmax(0,.8fr) !important;gap:6px !important}
+  .head .idbox,.head .hpbox{grid-column:auto !important}
+  .idgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important}
+  .idbox .tok{width:64px !important;height:64px !important}
+  .body{grid-template-columns:150px 150px minmax(0,1fr) !important;grid-template-rows:auto auto 1fr !important;gap:6px !important}
+  .colA,.colB,.colR{gap:6px !important}
+  .colA{grid-column:1 !important;grid-row:1/4 !important}
+  .colB{grid-column:2 !important;grid-row:1/4 !important}
+  .colR{grid-column:3 !important;grid-row:1 !important}
+  .equip{grid-column:3 !important;grid-row:2 !important}
+  .spec{grid-column:3 !important;grid-row:3 !important}
+  .body{grid-template-rows:auto auto auto !important;align-items:start}
+  .quad{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:6px !important}
+  .quad .num{font-size:20px !important}
+  .num{font-size:24px}
+  .prof .num{font-size:30px !important;padding:2px 0 !important}
+  .mod{width:46px !important;height:46px !important;font-size:20px !important}
+  .sc{font-size:15px !important;padding:1px 6px !important}
+  .sk li{padding:2px 0 !important;font-size:11px !important}
+  .feat{columns:2 200px !important;font-size:11px !important}
+  .feat p,.txt p{margin:0 0 4px !important;font-size:11px !important}
+  table{font-size:11px !important}
+  th,td{padding:3px 4px !important}
+  .duo,.p2head,.p2body{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:6px !important}
+  .p2body{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) !important}
+  .cast{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  .cast .num{font-size:20px !important}
+  #spells th:last-child,#spells td:last-child,.p2body thead th:last-child{display:none !important}
+  .doll{grid-template-columns:minmax(0,42%) minmax(0,1fr) !important}
+  .fig{position:relative !important;max-width:100% !important;padding:0 !important}
+  .fig img.figimg{width:100% !important;height:auto !important;max-height:none !important}
+  .duo>div>.fig{max-width:92% !important;margin:0 auto 6px !important}
+  .p2body>.b,.p2body .conjbox{break-inside:auto !important}
+  .prod .prodtx{font-size:9.5px !important}
+  .dpanel h3{font-size:15px !important}
+  .item{padding:5px 8px !important;margin-bottom:5px !important}
+  .item ul{font-size:10px !important;margin:2px 0 !important}
+  .item li{margin-bottom:1px !important}
+  .item img,.item .ico{display:none !important}
+}

@@ -203,7 +203,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .prodv{font:700 26px "Barlow Condensed",sans-serif;min-width:2.2em;text-align:center}
 .prodbtn{display:block;width:100%;margin-top:8px;font:600 13px Barlow,sans-serif;min-height:36px;border:2px solid var(--frame);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011558">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011600">
 
 <div class="wrap">
 
@@ -397,10 +397,10 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
             <div><small>PC</small><span class="f" contenteditable data-k="cp" data-ph="0"></span></div>
             <div><small>PP</small><span class="f" contenteditable data-k="sp" data-ph="0"></span></div>
             <div><small>PE</small><span class="f" contenteditable data-k="ep" data-ph="0"></span></div>
-            <div><small>PO</small><span class="f" contenteditable data-k="gp" data-ph="157">157</span></div>
+            <div><small>PO</small><span class="f" contenteditable data-k="gp" data-ph="47">47</span></div>
             <div><small>PL</small><span class="f" contenteditable data-k="pp" data-ph="0"></span></div>
           </div>
-          <p>Próximas compras: <span class="f" contenteditable data-k="buy" data-ph="incenso de 10 PO (Convocar Familiar); foco de 1.000 PO (Vidência)"></span></p>
+          <p>Próximas compras: <span class="f" contenteditable data-k="buy" data-ph="foco de 1.000 PO (Vidência)"></span></p>
           <span class="l" style="border:0;text-align:center">Sintonização de item mágico (máx. 3)</span>
           <ul class="att" id="attList"></ul>
         </div>
@@ -419,7 +419,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 </div>
 
-<script src="../../dados/feras.js?v=202701011558"></script>
+<script src="../../dados/feras.js?v=202701011600"></script>
 <script>
 {
   const PB=4,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -521,15 +521,17 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     {id:"frascos",n:"Frascos de Espécimes",k:"Objetos pessoais (sem regra)",b:["Pequenas criaturas conservadas em líquido amarelado. Material de estudo e de conversa desconfortável."]},
     {id:"kiterud",n:"Kit de Erudito",k:"Equipamento",b:["Livro de estudo, tinta, pena, pergaminhos, faca pequena e saquinho de areia."]},
     {id:"calig",n:"Suprimentos de Calígrafo",k:"Ferramenta (proficiente)",b:["Copiar magias para o livro e fazer Pergaminhos Mágicos.","Do antecedente Sábio, junto com um segundo cajado (dá para vender), um livro de história, 8 folhas de pergaminho e uma túnica."]},
-    {id:"bolsa",n:"Bolsa de Moedas",k:"Dinheiro",b:["157 PO (5d100 = 344, mais 13 dos kits, menos 200 da pérola e do olho de vidro). Atualize o valor no campo PO."]},
+    {id:"bolsa",n:"Bolsa de Moedas",k:"Dinheiro",b:["47 PO: 5d100 = 344, mais 13 dos kits (357), menos 200 da pérola e do olho de vidro e 110 das poções e do incenso. Atualize o valor no campo PO."]},
+    {id:"pocao",n:"Poções de Cura (2)",ico:false,k:"Poção, comum (50 PO cada)",rec:"Poções de Cura",b:["Ação Bônus para beber (ou dar a alguém ao alcance): cura 2d4 + 2 PV (média 7).","Clique nas bolinhas para marcar cada poção usada."]},
+    {id:"incenso",n:"Incenso (10 PO)",ico:false,k:"Componente de Convocar Familiar (consumido)",b:["Para convocar a aranha de novo se ela chegar a 0 PV (ritual: 1 hora e 10 minutos). Some ao ser usado."]},
     {id:"aranha",n:"Aranha Familiar",k:"Convocar Familiar · Ínfero Minúsculo",b:["CA 12, 1 PV, 6 m e escalada 6 m, Visão no Escuro 9 m, Furtividade +4. Escala tetos e anda em teias.","Telepatia a 30 m; você vê pelos olhos dela com Ação Bônus; ela entrega Toque Vampírico e Toque Necrótico com a Reação dela. Não ataca.","Ficha completa no painel Criaturas invocadas."]}
   ];
   const TODOS=[...MAG,...EQ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const ico=id=>`../../img/itens/caelen/${id}.jpg`;
-  const card=it=>`<div class="item" data-k="${it.id}"><div class="ihead"><img class="ico" src="${ico(it.id)}" alt=""><div><h4>${esc(it.n)}${it.s?'<span class="badge">Sintonizado</span>':""}</h4><p class="kind">${esc(it.k)}</p></div></div>${it.rec?`<p><b>${esc(it.rec)}</b></p>`:""}<ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  const card=it=>`<div class="item" data-k="${it.id}"><div class="ihead">${it.ico===false?"":`<img class="ico" src="${ico(it.id)}" alt="">`}<div><h4>${esc(it.n)}${it.s?'<span class="badge">Sintonizado</span>':""}</h4><p class="kind">${esc(it.k)}</p></div></div>${it.rec?`<p><b>${esc(it.rec)}</b></p>`:""}<ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
   const pan=document.getElementById("dpanel");
-  pan.innerHTML=`<div class="inv" id="inv" aria-label="Itens de Caelen">${TODOS.map(it=>`<button type="button" data-k="${it.id}" title="${esc(it.n)}"><img src="${ico(it.id)}" alt="" loading="lazy"><span>${esc(it.n.replace(/ \(.*\)$/,""))}</span></button>`).join("")}</div><p class="dollnote" style="margin:8px 0 10px">Clique num ícone para ir ao item.</p><h3>Itens mágicos</h3>`+MAG.map(card).join("")+`<h3 style="margin-top:14px">Equipamento</h3>`+EQ.map(card).join("");
+  pan.innerHTML=`<div class="inv" id="inv" aria-label="Itens de Caelen">${TODOS.filter(it=>it.ico!==false).map(it=>`<button type="button" data-k="${it.id}" title="${esc(it.n)}"><img src="${ico(it.id)}" alt="" loading="lazy"><span>${esc(it.n.replace(/ \(.*\)$/,""))}</span></button>`).join("")}</div><p class="dollnote" style="margin:8px 0 10px">Clique num ícone para ir ao item.</p><h3>Itens mágicos</h3>`+MAG.map(card).join("")+`<h3 style="margin-top:14px">Equipamento</h3>`+EQ.map(card).join("");
   pan.querySelector("#inv").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
     pan.querySelectorAll("#inv button").forEach(x=>x.classList.toggle("on",x===b));
     const c=pan.querySelector(`.item[data-k="${b.dataset.k}"]`);if(!c)return;c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");c.scrollIntoView({behavior:"smooth",block:"center"});});
@@ -537,7 +539,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   document.getElementById("attList").innerHTML=[0,1,2].map(i=>att[i]?`<li><i class="dia on"></i>${esc(att[i].n)}</li>`:`<li><i class="dia"></i><span class="f" contenteditable data-k="att${i+1}" data-ph="vazio"></span></li>`).join("");
 }
 </script>
-<script src="../../dados/grimorio-caelen.js?v=202701011558"></script>
+<script src="../../dados/grimorio-caelen.js?v=202701011600"></script>
 <script>
 {
   const S=[
@@ -810,13 +812,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="caelen"</script>
-<script src="../../js/estado.js?v=202701011558"></script>
-<script src="../../dados/invocacoes.js?v=202701011558"></script>
-<script src="../../dados/caelen.js?v=202701011558"></script>
-<script src="../../js/ferramentas.js?v=202701011558"></script>
-<script src="../../js/magia-info.js?v=202701011558"></script>
-<script src="../../js/rituais.js?v=202701011558"></script>
-<script src="../../js/conjurar.js?v=202701011558"></script>
+<script src="../../js/estado.js?v=202701011600"></script>
+<script src="../../dados/invocacoes.js?v=202701011600"></script>
+<script src="../../dados/caelen.js?v=202701011600"></script>
+<script src="../../js/ferramentas.js?v=202701011600"></script>
+<script src="../../js/magia-info.js?v=202701011600"></script>
+<script src="../../js/rituais.js?v=202701011600"></script>
+<script src="../../js/conjurar.js?v=202701011600"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -829,7 +831,7 @@ document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=documen
  b.addEventListener("click",()=>{const f=[...document.querySelectorAll(".prodv")];
   f.forEach(x=>{x.textContent=String(1+Math.floor(Math.random()*20));x.dispatchEvent(new Event("input"))});});})();
 </script>
-<script src="../../js/topo.js?v=202701011558"></script>
-<script src="../../js/organizar.js?v=202701011558"></script>
+<script src="../../js/topo.js?v=202701011600"></script>
+<script src="../../js/organizar.js?v=202701011600"></script>
 </body>
 </html>

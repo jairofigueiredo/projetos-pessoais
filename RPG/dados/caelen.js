@@ -46,6 +46,7 @@ window.PERSONAGEM = {
     { id: "olho", nome: "O Terceiro Olho", max: 1, marcador: "O Terceiro Olho" },
     { id: "armadura", nome: "Armadura Arcana grátis (Iniciado em Magia)", max: 1, marcador: "Iniciado em Magia" },
     { id: "varinha", nome: "Cargas da Varinha Imobilizadora", max: 7, marcador: "Cargas da Varinha Imobilizadora", manter: true },
+    { id: "pocoes", nome: "Poções de Cura", max: 2, marcador: "Poções de Cura", manter: true },
     { id: "animais", nome: "Falar com Animais grátis (Gnomo do Bosque)", max: 4, marcador: "Linhagem Gnômica" }
   ],
   lembretesCurto: [

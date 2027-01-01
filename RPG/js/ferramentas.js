@@ -30,7 +30,7 @@
 
   const paraRodadas = d => (d.r || 0) + (d.min || 0) * 10 + (d.h || 0) * 600;
   // Lista de invocações: familiar da ficha, magias de invocação (dados/invocacoes.js) e criaturas fixas antigas
-  const INV = window.INVOCACOES ? window.INVOCACOES(P) : [];
+  const INV = window.INVOCACOES && P.invocacoes !== false ? window.INVOCACOES(P) : [];
   const maxCirc = (P.espacos || []).length;
   const CRLISTA = [];
   if (P.familiar && window.FAMILIARES && window.FAMILIARES[P.familiar]) CRLISTA.push({ tipo: "fam", rotulo: "Familiar: " + window.FAMILIARES[P.familiar].nome.replace(/ \(familiar\)/, ""), f: window.FAMILIARES[P.familiar] });
@@ -420,7 +420,7 @@
       guardarHist();
       gravar("hpc", P.pvMax); gravar("hpt", 0); gravar("hdu", 0);
       st.usados = P.espacos.map(() => 0); st.mortes = { s: 0, f: 0 }; st.recNatUsada = false; st.recNatMagia = false; st.perolaUsada = false; st.conj = [];
-      st.ativos.forEach(a => ligar(a, false)); st.ativos = []; st.criaturas = []; st.recursos = {};
+      st.ativos.forEach(a => ligar(a, false)); st.ativos = []; st.criaturas = []; { const mant = {}; (P.recursos || []).forEach(r => { if (r.manter && st.recursos && st.recursos[r.id]) mant[r.id] = st.recursos[r.id]; }); st.recursos = mant; }
       try { localStorage.removeItem("ficha-" + P.id + "-usos"); } catch (e) {}
       usosForma().forEach(x => x.click());
       const ex = document.getElementById("exhm"), exv = document.getElementById("exhv");

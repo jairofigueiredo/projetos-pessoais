@@ -14,7 +14,7 @@
   const marcada = m => fixa(m) || (m.nome in hoje ? hoje[m.nome] : m.hoje);
   const t = v => (v && typeof v === "object" ? v[un] : v) || "";
   const ORD = { "Truque": 0, "1º": 1, "2º": 2, "3º": 3, "4º": 4, "5º": 5, "6º": 6, "7º": 7, "8º": 8, "9º": 9 };
-  const contaLista = m => !m.origem || m.origem === "Lista do druida";
+  const contaLista = m => !m.origem || m.origem === "Lista do druida" || /^Livro de magias|^Truque de Mago/.test(m.origem);
 
   document.getElementById("gNome").textContent = "Grimório de " + G.nome;
   document.getElementById("gNotas").innerHTML = G.notas.map(n => `<li>${esc(n)}</li>`).join("");

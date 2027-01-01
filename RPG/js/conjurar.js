@@ -22,7 +22,7 @@
     if (m.ritual) ops.push(`<button type="button" role="menuitem" data-como="ritual">Como ritual <small>+10 minutos, sem gastar espaço</small></button>`);
     if (/terreno/i.test(m.origem || "") && F.recNatMagiaLivre()) ops.push(`<button type="button" role="menuitem" data-como="recnat">Grátis pela Recuperação Natural <small>1 magia do círculo por descanso longo</small></button>`);
     const algum = F.espacos.some((n, i) => i + 1 >= circ && F.livres(i) > 0);
-    menu.innerHTML = `<p class="cj-tit">${esc(m.nome)} <small>${esc(m.circulo)} círculo${m.conc ? " · Concentração" : ""}</small></p>${ops.join("")}${!algum && !m.ritual ? '<p class="cj-aviso">Sem espaços livres para esta magia. Pérola do Poder ou Recuperação Natural podem devolver um.</p>' : ""}<button type="button" class="cj-fechar" data-como="fechar">Cancelar</button>`;
+    menu.innerHTML = `<p class="cj-tit">${esc(m.nome)} <small>${esc(m.circulo)} círculo${m.conc ? " · Concentração" : ""}</small></p>${ops.join("")}${!algum && !m.ritual ? '<p class="cj-aviso">Sem espaços livres para esta magia. A Pérola do Poder ou a recuperação no descanso curto podem devolver um.</p>' : ""}<button type="button" class="cj-fechar" data-como="fechar">Cancelar</button>`;
     menu.dataset.m = m.nome; ancora = btn; menu.hidden = false; y0 = scrollY;
     const r = btn.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
     let x = Math.min(r.right - w, innerWidth - w - 8), y = r.bottom + 4;

@@ -247,6 +247,8 @@
     const t = slotsBox.querySelector(".t"); if (t) t.textContent = "Espaços de magia e conjurações";
   }
   const perolaMax = P.perolaDoPoder || 0;
+  const RNOME = (P.recuperacaoNatural && P.recuperacaoNatural.nome) || "Recuperação Natural";
+  const RGRATIS = !!P.recuperacaoNatural && !P.recuperacaoNatural.semMagiaGratis;
   function pintarEspacos() {
     if (slotsEl) {
       const chip = (h, k) => h.t === "r"
@@ -259,12 +261,12 @@
           ${hist.length ? `<ol class="cj-hist">${hist.map(([x, k]) => chip(x, k)).join("")}</ol>` : ""}</div>`;
       }).join("");
       const sem = st.conj.map((x, k) => [x, k]).filter(([x]) => x.t === "c" && x.c == null);
-      if (sem.length) h += `<div class="cj-lin"><div class="cj-cab"><b>Sem espaço</b><span class="nota">rituais e conjurações grátis</span></div><ol class="cj-hist">${sem.map(([x, k]) => `<li>${esc(x.nome)} <small>(${x.como === "ritual" ? "ritual" : "Recuperação Natural"})</small> <button type="button" class="cj-x" data-cjx="${k}" aria-label="Desfazer">×</button></li>`).join("")}</ol></div>`;
+      if (sem.length) h += `<div class="cj-lin"><div class="cj-cab"><b>Sem espaço</b><span class="nota">rituais e conjurações grátis</span></div><ol class="cj-hist">${sem.map(([x, k]) => `<li>${esc(x.nome)} <small>(${x.como === "ritual" ? "ritual" : RNOME})</small> <button type="button" class="cj-x" data-cjx="${k}" aria-label="Desfazer">×</button></li>`).join("")}</ol></div>`;
       if (perolaMax) {
         const eleg = P.espacos.map((n, i) => i).filter(i => i < perolaMax && st.usados[i] > 0);
         h += `<div class="cj-extra"><b>Pérola do Poder</b> ${st.perolaUsada ? '<span class="nota">já usada hoje</span>' : eleg.length ? eleg.map(i => `<button type="button" class="cj-per" data-per="${i}">↺ ${i + 1}º</button>`).join("") : '<span class="nota">nenhum espaço de até 3º gasto</span>'}</div>`;
       }
-      if (P.recuperacaoNatural) h += `<div class="cj-extra"><b>Recuperação Natural</b> <span class="nota">espaços no descanso curto: ${st.recNatUsada ? "usada" : "disponível"} · magia do círculo grátis: ${st.recNatMagia ? "usada" : "disponível"}</span></div>`;
+      if (P.recuperacaoNatural) h += `<div class="cj-extra"><b>${RNOME}</b> <span class="nota">espaços no descanso curto: ${st.recNatUsada ? "usada" : "disponível"}${RGRATIS ? ` · magia do círculo grátis: ${st.recNatMagia ? "usada" : "disponível"}` : ""}</span></div>`;
       slotsEl.innerHTML = h;
     }
     $("ferrSlots").innerHTML = "Espaços livres: " + P.espacos.map((n, i) => {
@@ -277,7 +279,7 @@
   window.FICHA_CONJ = {
     espacos: P.espacos.slice(),
     livres: i => P.espacos[i] - st.usados[i],
-    recNatMagiaLivre: () => !!P.recuperacaoNatural && !st.recNatMagia,
+    recNatMagiaLivre: () => RGRATIS && !st.recNatMagia,
     conjurar(m, como, c) {
       const circ = m.circulo === "Truque" ? 0 : parseInt(m.circulo, 10);
       if (como === "espaco") {
@@ -289,7 +291,7 @@
       let extra = "";
       if (m.conc) extra = " " + ativar(m.nome, rodadasDe(m.duracao), true);
       salvar(); pintarEspacos(); painelMsg = box;
-      const onde = como === "espaco" ? `gastou um espaço de ${c + 1}º círculo` : como === "ritual" ? "como ritual (10 minutos a mais, sem gastar espaço)" : "de graça, pela Recuperação Natural";
+      const onde = como === "espaco" ? `gastou um espaço de ${c + 1}º círculo` : como === "ritual" ? "como ritual (10 minutos a mais, sem gastar espaço)" : "de graça, pela " + RNOME;
       msg(`<b>${esc(m.nome)}</b> conjurada: ${onde}.${extra}`);
       return `${onde}.${extra}`;
     }
@@ -356,12 +358,12 @@
     const livres = P.dadosVida - dvGastos();
     let recNat = "";
     if (P.recuperacaoNatural) {
-      if (st.recNatUsada) recNat = `<p class="ferr-note">Recuperação Natural já usada desde o último Descanso Longo.</p>`;
+      if (st.recNatUsada) recNat = `<p class="ferr-note">${RNOME} já usada desde o último Descanso Longo.</p>`;
       else if (st.usados.some(u => u > 0)) {
         const R = P.recuperacaoNatural;
-        recNat = `<p><b>Recuperação Natural</b> (até ${R.teto} círculos no total, nenhum de 6º ou maior): escolha quantos espaços gastos recuperar.</p><div class="ferr-row">` +
+        recNat = `<p><b>${RNOME}</b> (até ${R.teto} círculos no total, nenhum de 6º ou maior): escolha quantos espaços gastos recuperar.</p><div class="ferr-row">` +
           st.usados.map((u, i) => (u > 0 && i + 1 <= R.maiorCirculo) ? `<label class="ferr-num">${i + 1}º <select data-rn="${i}">${Array.from({ length: u + 1 }, (_, k) => `<option>${k}</option>`).join("")}</select></label>` : "").join("") + `</div>`;
-      } else recNat = `<p class="ferr-note">Recuperação Natural: nenhum espaço gasto para recuperar agora.</p>`;
+      } else recNat = `<p class="ferr-note">${RNOME}: nenhum espaço gasto para recuperar agora.</p>`;
     }
     rest.hidden = false;
     rest.innerHTML = `<h4>Descanso Curto (1 hora)</h4>
@@ -381,11 +383,11 @@
       if (P.recuperacaoNatural && !st.recNatUsada) {
         const esc2 = Array.from(rest.querySelectorAll("[data-rn]")).map(s => ({ i: +s.dataset.rn, k: +s.value })).filter(x => x.k > 0);
         const soma = esc2.reduce((a, x) => a + x.k * (x.i + 1), 0);
-        if (soma > P.recuperacaoNatural.teto) { msg(`A Recuperação Natural passa do limite: ${soma} círculos de ${P.recuperacaoNatural.teto}. Ajuste a escolha.`); return; }
+        if (soma > P.recuperacaoNatural.teto) { msg(`${RNOME} passa do limite: ${soma} círculos de ${P.recuperacaoNatural.teto}. Ajuste a escolha.`); return; }
         if (esc2.length) {
-          esc2.forEach(x => { st.usados[x.i] -= x.k; st.conj.push({ t: "r", c: x.i, n: x.k, fonte: "Recuperação Natural" }); });
+          esc2.forEach(x => { st.usados[x.i] -= x.k; st.conj.push({ t: "r", c: x.i, n: x.k, fonte: RNOME }); });
           st.recNatUsada = true;
-          out.push("Recuperação Natural: " + esc2.map(x => `${x.k} de ${x.i + 1}º`).join(", ") + ".");
+          out.push(RNOME + ": " + esc2.map(x => `${x.k} de ${x.i + 1}º`).join(", ") + ".");
         }
       }
       guardarHist();
@@ -409,7 +411,7 @@
   $("ferrLongo").addEventListener("click", () => {
     rest.hidden = false;
     rest.innerHTML = `<h4>Descanso Longo (8 horas)</h4>
-      <p>Volta: todos os PV, todos os Dados de Vida e todos os espaços de magia; os usos de Forma Selvagem; Exaustão cai 1 nível; PV temporários e salvaguardas contra a morte zeram.</p>
+      <p>Volta: todos os PV, todos os Dados de Vida e todos os espaços de magia; ${document.getElementById("wsuses") ? "os usos de Forma Selvagem; " : ""}Exaustão cai 1 nível; PV temporários e salvaguardas contra a morte zeram.</p>
       ${lista(P.lembretesLongo)}
       <div class="ferr-row"><button type="button" class="ferr-b good" id="rlOk">Terminar o Descanso Longo</button><button type="button" class="ferr-b" id="rlX">Cancelar</button></div>
       <p class="ferr-note">Precisa de pelo menos 1 PV para começar, e só pode começar outro 16 horas depois.</p>`;
@@ -426,7 +428,7 @@
       if (ex && exv && +exv.textContent > 0) { ex.click(); exTxt = ` Exaustão agora ${exv.textContent}.`; }
       salvar(); pintarEspacos(); pintarMortes(); pintarPv(); rest.hidden = true;
       pintarAtivos(); pintarCriaturas(); pintarRecursos();
-      msg(`<b>Descanso Longo feito.</b> PV ${P.pvMax}/${P.pvMax}, Dados de Vida, espaços (histórico de conjurações zerado), Pérola do Poder, Forma Selvagem e recursos completos. Efeitos e criaturas invocadas terminaram.${exTxt}`);
+      msg(`<b>Descanso Longo feito.</b> PV ${P.pvMax}/${P.pvMax}, Dados de Vida, espaços (histórico de conjurações zerado), ${perolaMax ? "Pérola do Poder, " : ""}${document.getElementById("wsuses") ? "Forma Selvagem, " : ""}recursos completos. Efeitos e criaturas invocadas terminaram.${exTxt}`);
     };
   });
 

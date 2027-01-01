@@ -19,7 +19,8 @@
   const box = document.createElement("div");
   box.className = "b rit";
   box.innerHTML = '<span class="t">Rituais</span><div id="ritCorpo"></div>';
-  tb.closest(".b").insertAdjacentElement("afterend", box);
+  const cb = document.querySelector(".conjbox");
+  if (cb) cb.insertAdjacentElement("afterend", box); else tb.closest(".b").insertAdjacentElement("afterend", box);
   const st = document.createElement("style");
   st.textContent = `.rit p{margin:4px 0;font-size:13px}
 .rit .rit-prontos{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}

@@ -196,7 +196,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .fig img.figimg{border:0;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);filter:sepia(.12) saturate(.95)}
 @media(max-width:760px){.doll{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px}}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011024">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011228">
 
 <div class="wrap">
 
@@ -352,11 +352,11 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     <div class="b"><span class="t">Truques e magias preparadas</span>
       <p class="castban" id="castban" hidden></p>
       <div class="scroll"><table>
-        <thead><tr><th>Nível</th><th>Nome</th><th>Tempo de conjuração</th><th>Alcance</th><th>C / R / M</th><th>Notas</th><th>Usos</th></tr></thead>
+        <thead><tr><th>Nível</th><th>Nome</th><th>Tempo de conjuração</th><th>Alcance</th><th>C / R / M</th><th>Notas</th><th>Conjurar</th></tr></thead>
         <tbody id="spells"></tbody>
       </table></div>
-      <div class="sync"><span id="syncmsg">Lista salva na ficha. Conectando ao Grimório…</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="clearuses" type="button">Limpar usos (descanso longo)</button><button id="syncbtn" type="button">Atualizar do Grimório</button></span></div>
-      <p style="font-size:12px;margin:6px 0 0;color:var(--soft)">C = concentração · R = ritual · M = material com custo. Usos: um losango para cada vez planejada (coluna "Vezes" do Grimório); clique para riscar. As magias marcadas na coluna "Hoje" do Grimório da Sunniva aparecem aqui. Vezes 0 = sem gastar espaço (ritual ou Raio Guia grátis).</p>
+      <div class="sync"><span id="syncmsg">Lista salva na ficha. Conectando ao Grimório…</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="syncbtn" type="button">Atualizar do Grimório</button></span></div>
+      <p style="font-size:12px;margin:6px 0 0;color:var(--soft)">C = concentração · R = ritual · M = material com custo. Conjurar: escolhe o espaço (ou ritual) e registra no histórico de espaços ao lado.</p>
     </div>
     <div style="display:grid;gap:12px">
       <div class="b txt"><span class="t">Aparência</span>
@@ -417,7 +417,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 </div>
 
-<script src="../../dados/feras.js?v=202701011024"></script>
+<script src="../../dados/feras.js?v=202701011228"></script>
 <script>
 {
   const PB=3,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -604,7 +604,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   show(cur);
 }
 </script>
-<script src="../../dados/grimorio-sunniva.js?v=202701011024"></script>
+<script src="../../dados/grimorio-sunniva.js?v=202701011228"></script>
 <script>
 {
   const S=[
@@ -632,12 +632,12 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   const UK="ficha-sunniva-usos";let used={};
   try{used=JSON.parse(localStorage.getItem(UK)||"{}")}catch(e){used={}}
   const saveUsed=()=>{try{localStorage.setItem(UK,JSON.stringify(used))}catch(e){}};
-  const marks=(r)=>{if(r[0]==="Truque")return '<span class="free">à vontade</span>';if(r[6]===0)return '<span class="free">sem espaço</span>';const n=Math.max(1,Math.min(12,r[6]|0||1));let h="";for(let i=0;i<n;i++){const k=r[1]+"#"+i;h+=`<i class="dia use${used[k]?"":" on"}" data-k="${esc(k)}" role="checkbox" aria-checked="${used[k]?"false":"true"}" tabindex="0" title="Cheio: disponível. Vazio: gasto." aria-label="Uso ${i+1}"></i>`}return '<span class="uses">'+h+'</span>'};
+  const marks=(r)=>r[0]==="Truque"?'<span class="free">à vontade</span>':`<button type="button" class="cj-btn" data-cj="${esc(r[1])}">Conjurar</button>`;
   const draw=L=>{tb.innerHTML=L.map(r=>`<tr><td class="n">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="n">${esc(r[3])}</td><td class="n">${esc(r[4])}</td><td>${esc(r[5])}</td><td class="n">${marks(r)}</td></tr>`).join("")};
   const toggle=el=>{const k=el.dataset.k;used[k]=!used[k];if(!used[k])delete used[k];el.classList.toggle("on",!used[k]);el.setAttribute("aria-checked",used[k]?"false":"true");saveUsed()};
   tb.addEventListener("click",e=>{const el=e.target.closest(".use");if(el)toggle(el)});
   tb.addEventListener("keydown",e=>{const el=e.target.closest(".use");if(el&&(e.key===" "||e.key==="Enter")){e.preventDefault();toggle(el)}});
-  document.getElementById("clearuses").addEventListener("click",()=>{used={};saveUsed();tb.querySelectorAll(".use").forEach(x=>{x.classList.add("on");x.setAttribute("aria-checked","true")})});
+  
   draw(S);
   const txt=v=>v==null?"":typeof v==="object"?String(v.markdown??v.shown??v.value??""):String(v);
   const ORD={"Truque":0,"1º":1,"2º":2,"3º":3,"4º":4,"5º":5,"6º":6,"7º":7,"8º":8,"9º":9};
@@ -689,7 +689,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
         let hj={};try{hj=JSON.parse(localStorage.getItem("grimorio-"+G.id+"-hoje")||"{}")}catch(e){}
         const tx=v=>v&&typeof v==="object"?v.m:(v==null?"":v);
         const rows={"6":["Hoje","Vezes","Magia","Círculo","Tempo","Alcance / área","Material (M)","Duração","Concentr.","Ritual","Origem"]};
-        G.magias.forEach((m,i)=>{rows[String(7+i)]=[(m.nome in hj?hj[m.nome]:m.hoje),m.vezes,m.nome,m.circulo,m.tempo,tx(m.alcance),m.m,m.duracao,m.conc?"Sim":"Não",m.ritual?"Sim":"Não",m.origem]});
+        G.magias.forEach((m,i)=>{rows[String(7+i)]=[(/^Sempre preparada/.test(m.origem||"")||(m.nome in hj?hj[m.nome]:m.hoje)),m.vezes,m.nome,m.circulo,m.tempo,tx(m.alcance),m.m,m.duracao,m.conc?"Sim":"Não",m.ritual?"Sim":"Não",m.origem]});
         try{const L=parse({payload:{rows}});draw(L);const n=L.filter(r=>r[0]!=="Truque").length;msg.innerHTML=`Lista do <a href="../../grimorios/${G.id}.html">Grimório</a>: ${L.length-n} truques e ${n} magias. Para trocar as preparadas, abra o Grimório.`}
         catch(e){msg.textContent="Mostrando a lista salva na ficha."}
         };
@@ -889,12 +889,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="sunniva"</script>
-<script src="../../js/estado.js?v=202701011024"></script>
-<script src="../../dados/invocacoes.js?v=202701011024"></script>
-<script src="../../dados/sunniva.js?v=202701011024"></script>
-<script src="../../js/ferramentas.js?v=202701011024"></script>
-<script src="../../js/magia-info.js?v=202701011024"></script>
-<script src="../../js/rituais.js?v=202701011024"></script>
+<script src="../../js/estado.js?v=202701011228"></script>
+<script src="../../dados/invocacoes.js?v=202701011228"></script>
+<script src="../../dados/sunniva.js?v=202701011228"></script>
+<script src="../../js/ferramentas.js?v=202701011228"></script>
+<script src="../../js/magia-info.js?v=202701011228"></script>
+<script src="../../js/rituais.js?v=202701011228"></script>
+<script src="../../js/conjurar.js?v=202701011228"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -902,6 +903,6 @@ const w=document.createElement("div");w.className="tools2";pg[1].parentNode.inse
 ["formbar","condbar"].forEach(id=>{const e=document.getElementById(id);if(e)w.appendChild(e)});
 document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=document.querySelector(".est");if(es)w.appendChild(es);})();
 </script>
-<script src="../../js/topo.js?v=202701011024"></script>
+<script src="../../js/topo.js?v=202701011228"></script>
 </body>
 </html>

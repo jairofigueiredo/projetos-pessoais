@@ -34,6 +34,7 @@ window.PERSONAGEM = {
     { nome: "Voo Dracônico", dur: { min: 10 }, conc: false }
   ],
   familiar: "coruja",
+  perolaDoPoder: 3, // recupera 1 espaço de até 3º círculo por dia
   ataqueTxt: "+7 (+8 com a Foice Lunar)",
   cdTxt: "15 (16 com a Foice Lunar)",
   criaturasPreset: [],

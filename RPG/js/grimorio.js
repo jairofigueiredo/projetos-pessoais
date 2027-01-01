@@ -10,7 +10,8 @@
   let falas = {}; try { falas = JSON.parse(localStorage.getItem("ficha-" + G.id + "-falas") || "{}"); } catch (e) {}
   const fala = m => (m.nome in falas ? falas[m.nome] : m.palavras) || "";
   const salvar = () => { try { localStorage.setItem(KH, JSON.stringify(hoje)); } catch (e) {} };
-  const marcada = m => (m.nome in hoje ? hoje[m.nome] : m.hoje);
+  const fixa = m => /^Sempre preparada/.test(m.origem || "");
+  const marcada = m => fixa(m) || (m.nome in hoje ? hoje[m.nome] : m.hoje);
   const t = v => (v && typeof v === "object" ? v[un] : v) || "";
   const ORD = { "Truque": 0, "1º": 1, "2º": 2, "3º": 3, "4º": 4, "5º": 5, "6º": 6, "7º": 7, "8º": 8, "9º": 9 };
   const contaLista = m => !m.origem || m.origem === "Lista do druida";
@@ -54,7 +55,7 @@
       grupos[c].map(m => {
         const i = G.magias.indexOf(m), badges = [m.conc ? "Concentração" : "", m.ritual ? "Ritual" : "", m.origem && !contaLista(m) ? m.origem : ""].filter(Boolean);
         return `<details class="sp${marcada(m) ? " on" : ""}">
-          <summary><label class="ck" onclick="event.stopPropagation()"><input type="checkbox" data-i="${i}" ${marcada(m) ? "checked" : ""} aria-label="Preparar ${esc(m.nome)}"></label>
+          <summary><label class="ck" onclick="event.stopPropagation()"><input type="checkbox" data-i="${i}" ${marcada(m) ? "checked" : ""} ${fixa(m) ? "disabled title=\"Sempre preparada: não ocupa vaga\"" : ""} aria-label="Preparar ${esc(m.nome)}"></label>
             <span class="nm">${esc(m.nome)}</span><span class="mt">${m.escola ? esc(m.escola) + " · " : ""}${esc(m.tempo)} · ${esc(t(m.alcance))} · ${esc(m.duracao)}</span>
             ${badges.map(b => `<span class="tag">${esc(b)}</span>`).join("")}</summary>
           <div class="bd">

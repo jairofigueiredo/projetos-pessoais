@@ -11,7 +11,7 @@
   const menu = document.createElement("div");
   menu.className = "cj-menu"; menu.hidden = true; menu.setAttribute("role", "menu");
   document.body.appendChild(menu);
-  let ancora = null;
+  let ancora = null, y0 = 0;
 
   function abrir(btn) {
     const F = window.FICHA_CONJ, m = porNome(btn.dataset.cj);
@@ -23,12 +23,12 @@
     if (/terreno/i.test(m.origem || "") && F.recNatMagiaLivre()) ops.push(`<button type="button" role="menuitem" data-como="recnat">Grátis pela Recuperação Natural <small>1 magia do círculo por descanso longo</small></button>`);
     const algum = F.espacos.some((n, i) => i + 1 >= circ && F.livres(i) > 0);
     menu.innerHTML = `<p class="cj-tit">${esc(m.nome)} <small>${esc(m.circulo)} círculo${m.conc ? " · Concentração" : ""}</small></p>${ops.join("")}${!algum && !m.ritual ? '<p class="cj-aviso">Sem espaços livres para esta magia. Pérola do Poder ou Recuperação Natural podem devolver um.</p>' : ""}<button type="button" class="cj-fechar" data-como="fechar">Cancelar</button>`;
-    menu.dataset.m = m.nome; ancora = btn; menu.hidden = false;
+    menu.dataset.m = m.nome; ancora = btn; menu.hidden = false; y0 = scrollY;
     const r = btn.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
     let x = Math.min(r.right - w, innerWidth - w - 8), y = r.bottom + 4;
     if (x < 8) x = 8; if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 4);
     menu.style.left = x + "px"; menu.style.top = y + "px";
-    const f = menu.querySelector("button:not([disabled])"); if (f) f.focus();
+    const f = menu.querySelector("button:not([disabled])"); if (f) f.focus({ preventScroll: true });
   }
   function fechar() { menu.hidden = true; if (ancora) ancora.focus(); ancora = null; }
   tb.addEventListener("click", e => { const b = e.target.closest(".cj-btn"); if (!b) return; e.stopPropagation(); if (!menu.hidden && ancora === b) fechar(); else abrir(b); });
@@ -43,12 +43,13 @@
   });
   document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) fechar(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) fechar(); });
-  addEventListener("scroll", () => { if (!menu.hidden) fechar(); }, { passive: true });
+  addEventListener("scroll", () => { if (!menu.hidden && Math.abs(scrollY - y0) > 60) fechar(); }, { passive: true });
 
   const st = document.createElement("style");
   st.textContent = `.cj-btn{font:600 12px "Barlow Condensed",sans-serif;text-transform:uppercase;border:1.5px solid var(--frame);background:var(--card,#fff);color:var(--ink);border-radius:5px;padding:3px 7px;cursor:pointer;white-space:nowrap;min-height:28px}
 .cj-btn:hover{background:#4b3420;color:#f7efdc}
 .cj-btn.feito{background:#2f6a2f;border-color:#2f6a2f;color:#fff}
+.cj-menu[hidden]{display:none!important}
 .cj-menu{position:fixed;z-index:70;min-width:240px;max-width:calc(100vw - 16px);background:var(--paper,#f1e6cd);border:1.5px solid var(--frame);border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.35);padding:8px;display:grid;gap:5px}
 .cj-menu .cj-tit{margin:0 0 2px;font:700 15px Barlow,sans-serif}
 .cj-menu .cj-tit small{font-weight:400;color:var(--soft)}

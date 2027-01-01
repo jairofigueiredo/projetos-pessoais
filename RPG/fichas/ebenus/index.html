@@ -29,7 +29,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Barlow,system-
 .f:empty::before{content:attr(data-ph);color:var(--hlb);font-style:italic}
 .f:focus{box-shadow:0 0 0 2px var(--hlb)}
 /* header */
-.head{display:grid;grid-template-columns:minmax(0,2.6fr) 92px 112px minmax(0,1.5fr) minmax(0,.62fr) minmax(0,.62fr);gap:10px;align-items:stretch;margin-bottom:12px}
+.head{display:grid;grid-template-columns:minmax(0,2.6fr) 92px 112px minmax(0,1.6fr) minmax(0,.75fr);gap:10px;align-items:stretch;margin-bottom:12px}
 .idgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px}
 .idgrid .full{grid-column:1/-1}
 .name{font:700 22px/1.2 Barlow,sans-serif}
@@ -195,8 +195,9 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .fig{max-width:540px}.figcol{min-width:0;max-width:540px}
 .fig img.figimg{border:0;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 72%,rgba(0,0,0,.55) 88%,transparent 100%);filter:sepia(.12) saturate(.95)}
 @media(max-width:760px){.doll{grid-template-columns:minmax(0,1fr)}.fig{max-width:420px}}
+.dvbox[hidden]{display:none!important}.aparencia3{margin-bottom:10px}.aparencia3 p{margin:3px 0}.bolsa3{margin-top:14px}.bolsa3 .att{margin-top:4px}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011232">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011242">
 
 <div class="wrap">
 
@@ -246,7 +247,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
         <div><div class="w"><span class="f" contenteditable data-k="hpt" data-ph="0" id="hpt"></span></div><span class="l">Temp</span><span id="hptnote" style="font-size:11px;font-weight:600;line-height:1.2" hidden></span><div class="w" style="font-size:20px;font-weight:600">58</div><span class="l">Máx.</span><span style="font-size:10px;color:var(--soft);line-height:1.2;margin-top:3px">8 + 8 + 3 + 4 + 5 + 8 + 8, +2 Con por nível</span></div>
       </div>
     </div>
-    <div class="b">
+    <div class="b dvbox" hidden>
       <span class="t">Dados de vida</span>
       <div class="w"><span class="f" contenteditable data-k="hdu" data-ph="0"></span></div><span class="l">Gasto</span>
       <div class="w" style="font-weight:600">7d8</div><span class="l">Máx.</span>
@@ -312,6 +313,10 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
           <p><b>Curandeiro (origem):</b> com Kit de Curandeiro, ação Usar: o aliado gasta um Dado de Vida e cura o resultado + 3. Rerrola 1 nos dados de cura.</p>
           <p><b>Conjurador Bélico:</b> +1 Sab; vantagem para manter concentração; magia no lugar de ataque de oportunidade; gestos com as mãos ocupadas.</p>
         </div>
+      <div class="duo" style="margin-top:12px">
+        <div class="b txt"><span class="t">Tendência</span><p style="text-align:center">Leal e Neutro</p></div>
+        <div class="b txt"><span class="t">Idiomas</span><p>Comum, Dracônico, Élfico, Druídico</p></div>
+      </div>
     </div>
 
     <div class="b equip"><span class="t">Treinamento e proficiência em equipamentos</span>
@@ -361,36 +366,14 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
       <p style="font-size:12px;margin:6px 0 0;color:var(--soft)">C = concentração · R = ritual · M = material com custo. Conjurar: escolhe o espaço (ou ritual) e registra no histórico de espaços ao lado.</p>
     </div>
     <div style="display:grid;gap:12px">
-      <div class="b txt"><span class="t">Aparência</span>
-        <p>Escamas cor de ébano com reflexo prateado; olhos prateados; chifres curtos voltados para trás.</p>
-        <p>Idade 32 anos · Altura 1,90 m · Peso 120 kg</p>
-      </div>
+      
       <div class="b txt"><span class="t">Histórico e personalidade</span>
         <p>Filho de uma draconato liberta da Ilha dos Dragões, nasceu em Forhel-Cais, pequena cidade portuária élfica ao norte de Sylvaran, onde o rio encontra o mar. Não foi criado por um círculo: aprendeu o Druídico e as artes da natureza com Finindor, um velho gnomo druida. Depois da morte da mãe e de Finindor, sonhou com um dragão negro e prateado; ao acordar, achou a Foice Lunar na mão de uma árvore e ouviu: "É chegada a hora da colheita."</p>
         <p>Há 15 anos, na estrada, salvou o comerciante anão Din Fãn Thur e a menina foragida Sunniva dos asseclas de Kraven, o Implacável, que desde então procura o draconato sem saber quem ele é. O anão lhe deu a Pérola do Poder.</p>
         <p><b>Dogma:</b> uma vida por outra; a morte tem que ser limpa. <b>Defeito:</b> inflexível com a corrupção. <b>Devoção:</b> Bahamut.</p>
       </div>
-      <div class="duo">
-        <div class="b txt"><span class="t">Tendência</span><p style="text-align:center">Leal e Neutro</p></div>
-        <div class="b txt"><span class="t">Idiomas</span><p>Comum, Dracônico, Élfico, Druídico</p></div>
-      </div>
-      <div class="b txt"><span class="t">Equipamento</span>
-        <p>Armadura de Couro, Escudo, Foice Lunar +1 (foco de conjuração), Foice, Cajado, Kit de Explorador, Kit de Herbalismo, Suprimentos de Alquimista, Kit de Curandeiro (10 usos), saco de dormir, livro de filosofia, lâmpada, 3 frascos de óleo, roupas de viajante, Chifre do Tarrasque (presente de Nilor).</p><p style="font-size:12px;color:var(--soft)">Sintonização cheia: 3 de 3. Veja cada item no corpo na página “Equipamento no corpo”.</p>
-        <p>Próximas compras: <span class="f" contenteditable data-k="buy" data-ph="Couro Batido (45 po), Poção de Cura (50 po)"></span></p>
-        <span class="l" style="border:0;text-align:center">Sintonização de item mágico (3/3)</span>
-        <ul class="att">
-          <li><i class="dia on"></i>Foice Lunar +1: +1 ataque e CD de magia; cura +1d4</li>
-          <li><i class="dia on"></i>Pérola do Poder: 1/dia, recupera espaço até 3º</li>
-          <li><i class="dia on"></i>Chifre do Tarrasque (artefato): ação, resistência a todo dano em 9 m por 10 min; 6 cargas</li>
-        </ul>
-        <div class="coins">
-          <div><small>PC</small><span class="f" contenteditable data-k="cp" data-ph="0"></span></div>
-          <div><small>PP</small><span class="f" contenteditable data-k="sp" data-ph="0"></span></div>
-          <div><small>PE</small><span class="f" contenteditable data-k="ep" data-ph="0"></span></div>
-          <div><small>PO</small><b>100</b></div>
-          <div><small>PL</small><span class="f" contenteditable data-k="pp" data-ph="0"></span></div>
-        </div>
-      </div>
+      
+      
     </div>
   </div>
 </section>
@@ -399,11 +382,30 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="b"><span class="t">Equipamento no corpo</span>
     <p class="dollnote">Clique numa posição do corpo para ver o que está ali e o que cada item faz. No 5.5 não existe regra de espaços no corpo como no 3.5: os limites reais são 3 itens sintonizados, uma armadura vestida, um escudo e o que as mãos conseguem segurar. As posições abaixo servem para organizar.</p>
     <div class="doll">
-      <div class="figcol"><div class="figsw" id="figsw" role="group" aria-label="Imagem do personagem"><button type="button" data-v="poster">Pôster</button><button type="button" data-v="masmorra">Na masmorra</button></div><div class="fig">
+      <div class="figcol"><div class="b txt aparencia3"><span class="t">Aparência</span>
+        <p>Escamas cor de ébano com reflexo prateado; olhos prateados; chifres curtos voltados para trás.</p>
+        <p>Idade 32 anos · Altura 1,90 m · Peso 120 kg</p>
+      </div><div class="figsw" id="figsw" role="group" aria-label="Imagem do personagem"><button type="button" data-v="poster">Pôster</button><button type="button" data-v="masmorra">Na masmorra</button></div><div class="fig">
         <img class="figimg" src="../../img/personagens/ebenus.jpg" alt="Ebenus de corpo inteiro">
         <div id="slots"></div>
       </div>
-        <div class="inv" id="inv" aria-label="Itens do equipamento"></div></div>
+        <div class="inv" id="inv" aria-label="Itens do equipamento"></div>
+        <div class="b txt bolsa3"><span class="t">Bolsa e sintonização</span>
+          <div class="coins">
+          <div><small>PC</small><span class="f" contenteditable data-k="cp" data-ph="0"></span></div>
+          <div><small>PP</small><span class="f" contenteditable data-k="sp" data-ph="0"></span></div>
+          <div><small>PE</small><span class="f" contenteditable data-k="ep" data-ph="0"></span></div>
+          <div><small>PO</small><b>100</b></div>
+          <div><small>PL</small><span class="f" contenteditable data-k="pp" data-ph="0"></span></div>
+        </div>
+          <p>Próximas compras: <span class="f" contenteditable data-k="buy" data-ph="Couro Batido (45 po), Poção de Cura (50 po)"></span></p>
+          <span class="l" style="border:0;text-align:center">Sintonização de item mágico (3/3)</span>
+        <ul class="att">
+          <li><i class="dia on"></i>Foice Lunar +1: +1 ataque e CD de magia; cura +1d4</li>
+          <li><i class="dia on"></i>Pérola do Poder: 1/dia, recupera espaço até 3º</li>
+          <li><i class="dia on"></i>Chifre do Tarrasque (artefato): ação, resistência a todo dano em 9 m por 10 min; 6 cargas</li>
+        </ul>
+        </div></div>
       <div class="dpanel" id="dpanel" aria-live="polite"></div>
     </div>
   </div>
@@ -411,7 +413,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </div>
 
-<script src="../../dados/feras.js?v=202701011232"></script>
+<script src="../../dados/feras.js?v=202701011242"></script>
 <script>
 {
   const PB=3,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -593,7 +595,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   show(cur);
 }
 </script>
-<script src="../../dados/grimorio-ebenus.js?v=202701011232"></script>
+<script src="../../dados/grimorio-ebenus.js?v=202701011242"></script>
 <script>
 {
   const S=[
@@ -881,13 +883,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="ebenus"</script>
-<script src="../../js/estado.js?v=202701011232"></script>
-<script src="../../dados/invocacoes.js?v=202701011232"></script>
-<script src="../../dados/ebenus.js?v=202701011232"></script>
-<script src="../../js/ferramentas.js?v=202701011232"></script>
-<script src="../../js/magia-info.js?v=202701011232"></script>
-<script src="../../js/rituais.js?v=202701011232"></script>
-<script src="../../js/conjurar.js?v=202701011232"></script>
+<script src="../../js/estado.js?v=202701011242"></script>
+<script src="../../dados/invocacoes.js?v=202701011242"></script>
+<script src="../../dados/ebenus.js?v=202701011242"></script>
+<script src="../../js/ferramentas.js?v=202701011242"></script>
+<script src="../../js/magia-info.js?v=202701011242"></script>
+<script src="../../js/rituais.js?v=202701011242"></script>
+<script src="../../js/conjurar.js?v=202701011242"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -895,6 +897,6 @@ const w=document.createElement("div");w.className="tools2";pg[1].parentNode.inse
 ["formbar","condbar"].forEach(id=>{const e=document.getElementById(id);if(e)w.appendChild(e)});
 document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=document.querySelector(".est");if(es)w.appendChild(es);})();
 </script>
-<script src="../../js/topo.js?v=202701011232"></script>
+<script src="../../js/topo.js?v=202701011242"></script>
 </body>
 </html>

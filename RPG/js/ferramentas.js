@@ -362,7 +362,7 @@
       else if (st.usados.some(u => u > 0)) {
         const R = P.recuperacaoNatural;
         recNat = `<p><b>${RNOME}</b> (até ${R.teto} círculos no total, nenhum de 6º ou maior): escolha quantos espaços gastos recuperar.</p><div class="ferr-row">` +
-          st.usados.map((u, i) => (u > 0 && i + 1 <= R.maiorCirculo) ? `<label class="ferr-num">${i + 1}º <select data-rn="${i}">${Array.from({ length: u + 1 }, (_, k) => `<option>${k}</option>`).join("")}</select></label>` : "").join("") + `</div>`;
+          st.usados.map((u, i) => (u > 0 && i + 1 <= R.maiorCirculo) ? `<label class="ferr-num">${i + 1}º <select data-rn="${i}">${Array.from({ length: u + 1 }, (_, k) => `<option>${k}</option>`).join("")}</select></label>` : "").join("") + `</div><p class="ferr-note" id="rnCont" aria-live="polite">Escolhido: 0 de ${R.teto} círculos.</p>`;
       } else recNat = `<p class="ferr-note">${RNOME}: nenhum espaço gasto para recuperar agora.</p>`;
     }
     rest.hidden = false;
@@ -377,6 +377,15 @@
       <div class="ferr-row"><button type="button" class="ferr-b good" id="rcOk">Terminar o Descanso Curto</button><button type="button" class="ferr-b" id="rcX">Cancelar</button></div>
       <p class="ferr-note">É interrompido se alguém rolar Iniciativa, se você conjurar magia que não seja truque ou sofrer dano. Interrompido, não dá benefício.</p>`;
     $("rcX").onclick = () => { rest.hidden = true; };
+    const rnConta = () => {
+      const c = $("rnCont"); if (!c) return;
+      const teto = P.recuperacaoNatural.teto;
+      const soma = Array.from(rest.querySelectorAll("[data-rn]")).reduce((a, x) => a + (+x.value) * (+x.dataset.rn + 1), 0);
+      const passou = soma > teto;
+      c.innerHTML = passou ? `<b style="color:#9c2a1d">Escolhido: ${soma} de ${teto} círculos: passou do limite.</b> Diminua a escolha (por exemplo, recupere só um dos espaços) ou deixe em 0 para descansar sem recuperar espaços.` : `Escolhido: ${soma} de ${teto} círculos.`;
+      $("rcOk").disabled = passou; $("rcOk").style.opacity = passou ? ".5" : "";
+    };
+    rest.querySelectorAll("[data-rn]").forEach(x => x.addEventListener("change", rnConta));
     $("rcOk").onclick = () => {
       const out = [];
       let n = Math.max(0, Math.min(livres, parseInt($("rcN").value, 10) || 0));

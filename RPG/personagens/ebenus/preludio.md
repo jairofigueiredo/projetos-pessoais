@@ -1,6 +1,6 @@
-<script src="../../js/topo.js?v=202701011839" defer></script>
-<link rel="stylesheet" href="../../css/diario.css?v=202701011839">
-<script src="../../js/diario.js?v=202701011839" defer></script>
+<script src="../../js/topo.js?v=202701012008" defer></script>
+<link rel="stylesheet" href="../../css/diario.css?v=202701012008">
+<script src="../../js/diario.js?v=202701012008" defer></script>
 # Prelúdio de Ebenus
 
 Personagem de Jairo.

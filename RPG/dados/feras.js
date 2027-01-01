@@ -995,5 +995,5 @@ window.fichaFeraHtml = function (d) {
     <table><tr>${N.map(n => `<th>${n}</th>`).join("")}</tr><tr>${d.ab.map((v, i) => `<td>${v} <small>(${md(v)})</small></td>`).join("")}</tr><tr>${N.map((n, i) => `<td><small>salv. ${sv(i)}</small></td>`).join("")}</tr></table>
     ${per ? `<p><b>Perícias</b> ${esc(per)}</p>` : ""}${d.resist ? `<p><b>Resistências</b> ${esc(d.resist)}</p>` : ""}
     <p><b>Sentidos</b> ${esc(d.sentidos)} · <b>ND</b> ${esc(d.nd)}</p>
-    ${li("Traços", d.tracos)}${li("Ações", d.acoes)}${li("Ações bônus", d.bonus)}</details>`;
+    ${li("Traços", d.tracos)}${li("Ações", d.acoes)}${li("Ações bônus", d.bonus)}${li("Reações", d.reacoes || [])}${d.fonte ? `<p class="ffera-t">Fonte: ${esc(d.fonte)}</p>` : ""}</details>`;
 };

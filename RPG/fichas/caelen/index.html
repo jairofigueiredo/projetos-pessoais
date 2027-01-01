@@ -203,13 +203,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .prodv{font:700 26px "Barlow Condensed",sans-serif;min-width:2.2em;text-align:center}
 .prodbtn{display:block;width:100%;margin-top:8px;font:600 13px Barlow,sans-serif;min-height:36px;border:2px solid var(--frame);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011600">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011839">
 
 <div class="wrap">
 
 <div class="b formbar" id="formbar">
   <div class="formrow">
-    <label for="formsel">Polimorfia em si mesmo</label>
+    <label for="formsel">Polimorfia em si mesmo (Fera de ND até 10)</label>
     <select id="formsel" aria-describedby="formban"></select>
     <button type="button" id="formreset">Voltar à forma normal</button>
     <span class="unitsw" role="group" aria-label="Unidade de distância"><button type="button" data-u="m">Metros</button><button type="button" data-u="ft">Pés</button></span>
@@ -419,7 +419,8 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 </div>
 
-<script src="../../dados/feras.js?v=202701011600"></script>
+<script src="../../dados/feras.js?v=202701011839"></script>
+<script src="../../dados/feras-todas.js?v=202701011839"></script>
 <script>
 {
   const PB=4,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -427,24 +428,17 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     sk:[[["Atletismo"]],[["Acrobacia"],["Furtividade"],["Prestidigitação"]],[],[["Arcanismo",1],["História",1],["Investigação",1],["Natureza",2],["Religião"]],[["Lidar com Animais"],["Intuição"],["Medicina"],["Percepção"],["Sobrevivência"]],[["Atuação"],["Enganação"],["Intimidação"],["Persuasão"]]],
     notes:{2:"Vantagem para manter Concentração (Conjurador Bélico)",3:"15 + 2 Sábio + 1 Conjurador Bélico + 2 no nível 8. Vantagem na salvaguarda (Astúcia de Gnomo)",4:"Vantagem na salvaguarda (Astúcia de Gnomo)",5:"Vantagem na salvaguarda (Astúcia de Gnomo)"}};
   // Livro dos Monstros 2024. ab = For, Des, Con, Int, Sab, Car; sv = salvaguardas diferentes do modificador
-  const F=[
-   {id:"pgmacaco",g:"po",n:"Macaco Gigante",nd:"7",size:"Enorme",ca:12,hp:168,init:5,spd:"12 m · escalar 12",ab:[23,14,18,5,12,7],sk:{"Atletismo":9,"Percepção":4,"Sobrevivência":4},sen:"—",tr:"Ação bônus – Salto: até 9 m gastando 3 m de deslocamento.",atk:[["Punho (×2, Ataque Múltiplo)","+9","3d10+6 contundente","Alcance 3 m"],["Arremesso de Pedra (Recarga 6)","CD 17 Des","7d6 contundente","Até 27 m, esfera de 1,5 m; Grande ou menor fica Caído; metade no sucesso"]]},
-   {id:"pmamute",g:"po",n:"Mamute",nd:"6",size:"Enorme",ca:13,hp:126,init:2,spd:"15 m",ab:[24,9,21,3,11,6],sv:{0:10,2:8},sk:{},sen:"—",atk:[["Chifrada (×2, Ataque Múltiplo)","+10","2d10+7 perfurante","Alcance 3 m; após 6 m em linha reta, alvo Enorme ou menor fica Caído"],["Pisotear (ação bônus)","CD 18 Des","4d10+7 contundente","Criatura Caída a 1,5 m; metade no sucesso"]]},
-   {id:"ptrice",g:"po",n:"Tricerátops",nd:"5",size:"Enorme",ca:14,hp:114,init:-1,spd:"15 m",ab:[22,9,17,2,11,5],sk:{},sen:"—",atk:[["Chifrada (×2, Ataque Múltiplo)","+9","2d12+6 perfurante","Após 6 m em linha reta: +2d8 e alvo Enorme ou menor fica Caído"]]},
-   {id:"pcroc",g:"po",n:"Crocodilo Gigante",nd:"5",size:"Enorme",ca:14,hp:85,init:-1,spd:"9 m · nadar 15",ab:[21,9,17,2,10,7],sk:{"Furtividade":5},sen:"—",tr:"Prender a Respiração: até 1 hora.",atk:[["Mordida","+8","3d10+5 perfurante","Grande ou menor: Agarrado (CD 15) e Contido"],["Cauda","+8","3d8+5 contundente","Alcance 3 m; Grande ou menor fica Caído"]]},
-   {id:"ptubarao",g:"po",n:"Tubarão Gigante",nd:"5",size:"Enorme",ca:13,hp:92,init:3,spd:"1,5 m · nadar 18",ab:[23,11,21,1,10,5],sk:{"Percepção":3},sen:"Percepção às Cegas 18 m",tr:"Respiração Aquática: só respira debaixo d'água.",atk:[["Mordida (×2, Ataque Múltiplo)","+9","3d10+6 perfurante","Vantagem se o alvo não estiver com todos os PV"]]},
-   {id:"pelefante",g:"po",n:"Elefante",nd:"4",size:"Enorme",ca:12,hp:76,init:-1,spd:"12 m",ab:[22,9,17,3,11,6],sk:{},sen:"—",atk:[["Chifrada (×2, Ataque Múltiplo)","+8","2d8+6 perfurante","Após 6 m em linha reta, alvo Enorme ou menor fica Caído"],["Pisotear (ação bônus)","CD 16 Des","2d10+6 contundente","Criatura Caída a 1,5 m; metade no sucesso"]]},
-   {id:"porca",g:"po",n:"Orca",nd:"3",size:"Enorme",ca:12,hp:90,init:2,spd:"1,5 m · nadar 18",ab:[19,14,13,3,12,7],sk:{"Percepção":3,"Furtividade":4},sen:"Percepção às Cegas 36 m",tr:"Prender a Respiração: 30 minutos.",atk:[["Mordida","+6","5d6+4 perfurante","Alcance 1,5 m"]]},
-   {id:"pescorp",g:"po",n:"Escorpião Gigante",nd:"3",size:"Grande",ca:15,hp:52,init:1,spd:"12 m",ab:[16,13,15,1,9,3],sk:{},sen:"Percepção às Cegas 18 m",atk:[["Garra (×2, Ataque Múltiplo)","+5","1d6+3 contundente","Grande ou menor: Agarrado (CD 13)"],["Ferrão","+5","1d8+3 perfurante + 2d10 veneno","No mesmo Ataque Múltiplo"]]},
-   {id:"pursop",g:"po",n:"Urso-Polar",nd:"2",size:"Grande",ca:12,hp:42,init:2,spd:"12 m · nadar 12",ab:[20,14,16,2,13,7],sk:{"Percepção":5,"Furtividade":4},sen:"Visão no Escuro 18 m",tr:"Resistência a frio.",atk:[["Dilacerar (×2, Ataque Múltiplo)","+7","1d8+5 cortante","Alcance 1,5 m"]]}
-  ];
+  // Polimorfia em si mesmo: qualquer Fera com ND até o nível do Caelen (dados/feras-todas.js).
+  const NIVEL=10, ndv=x=>String(x).includes("/")?eval(x):+x;
+  const F=Object.keys(window.FERAS||{}).filter(id=>ndv(FERAS[id].nd)<=NIVEL).map(id=>({id,g:"po"}));
   if(window.aplicarFeras)aplicarFeras(F);
-  const G={po:"Polimorfia em si mesmo (4º círculo, Fera de ND até 10; concentração)"};
+  const G={po:"Polimorfia em si mesmo"};
   const mod=v=>Math.floor((v-10)/2),sg=v=>(v>=0?"+":"")+v;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const sel=document.getElementById("formsel"),ban=document.getElementById("formban"),atk=document.getElementById("atk"),atkN=document.getElementById("atknote"),cast=document.getElementById("castban");
   const ATK0=atk.innerHTML,ATKN0=atkN.textContent;
-  sel.innerHTML='<option value="">Forma normal (Caelen)</option>'+Object.keys(G).map(g=>`<optgroup label="${esc(G[g])}">`+F.filter(f=>f.g===g).map(f=>(f.g==="st"?`<option value="${f.id}">Forma Estrelada: ${esc(f.n)}</option>`:`<option value="${f.id}">${esc(f.n)} · ND ${f.nd} · CA ${f.ca} · ${esc(f.spd)}</option>`)).join("")+"</optgroup>").join("");
+  const NDS=[...new Set(F.map(f=>f.nd))].sort((a,b)=>ndv(a)-ndv(b));
+  sel.innerHTML='<option value="">Forma normal (Caelen)</option>'+NDS.map(nd=>`<optgroup label="ND ${nd}">`+F.filter(f=>f.nd===nd).sort((a,b)=>a.n.localeCompare(b.n,"pt")).map(f=>`<option value="${f.id}">${esc(f.n)} · CA ${f.ca} · ${f.hp} PV · ${esc(f.spd)}</option>`).join("")+"</optgroup>").join("");
   const set=(id,v,changed)=>{const e=document.getElementById(id);e.textContent=v;e.classList.toggle("chg",!!changed)};
   const render0=f=>{
     const ws=f&&f.g!=="po",po=f&&f.g==="po";
@@ -539,7 +533,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   document.getElementById("attList").innerHTML=[0,1,2].map(i=>att[i]?`<li><i class="dia on"></i>${esc(att[i].n)}</li>`:`<li><i class="dia"></i><span class="f" contenteditable data-k="att${i+1}" data-ph="vazio"></span></li>`).join("");
 }
 </script>
-<script src="../../dados/grimorio-caelen.js?v=202701011600"></script>
+<script src="../../dados/grimorio-caelen.js?v=202701011839"></script>
 <script>
 {
   const S=[
@@ -812,13 +806,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="caelen"</script>
-<script src="../../js/estado.js?v=202701011600"></script>
-<script src="../../dados/invocacoes.js?v=202701011600"></script>
-<script src="../../dados/caelen.js?v=202701011600"></script>
-<script src="../../js/ferramentas.js?v=202701011600"></script>
-<script src="../../js/magia-info.js?v=202701011600"></script>
-<script src="../../js/rituais.js?v=202701011600"></script>
-<script src="../../js/conjurar.js?v=202701011600"></script>
+<script src="../../js/estado.js?v=202701011839"></script>
+<script src="../../dados/invocacoes.js?v=202701011839"></script>
+<script src="../../dados/caelen.js?v=202701011839"></script>
+<script src="../../js/ferramentas.js?v=202701011839"></script>
+<script src="../../js/magia-info.js?v=202701011839"></script>
+<script src="../../js/rituais.js?v=202701011839"></script>
+<script src="../../js/conjurar.js?v=202701011839"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -831,7 +825,7 @@ document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=documen
  b.addEventListener("click",()=>{const f=[...document.querySelectorAll(".prodv")];
   f.forEach(x=>{x.textContent=String(1+Math.floor(Math.random()*20));x.dispatchEvent(new Event("input"))});});})();
 </script>
-<script src="../../js/topo.js?v=202701011600"></script>
-<script src="../../js/organizar.js?v=202701011600"></script>
+<script src="../../js/topo.js?v=202701011839"></script>
+<script src="../../js/organizar.js?v=202701011839"></script>
 </body>
 </html>

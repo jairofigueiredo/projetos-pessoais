@@ -203,7 +203,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .prodv{font:700 26px "Barlow Condensed",sans-serif;min-width:2.2em;text-align:center}
 .prodbtn{display:block;width:100%;margin-top:8px;font:600 13px Barlow,sans-serif;min-height:36px;border:2px solid var(--frame);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011538">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011540">
 
 <div class="wrap">
 
@@ -419,7 +419,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 </div>
 
-<script src="../../dados/feras.js?v=202701011538"></script>
+<script src="../../dados/feras.js?v=202701011540"></script>
 <script>
 {
   const PB=4,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -505,32 +505,39 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 </script>
 <script>
 {
-  // Itens de Caelen. Os mágicos ficam em "magicos" até o jogador escolher (2 incomuns e 1 raro).
-  const EQ=[
-    {n:"Livro de Magias",k:"Foco de conjuração",b:["Tomo de capa de couro cinza, fechado com fecho de latão e cifras nas margens: só ele entende as anotações.","29 magias de 1º a 5º círculo (veja o Grimório). Serve como foco de conjuração.","Perder o livro é perder tudo: vale fazer uma cópia reserva (1 hora e 10 PO por círculo de cada magia)."]},
-    {n:"Cajado (foco arcano)",k:"Arma simples, Versátil · foco arcano",b:["Ataque +3, dano 1d6−1 contundente (1d8−1 com as duas mãos).","Foco de conjuração para magias de Mago (não substitui componentes com custo)."]},
-    {n:"Adagas (2)",k:"Arma simples, Acuidade, Leve, Arremesso 6/18 m",b:["Ataque +6, dano 1d4+2 perfurante."]},
-    {n:"Pérola de 100 PO",k:"Componente de Identificar (não é gasto)",b:["Comprada por 100 PO. Fica na mão durante a conjuração de Identificar e volta para a bolsa."]},
-    {n:"Olho de vidro (foco de 100 PO)",k:"Componente de Clarividência (não é gasto)",b:["Comprado por 100 PO. Um olho de vidro para enxergar pelo sensor da Clarividência."]},
-    {n:"Itens do Sábio",k:"Equipamento do antecedente",b:["Um segundo cajado (dá para vender), livro de história, 8 folhas de pergaminho e túnica."]},
-    {n:"Kit de Erudito",k:"Equipamento",b:["Livro de estudo, tinta, pena, pergaminhos, faca pequena, saquinho de areia."]},
-    {n:"Suprimentos de Calígrafo",k:"Ferramenta (proficiente)",b:["Copiar magias para o livro e fazer Pergaminhos Mágicos."]},
-    {n:"Roupas de couro exótico e capa de pantera deslocadora",k:"Roupa (não mágica)",b:["Couro de criaturas que ele estudou. A capa de pantera deslocadora é só visual: a Capa Deslocadora mágica seria outro item.","Sem armadura: a CA vem da Armadura Arcana."]},
-    {n:"Aranha familiar",k:"Convocar Familiar · Ínfero Minúsculo",b:["CA 12, 1 PV, 6 m e escalada 6 m, Visão no Escuro 9 m, Furtividade +4. Escala tetos e anda em teias.","Telepatia a 30 m; você vê pelos olhos dela com Ação Bônus; ela entrega Toque Vampírico e Toque Necrótico com a Reação dela. Não ataca.","Ficha completa no painel Criaturas invocadas."]}
-  ];
+  // Itens de Caelen: ícones clicáveis (img/itens/caelen/) e cartões com as regras.
   const MAG=[
-    {n:"Varinha Imobilizadora",s:true,k:"Varinha, rara (requer sintonização)",b:["7 cargas. Empunhando a varinha, conjura Paralisar Pessoa por 2 cargas ou Paralisar Monstro por 5 cargas, com CD 17, sem gastar espaço. Continua exigindo concentração.","Recupera 1d6 + 1 cargas ao amanhecer.","Se gastar a última carga, role 1d20: com 1, a varinha vira cinzas e é destruída.","O Livro do Mestre chama as magias de \"Imobilizar Pessoa\" e \"Imobilizar Monstro\"; no Livro do Jogador são Paralisar Pessoa e Paralisar Monstro."],rec:"Cargas da Varinha Imobilizadora"},
-    {n:"Cajado da Píton",s:true,k:"Cajado, incomum (requer sintonização)",b:["Ação mágica: arremessa o cajado num espaço livre a até 3 m e ele vira uma Cobra Constritora Gigante sob seu controle.","Ela age logo depois de você, na sua Iniciativa. Você a comanda de cabeça, sem ação, se ela estiver a até 18 m e você não estiver Incapacitado. Sem ordem, ela só se defende.","Ação Bônus: ela volta a ser cajado e recupera todos os PV; só pode usar de novo depois de 1 hora.","Se a cobra chegar a 0 PV, morre e o cajado é destruído para sempre.","Cobra Constritora Gigante (Fera Enorme, ND 2): CA 12, 60 PV, Iniciativa +2, deslocamento 9 m e natação 9 m. For 19, Des 14, Con 12, Int 1, Sab 10, Car 3. Percepção +2, Visão às Cegas 3 m.","Ataques Múltiplos: uma Mordida e uma Constrição. Mordida: +6, alcance 3 m, 2d6+4 perfurante. Constrição: salvaguarda de Força CD 14, uma criatura Grande ou menor a até 3 m; se falhar, 2d8+4 contundente e Imobilizado (escapar CD 14).","Use o painel Criaturas invocadas para controlar os PV dela."]},
-    {n:"Pérola do Poder",s:true,k:"Item maravilhoso, incomum (requer sintonização por um conjurador)",b:["Ação mágica: recupera um espaço de magia gasto de 3º círculo ou menor.","Uma vez por dia; volta ao amanhecer. Use o botão da Pérola no quadro de espaços de magia."]}
+    {id:"varinha",n:"Varinha Imobilizadora",s:true,k:"Varinha, rara (requer sintonização)",b:["7 cargas. Empunhando a varinha, conjura Paralisar Pessoa por 2 cargas ou Paralisar Monstro por 5 cargas, com CD 17, sem gastar espaço. Continua exigindo concentração.","Recupera 1d6 + 1 cargas ao amanhecer.","Se gastar a última carga, role 1d20: com 1, a varinha vira cinzas e é destruída.","O Livro do Mestre chama as magias de \"Imobilizar Pessoa\" e \"Imobilizar Monstro\"; no Livro do Jogador são Paralisar Pessoa e Paralisar Monstro."],rec:"Cargas da Varinha Imobilizadora"},
+    {id:"cajado",n:"Cajado da Píton",s:true,k:"Cajado, incomum (requer sintonização)",b:["Ação mágica: arremessa o cajado num espaço livre a até 3 m e ele vira uma Cobra Constritora Gigante sob seu controle.","Ela age logo depois de você, na sua Iniciativa. Você a comanda de cabeça, sem ação, se ela estiver a até 18 m e você não estiver Incapacitado. Sem ordem, ela só se defende.","Ação Bônus: ela volta a ser cajado e recupera todos os PV; só pode usar de novo depois de 1 hora.","Se a cobra chegar a 0 PV, morre e o cajado é destruído para sempre.","Cobra Constritora Gigante (Fera Enorme, ND 2): CA 12, 60 PV, Iniciativa +2, deslocamento 9 m e natação 9 m. For 19, Des 14, Con 12, Int 1, Sab 10, Car 3. Percepção +2, Visão às Cegas 3 m.","Ataques Múltiplos: uma Mordida e uma Constrição. Mordida: +6, alcance 3 m, 2d6+4 perfurante. Constrição: salvaguarda de Força CD 14, uma criatura Grande ou menor a até 3 m; se falhar, 2d8+4 contundente e Imobilizado (escapar CD 14).","Use o painel Criaturas invocadas para controlar os PV dela."]},
+    {id:"perola",n:"Pérola do Poder",s:true,k:"Item maravilhoso, incomum (requer sintonização por um conjurador)",b:["Ação mágica: recupera um espaço de magia gasto de 3º círculo ou menor.","Uma vez por dia; volta ao amanhecer. Use o botão da Pérola no quadro de espaços de magia."]}
   ];
+  const EQ=[
+    {id:"livro",n:"Livro de Magias",k:"Foco de conjuração",b:["Tomo de capa de couro cinza, fecho de latão e corrente, com cifras nas margens: só ele entende as anotações.","29 magias de 1º a 5º círculo (veja o Grimório). Serve como foco de conjuração.","Perder o livro é perder tudo: vale fazer uma cópia reserva (1 hora e 10 PO por círculo de cada magia)."]},
+    {id:"adagas",n:"Adagas (2)",k:"Arma simples, Acuidade, Leve, Arremesso 6/18 m",b:["Ataque +6, dano 1d4+2 perfurante."]},
+    {id:"capa",n:"Capa de Pantera Deslocadora",k:"Roupa (não mágica)",b:["Feita do couro de uma pantera deslocadora que ele estudou. É só visual: a Capa Deslocadora mágica seria outro item."]},
+    {id:"roupas",n:"Roupas de Couro Exótico",k:"Roupa (não mágica)",b:["Gibão remendado com pontos de costura, placas de quitina nos ombros e braçadeiras de pele escamada.","Não é armadura: a CA vem da Armadura Arcana (15)."]},
+    {id:"perolaid",n:"Pérola de Identificar (100 PO)",k:"Componente de Identificar (não é gasto)",b:["Fica na mão durante a conjuração de Identificar e volta para a caixinha."]},
+    {id:"olho",n:"Olho de Vidro (100 PO)",k:"Foco de Clarividência (não é gasto)",b:["Olho de vidro de íris âmbar num suporte de latão: ele enxerga pelo sensor da Clarividência."]},
+    {id:"frascos",n:"Frascos de Espécimes",k:"Objetos pessoais (sem regra)",b:["Pequenas criaturas conservadas em líquido amarelado. Material de estudo e de conversa desconfortável."]},
+    {id:"kiterud",n:"Kit de Erudito",k:"Equipamento",b:["Livro de estudo, tinta, pena, pergaminhos, faca pequena e saquinho de areia."]},
+    {id:"calig",n:"Suprimentos de Calígrafo",k:"Ferramenta (proficiente)",b:["Copiar magias para o livro e fazer Pergaminhos Mágicos.","Do antecedente Sábio, junto com um segundo cajado (dá para vender), um livro de história, 8 folhas de pergaminho e uma túnica."]},
+    {id:"bolsa",n:"Bolsa de Moedas",k:"Dinheiro",b:["157 PO (5d100 = 344, mais 13 dos kits, menos 200 da pérola e do olho de vidro). Atualize o valor no campo PO."]},
+    {id:"aranha",n:"Aranha Familiar",k:"Convocar Familiar · Ínfero Minúsculo",b:["CA 12, 1 PV, 6 m e escalada 6 m, Visão no Escuro 9 m, Furtividade +4. Escala tetos e anda em teias.","Telepatia a 30 m; você vê pelos olhos dela com Ação Bônus; ela entrega Toque Vampírico e Toque Necrótico com a Reação dela. Não ataca.","Ficha completa no painel Criaturas invocadas."]}
+  ];
+  const TODOS=[...MAG,...EQ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const card=it=>`<div class="item"><h4>${esc(it.n)}${it.s?'<span class="badge">Sintonizado</span>':""}</h4><p class="kind">${esc(it.k)}</p>${it.rec?`<p><b>${esc(it.rec)}</b></p>`:""}<ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
-  document.getElementById("dpanel").innerHTML=`<h3>Itens mágicos</h3>`+(MAG.length?MAG.map(card).join(""):'')+`<h3 style="margin-top:14px">Equipamento</h3>`+EQ.map(card).join("");
+  const ico=id=>`../../img/itens/caelen/${id}.jpg`;
+  const card=it=>`<div class="item" data-k="${it.id}"><div class="ihead"><img class="ico" src="${ico(it.id)}" alt=""><div><h4>${esc(it.n)}${it.s?'<span class="badge">Sintonizado</span>':""}</h4><p class="kind">${esc(it.k)}</p></div></div>${it.rec?`<p><b>${esc(it.rec)}</b></p>`:""}<ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  const pan=document.getElementById("dpanel");
+  pan.innerHTML=`<div class="inv" id="inv" aria-label="Itens de Caelen">${TODOS.map(it=>`<button type="button" data-k="${it.id}" title="${esc(it.n)}"><img src="${ico(it.id)}" alt="" loading="lazy"><span>${esc(it.n.replace(/ \(.*\)$/,""))}</span></button>`).join("")}</div><p class="dollnote" style="margin:8px 0 10px">Clique num ícone para ir ao item.</p><h3>Itens mágicos</h3>`+MAG.map(card).join("")+`<h3 style="margin-top:14px">Equipamento</h3>`+EQ.map(card).join("");
+  pan.querySelector("#inv").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    pan.querySelectorAll("#inv button").forEach(x=>x.classList.toggle("on",x===b));
+    const c=pan.querySelector(`.item[data-k="${b.dataset.k}"]`);if(!c)return;c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");c.scrollIntoView({behavior:"smooth",block:"center"});});
   const att=MAG.filter(x=>x.s);
   document.getElementById("attList").innerHTML=[0,1,2].map(i=>att[i]?`<li><i class="dia on"></i>${esc(att[i].n)}</li>`:`<li><i class="dia"></i><span class="f" contenteditable data-k="att${i+1}" data-ph="vazio"></span></li>`).join("");
 }
 </script>
-<script src="../../dados/grimorio-caelen.js?v=202701011538"></script>
+<script src="../../dados/grimorio-caelen.js?v=202701011540"></script>
 <script>
 {
   const S=[
@@ -803,13 +810,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="caelen"</script>
-<script src="../../js/estado.js?v=202701011538"></script>
-<script src="../../dados/invocacoes.js?v=202701011538"></script>
-<script src="../../dados/caelen.js?v=202701011538"></script>
-<script src="../../js/ferramentas.js?v=202701011538"></script>
-<script src="../../js/magia-info.js?v=202701011538"></script>
-<script src="../../js/rituais.js?v=202701011538"></script>
-<script src="../../js/conjurar.js?v=202701011538"></script>
+<script src="../../js/estado.js?v=202701011540"></script>
+<script src="../../dados/invocacoes.js?v=202701011540"></script>
+<script src="../../dados/caelen.js?v=202701011540"></script>
+<script src="../../js/ferramentas.js?v=202701011540"></script>
+<script src="../../js/magia-info.js?v=202701011540"></script>
+<script src="../../js/rituais.js?v=202701011540"></script>
+<script src="../../js/conjurar.js?v=202701011540"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -822,6 +829,6 @@ document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=documen
  b.addEventListener("click",()=>{const f=[...document.querySelectorAll(".prodv")];
   f.forEach(x=>{x.textContent=String(1+Math.floor(Math.random()*20));x.dispatchEvent(new Event("input"))});});})();
 </script>
-<script src="../../js/topo.js?v=202701011538"></script>
+<script src="../../js/topo.js?v=202701011540"></script>
 </body>
 </html>

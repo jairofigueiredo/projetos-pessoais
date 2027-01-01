@@ -1,6 +1,6 @@
-<script src="../../js/topo.js?v=202701011538" defer></script>
-<link rel="stylesheet" href="../../css/diario.css?v=202701011538">
-<script src="../../js/diario.js?v=202701011538" defer></script>
+<script src="../../js/topo.js?v=202701011540" defer></script>
+<link rel="stylesheet" href="../../css/diario.css?v=202701011540">
+<script src="../../js/diario.js?v=202701011540" defer></script>
 # Prelúdio de Sunniva
 
 *Sunniva: nome antigo do norte que significa “presente do sol”.*

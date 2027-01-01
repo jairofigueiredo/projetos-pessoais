@@ -161,7 +161,7 @@ window.FAMILIARES = {
     someNoLongo: true
   },
   aranha: {
-    nome: "Aranha (familiar)", img: "../../img/personagens/caelen-aranha.png", tipo: "Ínfero Minúsculo (forma de Aranha)", ca: 12, pv: 1, desl: "6 m, escalada 6 m",
+    nome: "Aranha (familiar)", img: "../../img/itens/caelen/aranha.jpg", tipo: "Ínfero Minúsculo (forma de Aranha)", ca: 12, pv: 1, desl: "6 m, escalada 6 m",
     atr: [["For", 2, "−4"], ["Des", 14, "+2"], ["Con", 8, "−1"], ["Int", 1, "−5"], ["Sab", 10, "+0"], ["Car", 2, "−4"]],
     pericias: "Furtividade +4", sentidos: "Visão no Escuro 9 m, Percepção Passiva 10", idiomas: "—",
     tracos: [["Escalada de Aranha", "Escala superfícies difíceis, inclusive tetos, sem teste."], ["Andar na Teia", "Ignora as restrições de movimento de teias e sabe onde está qualquer criatura que toque a mesma teia."]],

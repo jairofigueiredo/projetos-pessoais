@@ -124,7 +124,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .dollnote{font-size:13px;color:var(--soft);margin:0 0 10px}
 .doll{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
 .fig{position:relative;max-width:340px;width:100%;margin:0 auto}
-@media(min-width:761px){.fig{position:sticky;top:12px}}
+@media(min-width:761px){.fig{position:relative}}
 .fig svg{display:block;width:100%;height:auto}
 .slot{position:absolute;transform:translate(-50%,-50%);font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;min-height:32px;padding:4px 10px;border-radius:16px;border:2px solid #5b6f8a;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .slot.empty{border-style:dashed;border-color:var(--frame);color:var(--soft)}
@@ -203,7 +203,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .prodv{font:700 26px "Barlow Condensed",sans-serif;min-width:2.2em;text-align:center}
 .prodbtn{display:block;width:100%;margin-top:8px;font:600 13px Barlow,sans-serif;min-height:36px;border:2px solid var(--frame);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011509">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202701011514">
 
 <div class="wrap">
 
@@ -227,7 +227,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="page" aria-label="Página 1">
   <div class="head">
     <div class="b idbox">
-      <div class="tok tokph" aria-hidden="true">CC</div>
+      <img class="tok" src="../../img/personagens/caelen-token.png" alt="Token de Caelen Cipher">
       <div class="idgrid">
         <div class="full"><div class="w name">Caelen Cipher</div><span class="l">Nome do personagem</span></div>
         <div><div class="w">Sábio</div><span class="l">Antecedente</span></div>
@@ -387,6 +387,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="b"><span class="t">Aparência, equipamento e itens mágicos</span>
     <div class="duo">
       <div>
+        <div class="fig"><img class="figimg" src="../../img/personagens/caelen.jpg" alt="Caelen Cipher de corpo inteiro, com o Cajado da Píton, a Varinha Imobilizadora e a aranha familiar no ombro"></div>
         <div class="b txt aparencia3"><span class="t">Aparência</span>
           <p>Gnomo de pele negra, olhos grandes e atentos que parecem medir tudo. Dreadlocks presos no alto, laterais raspadas, piercing no nariz e alargador na orelha. Veste couro de criaturas incomuns que ele mesmo estudou e esfolou; a peça principal é uma capa feita do couro de uma pantera deslocadora. A familiar é uma aranha de carapaça escura, remendada com pontos de costura (um Ínfero que ele dissecou e remontou), que anda pelos ombros e pela capa. <span class="f" contenteditable data-k="apar" data-ph="mais detalhes"></span></p>
           <p>Idade <span class="f" contenteditable data-k="idade" data-ph="?"></span> · Altura <span class="f" contenteditable data-k="alt" data-ph="~1 m"></span> · Peso <span class="f" contenteditable data-k="peso" data-ph="?"></span></p>
@@ -419,7 +420,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 </div>
 
-<script src="../../dados/feras.js?v=202701011509"></script>
+<script src="../../dados/feras.js?v=202701011514"></script>
 <script>
 {
   const PB=4,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -527,7 +528,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   document.getElementById("attList").innerHTML=[0,1,2].map(i=>att[i]?`<li><i class="dia on"></i>${esc(att[i].n)}</li>`:`<li><i class="dia"></i><span class="f" contenteditable data-k="att${i+1}" data-ph="vazio"></span></li>`).join("");
 }
 </script>
-<script src="../../dados/grimorio-caelen.js?v=202701011509"></script>
+<script src="../../dados/grimorio-caelen.js?v=202701011514"></script>
 <script>
 {
   const S=[
@@ -800,13 +801,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="caelen"</script>
-<script src="../../js/estado.js?v=202701011509"></script>
-<script src="../../dados/invocacoes.js?v=202701011509"></script>
-<script src="../../dados/caelen.js?v=202701011509"></script>
-<script src="../../js/ferramentas.js?v=202701011509"></script>
-<script src="../../js/magia-info.js?v=202701011509"></script>
-<script src="../../js/rituais.js?v=202701011509"></script>
-<script src="../../js/conjurar.js?v=202701011509"></script>
+<script src="../../js/estado.js?v=202701011514"></script>
+<script src="../../dados/invocacoes.js?v=202701011514"></script>
+<script src="../../dados/caelen.js?v=202701011514"></script>
+<script src="../../js/ferramentas.js?v=202701011514"></script>
+<script src="../../js/magia-info.js?v=202701011514"></script>
+<script src="../../js/rituais.js?v=202701011514"></script>
+<script src="../../js/conjurar.js?v=202701011514"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -819,6 +820,6 @@ document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=documen
  b.addEventListener("click",()=>{const f=[...document.querySelectorAll(".prodv")];
   f.forEach(x=>{x.textContent=String(1+Math.floor(Math.random()*20));x.dispatchEvent(new Event("input"))});});})();
 </script>
-<script src="../../js/topo.js?v=202701011509"></script>
+<script src="../../js/topo.js?v=202701011514"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
-<script src="../js/topo.js?v=202701011533" defer></script>
-<link rel="stylesheet" href="../css/diario.css?v=202701011533">
-<script src="../js/diario.js?v=202701011533" defer></script>
+<script src="../js/topo.js?v=202701011538" defer></script>
+<link rel="stylesheet" href="../css/diario.css?v=202701011538">
+<script src="../js/diario.js?v=202701011538" defer></script>
 
 # Apêndice da campanha
 

@@ -67,7 +67,7 @@ window.SNAGA = {
       ["Escudo do Sacrifício Certeiro", "Escudo de Corpo (torre) +1 de escudo melhoria. Bônus de escudo na CA +5 (já com o +1), Máx. Des +2, penalidade de armadura −10, falha arcana 50% (não atrapalha Snaga). Peso 22,5 kg, 15.180 PO.\n\n• Animado: sob uma ordem, o escudo flutua a até 60 cm e protege sozinho, liberando as duas mãos (Snaga segura o machado e mantém o escudo). Ainda aplica as penalidades de escudo.\n• Ataque Certeiro: 4/dia (NC 1) — +20 na próxima jogada de ataque.\n• Sacrifício Divino: 4/dia (NC 4) — dano sagrado extra contra o mal.", "escudo"],
       ["Cinto da Saúde +6 (épico)", "+6 de Constituição. É o que leva a Con a 30 e sustenta os 270 PV e o Fortitude +23 (36.000 PO). Espaço: cintura.", "corpo"],
       ["Brinco do Intelecto e do Carisma", "+3 de Inteligência e +1 de Carisma (efeito contínuo, de melhoria). Ocupa o espaço da cabeça, como uma tiara (10.000 PO).", "corpo"],
-      ["Braçadeiras do Poder", "Braçadeiras que reforçam o poder de combate de Snaga (4.100 PO).", "corpo"],
+      ["Braçadeiras do Poder", "Braçadeiras de bronze: +2 em testes de Força e em perícias de Força (Escalar, Natação, Saltar). Com Ataque Poderoso (penalidade de pelo menos −2), dão +2 de dano corpo a corpo. Ocupam o espaço dos braços (peso 0,5 kg, 4.100 PO).", "corpo"],
       ["Corselete de Couro de Rinoceronte +1", "Armadura leve (couro batido de rinoceronte), +1 de melhoria. Bônus de armadura +4 (já com o +1), Máx. Des +5, penalidade −1, falha arcana 15%. Peso 10 kg, 2.175 PO. Espaço: torso.", "armadura"]
     ],
     mundanos: [

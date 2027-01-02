@@ -1,12 +1,25 @@
-<script src="../js/topo.js?v=202701020831" defer></script>
-<link rel="stylesheet" href="../css/diario.css?v=202701020831">
-<script src="../js/diario.js?v=202701020831" defer></script>
+<script src="../js/topo.js?v=202701020837" defer></script>
+<link rel="stylesheet" href="../css/diario.css?v=202701020837">
+<script src="../js/diario.js?v=202701020837" defer></script>
 
 # Diário de Gliese
 
 Campanha de D&D 3.5. Notas de Jairo, a partir do documento de apoio da mesa.
 
 > Mundo de **Gliese**. O grupo enfrenta a **Tríade** de demônios, que transforma o medo das pessoas num líquido negro usado como combustível maligno. A jornada passa por **Caminho dos Magos**, **Prismadú**, **Fiares** e pela cidade interplanar de **Sigil**, sob as bênçãos de **Bahamut**.
+
+## O mundo de Gliese
+
+<figure class="mapa" style="margin:0 0 18px">
+  <a href="../img/campanha/mapa-gliese-grade.jpg"><img src="../img/campanha/mapa-gliese-grade.jpg" alt="Mapa do plano Grade, em Gliese, com as zonas territoriais: Montanhas de Fogo, Floresta Negra, Floresta das Fadas, Cordilheiras Parede do Meio, Colinas da Calma, Monte da Cobra, Floresta Gigante e o Vale dos Wyvern" style="width:100%;height:auto;border-radius:8px"></a>
+  <figcaption style="font-size:13px;text-align:center;opacity:.8">Mapa do plano Grade, em Gliese. Toque para ampliar: dá para aproximar, afastar e arrastar.</figcaption>
+</figure>
+
+Gliese é um mundo com **um terço de água** — bem valioso — e um grande **deserto cravado no coração**, cercado de montanhas que barram as chuvas. O calendário local tem **dia de 20 horas, semana de 10 dias e ano de 60 semanas**, e o dia começa ao amanhecer.
+
+As zonas do plano incluem as **Montanhas de Fogo** (com a cidade itinerante dos gigantes do fogo), a **Floresta Negra** dos drows, a **Floresta das Fadas** das pixies, as **Cordilheiras Parede do Meio** dos duergar, as **Colinas da Calma** (com os athach e a cidade dos derro), o **Monte da Cobra** dos elfos da floresta, a **Floresta Gigante** defendida por entes e dragões verdes, e o **Vale dos Wyvern**, onde se escondem os kobolds. A cidade élfica de **Lue-othi**, o Portão do Enigma, guarda oito mil habitantes sob os templos de Corellon Larethian e Ehlonna.
+
+Tudo isso, e o tomo de lore citado na mesa, está nos materiais do mundo: [Planeta Gliese](../docs/gliese/planeta-gliese.pdf), [O Códice de Qilnar](../docs/gliese/codice-de-qilnar.pdf) e o [mapa em PDF](../docs/gliese/mapa-do-plano-grade.pdf).
 
 ## O grupo
 

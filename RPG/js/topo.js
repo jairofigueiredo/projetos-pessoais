@@ -6,7 +6,8 @@
     ebenus: [["Prelúdio", "personagens/ebenus/preludio.html"], ["Grimório", "grimorios/ebenus.html"], ["Notas", "personagens/ebenus/notas-da-ficha.html"], ["Forma Selvagem", "personagens/ebenus/forma-selvagem.html"], ["Evolução", "evolucao/ebenus.html"], ["Compras e itens mágicos", "compras/ebenus.html"], ["Campanha Eldravar", "campanhas/eldravar/"]],
     sunniva: [["Prelúdio", "personagens/sunniva/preludio.html"], ["Grimório", "grimorios/sunniva.html"], ["Notas", "personagens/sunniva/notas-da-ficha.html"], ["Campanha Eldravar", "campanhas/eldravar/"]],
     caelen: [["Grimório (livro de magias)", "grimorios/caelen.html"]],
-    snaga: [["Prelúdio", "personagens/snaga/preludio.html"], ["Notas", "personagens/snaga/notas-da-ficha.html"], ["Diário de Gliese", "diario/gliese.html"], ["Campanha Gliese", "campanhas/gliese/"]]
+    snaga: [["Prelúdio", "personagens/snaga/preludio.html"], ["Notas", "personagens/snaga/notas-da-ficha.html"], ["Diário de Gliese", "diario/gliese.html"], ["Campanha Gliese", "campanhas/gliese/"]],
+    vazraka: [["Prelúdio", "personagens/vazraka/preludio.html"], ["Notas", "personagens/vazraka/notas-da-ficha.html"], ["Diário de Gliese", "diario/gliese.html"], ["Campanha Gliese", "campanhas/gliese/"]]
   };
   // A que campanha pertence cada página de diário e de personagem.
   const CAMP = { "diario/gliese": ["Gliese", "gliese"], "diario/campanha": ["Eldravar", "eldravar"],

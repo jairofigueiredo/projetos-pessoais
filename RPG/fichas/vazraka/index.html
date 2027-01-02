@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ficha de Vazraka</title>
+<meta name="claude:search" content="Ficha de D&amp;D 3.5 de Vazraka Hunarvant, gnoma de Krynn barda nível 10 e peregrina da canção nível 2 na campanha Gliese: CA toque e surpresa, Fortitude/Reflexos/Vontade, Música de Bardo, magias conhecidas, habilidades similares à magia e o familiar Marley.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24160c;--soft:#6a5236;--paper:#fffdf6;--frame:#6e4f33;--rule:#caa96f;--bg:#e8d8b0;--good:#2f6b34;--bad:#9c2a1d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:14px}
+h1,h2,h3,h4,h5{font-family:"Barlow Condensed",sans-serif;margin:0}
+.page{background:var(--paper);border:10px solid var(--frame);border-radius:14px;padding:16px;margin:0 0 18px;box-shadow:0 2px 10px rgba(40,20,5,.2)}
+.b{border:7px double var(--frame);border-radius:9px;padding:8px 10px;background:var(--paper)}
+.t{display:block;font:700 12px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);border-bottom:1px solid var(--rule);margin-bottom:6px;padding-bottom:2px}
+.num{font:700 26px "Barlow Condensed",sans-serif;text-align:center;line-height:1}
+.l{display:block;font:600 10px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);text-align:center}
+.f{background:#fbf3df;border:1px solid var(--rule);border-radius:4px;padding:1px 5px;min-width:2.4em;display:inline-block}
+.head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;align-items:start}
+.rightcol{display:grid;gap:12px;align-content:start}
+.idgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.idgrid .full{grid-column:1/-1}
+.idgrid .w{font-weight:600}.idgrid .lab{font:600 10px "Barlow Condensed";text-transform:uppercase;color:var(--soft);display:block;letter-spacing:.04em}
+.namerow{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.tok{width:70px;height:70px;border-radius:50%;border:3px solid var(--frame);object-fit:cover;flex:none}
+.ca-box{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px;text-align:center;align-items:end}
+.ca-box .big .num{font-size:40px}
+.ca-brk{grid-column:1/-1;font-size:11px;color:var(--soft);text-align:center;border-top:1px solid var(--rule);margin-top:4px;padding-top:4px}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ab{position:relative;text-align:center}
+.ab .mod{font:700 30px "Barlow Condensed";display:block}
+.ab .val{font-size:13px;color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.save .num{font-size:30px}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+.stack{display:grid;gap:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--rule)}
+th{font:700 11px "Barlow Condensed";text-transform:uppercase;color:var(--soft)}
+td.n,th.n{text-align:center;white-space:nowrap}
+.manobras{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.manobras div{text-align:center;border:1px solid var(--rule);border-radius:6px;padding:4px}
+.hsm li{list-style:none;display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px dashed var(--rule)}
+.hsm ul{margin:0;padding:0}
+.hsm .nm{flex:1}.hsm .org{font-size:11px;color:var(--soft)}
+.uses{display:inline-flex;gap:3px;flex-wrap:wrap}
+.u{width:15px;height:15px;border:1.5px solid var(--frame);border-radius:50%;cursor:pointer;background:transparent;padding:0}
+.u.on{background:var(--bad)}
+.magias .circ{margin:0 0 6px}
+.magias h5{font-size:13px;color:var(--soft);border-bottom:1px solid var(--rule);margin-bottom:2px}
+.magias .lst{font-size:13px}
+.hpbar{height:14px;border:1.5px solid var(--frame);border-radius:8px;overflow:hidden;background:#e9dcbf}
+.hpbar>i{display:block;height:100%;background:linear-gradient(90deg,#8c1f13,#3f8f43);transition:width .2s}
+.btn{font:600 13px Barlow;border:1.5px solid var(--frame);border-radius:7px;background:var(--paper);color:var(--ink);padding:5px 10px;cursor:pointer;min-height:34px}
+.btn:hover{background:#4b3420;color:var(--paper)}
+.btn.good{border-color:var(--good)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+details.feat{border:1px solid var(--rule);border-radius:6px;margin:4px 0;background:#fbf3df}
+details.feat summary{cursor:pointer;padding:5px 8px;font-weight:600}
+details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
+.sk2{columns:2 230px;column-gap:14px}
+.sk2 .skrow{break-inside:avoid;display:flex;justify-content:space-between;border-bottom:1px dashed var(--rule);padding:2px 0;font-size:13px}
+.sk2 .skrow b{font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--soft)}
+.fig{max-width:300px;margin:0 auto}
+.fig img{width:100%;border-radius:8px;display:block}
+.ficha-links b{color:var(--soft)!important}
+@media(max-width:820px){.head{grid-template-columns:1fr}.cols{grid-template-columns:1fr!important}.grid6{grid-template-columns:repeat(3,1fr)}}
+@media print{body{background:#fff}.wrap{padding:0}.page{box-shadow:none;border-width:6px}.btn,.hpbar{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="page" aria-label="Página 1">
+  <div class="head">
+    <div class="b">
+      <span class="t">Identificação</span>
+      <div class="namerow">
+        <img class="tok" src="../../img/personagens/vazraka-token.png" alt="Token de Vazraka">
+        <div>
+          <div class="w" style="font:700 28px 'Barlow Condensed';line-height:1">Vazraka Hunarvant</div>
+          <div class="note">Gnoma de Krynn (Pequeno) · Humanoide · Caótica e Boa</div>
+        </div>
+      </div>
+      <div class="idgrid">
+        <div class="full"><span class="lab">Classes</span><div class="w">Barda 10 · Peregrina da Canção 2</div></div>
+        <div><span class="lab">NEP</span><div class="w">12 (DV 12)</div></div>
+        <div><span class="lab">Iniciativa</span><div class="w">+3</div></div>
+        <div><span class="lab">Deslocamento</span><div class="w">15 m</div></div>
+        <div><span class="lab">Espaço / Alcance</span><div class="w">1,5 / 1,5 m</div></div>
+        <div><span class="lab">Idiomas</span><div class="w">Comum, Gnômico, Solâmnico, Anão, Ergot</div></div>
+        <div><span class="lab">Campanha</span><div class="w"><a href="../../campanhas/gliese/">Gliese</a></div></div>
+      </div>
+    </div>
+
+    <div class="rightcol">
+      <div class="b">
+        <span class="t">Classe de Armadura</span>
+        <div class="ca-box">
+          <div class="big"><div class="num">27</div><span class="l">CA total</span></div>
+          <div><div class="num">17</div><span class="l">Toque</span></div>
+          <div><div class="num">23</div><span class="l">Surpresa</span></div>
+          <div class="ca-brk">+3 Des · +4 armadura · +4 escudo · +2 deflexão · +1 melhoria · +1 escudo melhoria · +1 tamanho · +1 velocidade</div>
+        </div>
+      </div>
+      <div class="b">
+        <span class="t">Pontos de vida</span>
+        <div class="row" style="justify-content:space-between"><span class="l" style="text-align:left">Atual / Máx</span><span><b id="hpa" style="font:700 22px 'Barlow Condensed'">78</b> / 78</span></div>
+        <div class="hpbar"><i id="hpbar" style="width:100%"></i></div>
+        <div class="row" style="margin-top:6px">
+          <input id="hpd" type="number" class="f" style="width:56px" placeholder="valor">
+          <button class="btn" id="bDano">Dano</button>
+          <button class="btn good" id="bCura">Cura</button>
+          <button class="btn" id="bFull" title="Voltar ao máximo">Máx</button>
+        </div>
+        <p class="note" style="margin:6px 0 0">12 Dados de Vida (78 PV) · Fortificação 25% (anula críticos e furtivos).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+    <div class="b">
+      <span class="t">Atributos</span>
+      <div class="grid6">
+        <div class="ab"><span class="mod">−1</span><span class="val">For 8</span></div>
+        <div class="ab"><span class="mod">+3</span><span class="val">Des 16</span></div>
+        <div class="ab"><span class="mod">+2</span><span class="val">Con 14</span></div>
+        <div class="ab"><span class="mod">+3</span><span class="val">Int 16</span></div>
+        <div class="ab"><span class="mod">+0</span><span class="val">Sab 10</span></div>
+        <div class="ab"><span class="mod">+5</span><span class="val">Car 21</span></div>
+      </div>
+      <p class="note" style="margin:8px 0 0">O Carisma 21 comanda as magias, a Música de Bardo e a maioria das perícias sociais.</p>
+    </div>
+    <div class="b">
+      <span class="t">Testes de resistência</span>
+      <div class="three save">
+        <div><div class="num">+6</div><span class="l">Fortitude</span></div>
+        <div><div class="num">+11</div><span class="l">Reflexos</span></div>
+        <div><div class="num">+10</div><span class="l">Vontade</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)">
+    <div class="b">
+      <span class="t">Conjuração</span>
+      <div class="three"><div><div class="num">+5</div><span class="l">Mod. Carisma</span></div><div><div class="num">+10</div><span class="l">Teste conjurador</span></div><div><div class="num">19</div><span class="l">CD 4º círculo</span></div></div>
+      <p class="note" style="margin:6px 0 0">CD das magias = 10 + círculo + 5. Conjura até o 4º círculo.</p>
+    </div>
+    <div class="b">
+      <span class="t">Ataque</span>
+      <table><thead><tr><th>Arma</th><th class="n">Ataque</th><th class="n">Dano</th></tr></thead>
+        <tbody><tr><td>Ataque desarmado</td><td class="n">+9 / +4</td><td class="n">1d2−1</td></tr></tbody></table>
+      <p class="note" style="margin:6px 0 0">Base de ataque +9. Vazraka luta com magia, canção e controle, não no corpo a corpo.</p>
+    </div>
+    <div class="b">
+      <span class="t">Manobras de combate</span>
+      <div class="manobras">
+        <div><div class="num">+4</div><span class="l">Agarrar</span></div>
+        <div><div class="num">+4</div><span class="l">Desarmar</span></div>
+        <div><div class="num">+4</div><span class="l">Quebrar</span></div>
+        <div><div class="num">−5</div><span class="l">Derrubar</span></div>
+        <div><div class="num">−5</div><span class="l">Encontrão</span></div>
+        <div><div class="num">+10</div><span class="l">Conjurador</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" aria-label="Página 2">
+  <div class="cols" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
+    <div class="b">
+      <span class="t">Música de Bardo <button class="btn" id="musReset" style="min-height:26px;padding:2px 8px;float:right">Novo dia</button></span>
+      <div class="row" style="margin-bottom:8px"><span class="l" style="text-align:left">Usos por dia</span><span class="uses" data-res="musica" data-max="12"></span></div>
+      <div id="cancoes"></div>
+    </div>
+    <div class="stack">
+      <div class="b hsm">
+        <span class="t">Habilidades similares à magia <button class="btn" id="hsmReset" style="min-height:26px;padding:2px 8px;float:right">Novo dia</button></span>
+        <ul id="hsmList"></ul>
+      </div>
+      <div class="b">
+        <span class="t">Qualidades especiais</span>
+        <ul style="margin:0;padding-left:16px;font-size:13px">
+          <li>Fortificação 25% (anula golpes críticos e furtivos)</li>
+          <li>Enlevo da Canção: ao usar música, +2 CA, +2 salvaguardas, RD 2/— e Movimentação Livre</li>
+          <li>Conjuração Melódica: conjura enquanto canta; usa Atuação no lugar de Concentração</li>
+          <li>Vínculo com Marley: Prontidão, vínculo empático e compartilhar magias</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+    <div class="b magias">
+      <span class="t">Magias de bardo conhecidas</span>
+      <div id="magList"></div>
+      <p class="note" style="margin:6px 0 0">Conjura espontaneamente as magias conhecidas, dentro dos espaços diários. CD por círculo: 0 → 15 · 1º → 16 · 2º → 17 · 3º → 18 · 4º → 19.</p>
+    </div>
+    <div class="b">
+      <span class="t">Marley, o familiar</span>
+      <div class="fig" style="max-width:190px"><img src="../../img/personagens/marley.png" alt="Marley, o cão gigante teleportador" style="width:100%;border-radius:8px"></div>
+      <p class="note" id="marleyTxt" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+</section>
+
+<section class="page" aria-label="Página 3">
+  <div class="cols" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+    <div class="stack">
+      <div class="b"><span class="t">Talentos e aptidões</span><div id="talList"></div></div>
+      <div class="b"><span class="t">Sinergias de perícia</span><ul id="sinList" style="margin:0;padding-left:16px;font-size:13px"></ul></div>
+    </div>
+    <div class="stack">
+      <div class="b"><div class="fig"><img src="../../img/personagens/vazraka.jpg" alt="Vazraka de corpo inteiro, gnoma ruiva com armadura azul e dourada e um banjo"></div></div>
+      <div class="b">
+        <span class="t">Perícias em destaque</span>
+        <div class="sk2">
+          <div class="skrow"><span>Atuação</span><b>+20</b></div>
+          <div class="skrow"><span>Conhecimento (Arcano)</span><b>+18</b></div>
+          <div class="skrow"><span>Concentração</span><b>+17</b></div>
+          <div class="skrow"><span>Diplomacia</span><b>+15</b></div>
+          <div class="skrow"><span>Profissão</span><b>+14</b></div>
+          <div class="skrow"><span>Usar Instrumento Mágico</span><b>+11</b></div>
+          <div class="skrow"><span>Ouvir</span><b>+11</b></div>
+          <div class="skrow"><span>Identificar Magia</span><b>+10</b></div>
+        </div>
+        <details class="feat" style="margin-top:8px"><summary>Todas as perícias</summary><div id="skAll"></div></details>
+        <p class="note" style="margin:6px 0 0">Os valores muito negativos (Natação, Saltar, Escalar…) vêm da penalidade de armadura e da carga; são os números do app.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cols" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+    <div class="b"><span class="t">Itens mágicos</span><div id="itensMag"></div></div>
+    <div class="b"><span class="t">Equipamento</span><ul id="itensMun" style="margin:0;padding-left:16px;font-size:13px"></ul></div>
+  </div>
+</section>
+
+</div>
+
+<script src="../../dados/vazraka.js?v=202701020853"></script>
+<script>
+(function(){
+  "use strict";
+  const P = window.VAZRAKA, K = "ficha-vazraka", $ = s => document.querySelector(s);
+  const load = () => { try { return JSON.parse(localStorage.getItem(K)||"{}"); } catch(e){ return {}; } };
+  let st = Object.assign({ hp: P.pvMax, res: {} }, load()); if (!st.res) st.res = {};
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch(e){} };
+
+  const hpa=$("#hpa"), hpbar=$("#hpbar");
+  const pintaHp=()=>{ hpa.textContent=st.hp; hpbar.style.width=Math.max(0,Math.min(100,st.hp/P.pvMax*100))+"%"; };
+  const dhp=n=>{ st.hp=Math.max(-20,Math.min(P.pvMax,st.hp+n)); pintaHp(); save(); };
+  $("#bDano").onclick=()=>{const v=parseInt($("#hpd").value,10);if(v)dhp(-Math.abs(v));$("#hpd").value="";};
+  $("#bCura").onclick=()=>{const v=parseInt($("#hpd").value,10);if(v)dhp(Math.abs(v));$("#hpd").value="";};
+  $("#bFull").onclick=()=>{st.hp=P.pvMax;pintaHp();save();};
+  pintaHp();
+
+  function pintaUsos(el){
+    const id=el.dataset.res,max=+el.dataset.max,usado=st.res[id]||0; el.innerHTML="";
+    for(let k=0;k<max;k++){const b=document.createElement("button");b.type="button";b.className="u"+(k<usado?" on":"");
+      b.onclick=()=>{st.res[id]=(k<usado)?k:k+1;save();pintaUsos(el);};el.appendChild(b);}
+  }
+  document.querySelectorAll(".uses[data-res]").forEach(pintaUsos);
+  $("#musReset").onclick=()=>{st.res.musica=0;save();document.querySelectorAll('.uses[data-res=musica]').forEach(pintaUsos);};
+
+  // Canções
+  $("#cancoes").innerHTML = P.cancoes.map(([n,d])=>`<details class="feat"><summary>${n}</summary><div>${d}</div></details>`).join("");
+
+  // HSM
+  $("#hsmList").innerHTML = P.hsm.map(h=>`<li><span class="nm">${h.nome} <span class="org">(${h.org}, NC ${h.nc})</span></span><span class="uses" data-res="hsm-${h.id}" data-max="${h.dia}"></span></li>`).join("");
+  document.querySelectorAll("#hsmList .uses").forEach(pintaUsos);
+  $("#hsmReset").onclick=()=>{Object.keys(st.res).forEach(k=>{if(k.startsWith("hsm-"))st.res[k]=0;});save();document.querySelectorAll("#hsmList .uses").forEach(pintaUsos);};
+
+  // Magias por círculo
+  $("#magList").innerHTML = P.magias.map(([c,ms])=>`<div class="circ"><h5>${c}º círculo</h5><div class="lst">${ms.join(" · ")}</div></div>`).join("");
+
+  // Talentos, sinergias, familiar, perícias, itens
+  $("#talList").innerHTML = P.talentos.map(t=>`<details class="feat"><summary>${t[0]}</summary><div>${t[1]}</div></details>`).join("");
+  $("#sinList").innerHTML = P.sinergias.map(s=>`<li>${s}</li>`).join("");
+  $("#marleyTxt").textContent = P.familiar.txt;
+  $("#skAll").innerHTML = '<div class="sk2">'+P.pericias.map(([n,v])=>`<div class="skrow"><span>${n}</span><b>${v>=0?"+":""}${v}</b></div>`).join("")+'</div>';
+  $("#itensMag").innerHTML = P.itens.magicos.map(([n,d])=>`<details class="feat"><summary>${n}</summary><div>${d}</div></details>`).join("");
+  $("#itensMun").innerHTML = P.itens.mundanos.map(x=>`<li>${x}</li>`).join("");
+})();
+</script>
+<script src="../../js/topo.js?v=202701020853"></script>
+</body>
+</html>

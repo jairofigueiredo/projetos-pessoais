@@ -73,19 +73,81 @@ window.VAZRAKA = {
   },
 
   itens: {
-    magicos: [
-      ["Armadura Parcial Dracônica +1", "Armadura média de metal dracônico, +1, com a habilidade Devoradora de Magias (absorve magias) e da Presença (+2 de Carisma, o que leva o Carisma dela a 21). Dá o +4 de armadura e o +1 de melhoria na CA.", "armadura"],
-      ["Escudo de Corpo +1 Animado, da Lentidão", "Escudo animado (flutua, libera as mãos) +1, com Fortificação Leve (25% de chance de anular golpes críticos e furtivos) e a magia Lentidão 3/dia (NC 5). Dá o +4 de escudo e o +1 de escudo melhoria na CA.", "escudo"],
-      ["Anel de Proteção +2", "+2 de deflexão na CA.", "corpo"],
-      ["Amuleto da Saúde +4", "+4 de Constituição (leva a Con a 14 e sustenta os 78 PV).", "corpo"],
-      ["Biwa da Calma", "Instrumento de corda. Ao tocar (Atuação CD 15), cria um efeito de Acalmar Emoções num raio de 9 m, mantido enquanto ela toca. É o instrumento principal dela.", "item"],
-      ["Dedal de Condição", "Ocupa o espaço das mãos. Concede a habilidade similar à magia Condição 1/dia (NC 12).", "corpo"],
-      ["Buraco Portátil", "Um buraco dobrável que guarda um grande volume num espaço extradimensional.", "item"],
-      ["Instrumentos de Ladrão e Canivete Suíço (obra-prima)", "Ferramentas de abrir fechaduras e desarmar armadilhas, de qualidade obra-prima.", "item"]
+    "magicos": [
+      {
+        "id": "armadura",
+        "n": "Armadura Parcial Dracônica +1",
+        "k": "Armadura",
+        "d": "Armadura média de metal dracônico, +1, com a habilidade Devoradora de Magias (absorve magias) e da Presença (+2 de Carisma, o que leva o Carisma dela a 21). Dá o +4 de armadura e o +1 de melhoria na CA."
+      },
+      {
+        "id": "escudo",
+        "n": "Escudo de Corpo +1 Animado, da Lentidão",
+        "k": "Escudo",
+        "d": "Escudo animado (flutua, libera as mãos) +1, com Fortificação Leve (25% de chance de anular golpes críticos e furtivos) e a magia Lentidão 3/dia (NC 5). Dá o +4 de escudo e o +1 de escudo melhoria na CA."
+      },
+      {
+        "id": "anel",
+        "n": "Anel de Proteção +2",
+        "k": "Item mágico",
+        "d": "+2 de deflexão na CA."
+      },
+      {
+        "id": "amuleto",
+        "n": "Amuleto da Saúde +4",
+        "k": "Item mágico",
+        "d": "+4 de Constituição (leva a Con a 14 e sustenta os 78 PV)."
+      },
+      {
+        "id": "biwa",
+        "n": "Biwa da Calma",
+        "k": "Item",
+        "d": "Instrumento de corda. Ao tocar (Atuação CD 15), cria um efeito de Acalmar Emoções num raio de 9 m, mantido enquanto ela toca. É o instrumento principal dela."
+      },
+      {
+        "id": "dedal",
+        "n": "Dedal de Condição",
+        "k": "Item mágico",
+        "d": "Ocupa o espaço das mãos. Concede a habilidade similar à magia Condição 1/dia (NC 12)."
+      },
+      {
+        "id": "buraco",
+        "n": "Buraco Portátil",
+        "k": "Item",
+        "d": "Um buraco dobrável que guarda um grande volume num espaço extradimensional."
+      },
+      {
+        "id": "ladrao",
+        "n": "Instrumentos de Ladrão e Canivete Suíço (obra-prima)",
+        "k": "Item",
+        "d": "Ferramentas de abrir fechaduras e desarmar armadilhas, de qualidade obra-prima."
+      }
     ],
-    mundanos: [
-      "Bolsa de componentes de magia", "Escrivaninha portátil", "Ferramentas de artesão (obra-prima)",
-      "Sela militar exótica", "4 poções de Curar Ferimentos Leves", "Carne (20 pedaços, para Marley)"
+    "equip": [
+      {
+        "id": "banjo",
+        "n": "Banjo"
+      },
+      {
+        "id": "bolsa-comp",
+        "n": "Bolsa de componentes de magia"
+      },
+      {
+        "id": "escrivaninha",
+        "n": "Escrivaninha portátil"
+      },
+      {
+        "id": "ferramentas",
+        "n": "Ferramentas de artesão (obra-prima)"
+      },
+      {
+        "id": "sela-exotica",
+        "n": "Sela militar exótica"
+      },
+      {
+        "id": "pocao",
+        "n": "4 poções de Curar Ferimentos Leves"
+      }
     ]
   }
 };

@@ -1,12 +1,21 @@
-<script src="../js/topo.js?v=202701020841" defer></script>
-<link rel="stylesheet" href="../css/diario.css?v=202701020841">
-<script src="../js/diario.js?v=202701020841" defer></script>
+<script src="../js/topo.js?v=202701020843" defer></script>
+<link rel="stylesheet" href="../css/diario.css?v=202701020843">
+<script src="../js/diario.js?v=202701020843" defer></script>
 
 # Diário de Gliese
 
 Campanha de D&D 3.5. Notas de Jairo, a partir do documento de apoio da mesa.
 
 > Mundo de **Gliese**. O grupo enfrenta a **Tríade** de demônios, que transforma o medo das pessoas num líquido negro usado como combustível maligno. A jornada passa por **Caminho dos Magos**, **Prismadú**, **Fiares** e pela cidade interplanar de **Sigil**, sob as bênçãos de **Bahamut**.
+
+## Onde o grupo está agora: Santuário
+
+O grupo está, neste momento, em **outro plano: Santuário**, perto do Acampamento das Foras (Rogue Encampment), na região de Khanduras, entre Tristram e o Mosteiro.
+
+<figure class="mapa" style="margin:0 0 18px">
+  <a href="../img/campanha/mapa-sanctuary.jpg"><img src="../img/campanha/mapa-sanctuary.jpg" alt="Mapa de Santuário, com Khanduras, Aranoch, Kehjistan, Scosglen, as Estepes Secas, Hawezar, Kurast e as Ilhas Skovos" style="width:100%;height:auto;border-radius:8px"></a>
+  <figcaption style="font-size:13px;text-align:center;opacity:.8">Santuário, o plano onde o grupo está agora. Toque para ampliar: dá para aproximar, afastar e arrastar.</figcaption>
+</figure>
 
 ## O mundo de Gliese
 

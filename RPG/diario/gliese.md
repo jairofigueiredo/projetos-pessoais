@@ -1,6 +1,6 @@
-<script src="../js/topo.js?v=202701020843" defer></script>
-<link rel="stylesheet" href="../css/diario.css?v=202701020843">
-<script src="../js/diario.js?v=202701020843" defer></script>
+<script src="../js/topo.js?v=202701020845" defer></script>
+<link rel="stylesheet" href="../css/diario.css?v=202701020845">
+<script src="../js/diario.js?v=202701020845" defer></script>
 
 # Diário de Gliese
 
@@ -18,6 +18,11 @@ O grupo está, neste momento, em **outro plano: Santuário**, perto do Acampamen
 </figure>
 
 ## O mundo de Gliese
+
+<figure class="mapa" style="margin:0 0 18px">
+  <a href="../img/campanha/gliese-planeta.jpg"><img src="../img/campanha/gliese-planeta.jpg" alt="O planeta Gliese visto do espaço: um mundo de continentes verdes, um grande deserto central e mares azuis" style="width:100%;height:auto;border-radius:8px"></a>
+  <figcaption style="font-size:13px;text-align:center;opacity:.8">Gliese vista do espaço. Toque para ampliar.</figcaption>
+</figure>
 
 <figure class="mapa" style="margin:0 0 18px">
   <a href="../img/campanha/mapa-gliese-grade.jpg"><img src="../img/campanha/mapa-gliese-grade.jpg" alt="Mapa do plano Grade, em Gliese, com as zonas territoriais: Montanhas de Fogo, Floresta Negra, Floresta das Fadas, Cordilheiras Parede do Meio, Colinas da Calma, Monte da Cobra, Floresta Gigante e o Vale dos Wyvern" style="width:100%;height:auto;border-radius:8px"></a>

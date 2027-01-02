@@ -1,6 +1,6 @@
-<script src="../../js/topo.js?v=202701020843" defer></script>
-<link rel="stylesheet" href="../../css/diario.css?v=202701020843">
-<script src="../../js/diario.js?v=202701020843" defer></script>
+<script src="../../js/topo.js?v=202701020845" defer></script>
+<link rel="stylesheet" href="../../css/diario.css?v=202701020845">
+<script src="../../js/diario.js?v=202701020845" defer></script>
 # Prelúdio de Vazraka Hunarvant
 
 Personagem de Jairo. Campanha de Gliese (D&D 3.5).

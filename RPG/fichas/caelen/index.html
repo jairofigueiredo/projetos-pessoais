@@ -203,7 +203,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .prodv{font:700 26px "Barlow Condensed",sans-serif;min-width:2.2em;text-align:center}
 .prodbtn{display:block;width:100%;margin-top:8px;font:600 13px Barlow,sans-serif;min-height:36px;border:2px solid var(--frame);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
 </style>
-<link rel="stylesheet" href="../../css/pergaminho.css?v=202701020843">
+<link rel="stylesheet" href="../../css/pergaminho.css?v=202701020845">
 
 <div class="wrap">
 
@@ -419,8 +419,8 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 </div>
 
-<script src="../../dados/feras.js?v=202701020843"></script>
-<script src="../../dados/feras-todas.js?v=202701020843"></script>
+<script src="../../dados/feras.js?v=202701020845"></script>
+<script src="../../dados/feras-todas.js?v=202701020845"></script>
 <script>
 {
   const PB=4,AB=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
@@ -533,7 +533,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   document.getElementById("attList").innerHTML=[0,1,2].map(i=>att[i]?`<li><i class="dia on"></i>${esc(att[i].n)}</li>`:`<li><i class="dia"></i><span class="f" contenteditable data-k="att${i+1}" data-ph="vazio"></span></li>`).join("");
 }
 </script>
-<script src="../../dados/grimorio-caelen.js?v=202701020843"></script>
+<script src="../../dados/grimorio-caelen.js?v=202701020845"></script>
 <script>
 {
   const S=[
@@ -806,13 +806,13 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 })();
 </script>
 <script>window.FICHA_ID="caelen"</script>
-<script src="../../js/estado.js?v=202701020843"></script>
-<script src="../../dados/invocacoes.js?v=202701020843"></script>
-<script src="../../dados/caelen.js?v=202701020843"></script>
-<script src="../../js/ferramentas.js?v=202701020843"></script>
-<script src="../../js/magia-info.js?v=202701020843"></script>
-<script src="../../js/rituais.js?v=202701020843"></script>
-<script src="../../js/conjurar.js?v=202701020843"></script>
+<script src="../../js/estado.js?v=202701020845"></script>
+<script src="../../dados/invocacoes.js?v=202701020845"></script>
+<script src="../../dados/caelen.js?v=202701020845"></script>
+<script src="../../js/ferramentas.js?v=202701020845"></script>
+<script src="../../js/magia-info.js?v=202701020845"></script>
+<script src="../../js/rituais.js?v=202701020845"></script>
+<script src="../../js/conjurar.js?v=202701020845"></script>
 <script>
 // Coloca o seletor de forma, o simulador, o painel de PV e o estado no topo da página 2.
 (function(){const pg=document.querySelectorAll("section.page");if(pg.length<2)return;
@@ -825,7 +825,7 @@ document.querySelectorAll(".ferr").forEach(e=>w.appendChild(e));const es=documen
  b.addEventListener("click",()=>{const f=[...document.querySelectorAll(".prodv")];
   f.forEach(x=>{x.textContent=String(1+Math.floor(Math.random()*20));x.dispatchEvent(new Event("input"))});});})();
 </script>
-<script src="../../js/topo.js?v=202701020843"></script>
-<script src="../../js/organizar.js?v=202701020843"></script>
+<script src="../../js/topo.js?v=202701020845"></script>
+<script src="../../js/organizar.js?v=202701020845"></script>
 </body>
 </html>

@@ -20,14 +20,16 @@ h1,h2,h3,h4,h5{font-family:"Barlow Condensed",sans-serif;margin:0}
 .l{display:block;font:600 10px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);text-align:center}
 .f{background:#fbf3df;border:1px solid var(--rule);border-radius:4px;padding:1px 5px;min-width:2.4em;display:inline-block}
 .f[contenteditable]:focus{outline:2px solid #1f5f8b}
-.head{display:grid;grid-template-columns:minmax(0,2.4fr) 96px 120px minmax(0,1.5fr);gap:10px;align-items:stretch}
-.idgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 12px}
+.head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;align-items:start}
+.rightcol{display:grid;gap:12px;align-content:start}
+.idgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
 .idgrid .full{grid-column:1/-1}
 .idgrid .w{font-weight:600}.idgrid .lab{font:600 10px "Barlow Condensed";text-transform:uppercase;color:var(--soft);display:block;letter-spacing:.04em}
-.tok{width:90px;height:90px;border-radius:50%;border:3px solid var(--frame);object-fit:cover;display:block;margin:0 auto}
-.ca-box{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;text-align:center}
-.ca-box .big{grid-column:1/-1}
-.ca-box .big .num{font-size:44px}
+.namerow{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.tok{width:70px;height:70px;border-radius:50%;border:3px solid var(--frame);object-fit:cover;flex:none}
+.ca-box{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px;text-align:center;align-items:end}
+.ca-box .big .num{font-size:40px}
+.ca-brk{grid-column:1/-1;font-size:11px;color:var(--soft);text-align:center;border-top:1px solid var(--rule);margin-top:4px;padding-top:4px}
 .grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .ab{position:relative;text-align:center}
 .ab .mod{font:700 30px "Barlow Condensed";display:block}
@@ -71,7 +73,8 @@ details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
 .fig{max-width:300px;margin:0 auto}
 .fig img{width:100%;border-radius:8px;display:block}
 .tag{display:inline-block;font:600 11px "Barlow Condensed";text-transform:uppercase;background:#4b3420;color:var(--paper);border-radius:4px;padding:2px 7px}
-@media(max-width:820px){.head{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.grid6{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){.head{grid-template-columns:1fr}.cols{grid-template-columns:1fr!important}.grid6{grid-template-columns:repeat(3,1fr)}}
+.ficha-links b{color:var(--soft)!important}
 @media print{body{background:#fff}.wrap{padding:0}.page{box-shadow:none;border-width:6px}.btn,.hpbar{display:none}}
 </style>
 </head>
@@ -82,47 +85,47 @@ details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
   <div class="head">
     <div class="b">
       <span class="t">Identificação</span>
+      <div class="namerow">
+        <img class="tok" src="../../img/personagens/snaga-token.png" alt="Token de Snaga">
+        <div>
+          <div class="w" style="font:700 30px 'Barlow Condensed';line-height:1">Snaga</div>
+          <div class="note">Humano · Extra-Planar (Médio, Meio-Celestial) · Caótico e Bom</div>
+        </div>
+      </div>
       <div class="idgrid">
-        <div class="full"><span class="lab">Personagem</span><div class="w" style="font:700 26px 'Barlow Condensed'">Snaga</div></div>
-        <div class="full"><span class="lab">Raça / Tipo</span><div class="w">Humano · Extra-Planar (Médio, Meio-Celestial)</div></div>
         <div class="full"><span class="lab">Classes</span><div class="w">Bárbaro 6 · Bárbaro Frenético 7 · Guerreiro 1</div></div>
-        <div><span class="lab">NEP</span><div class="w">18</div></div>
-        <div><span class="lab">DV / Ajuste</span><div class="w">14 + 4</div></div>
-        <div><span class="lab">Tendência</span><div class="w">Caótico e Bom</div></div>
-        <div><span class="lab">Espaço / Alcance</span><div class="w">1,5 / 1,5 m</div></div>
+        <div><span class="lab">NEP</span><div class="w">18 (DV 14 + ajuste 4)</div></div>
         <div><span class="lab">Iniciativa</span><div class="w">+2</div></div>
         <div><span class="lab">Deslocamento</span><div class="w">12 m · Voo 12 m (boa)</div></div>
-        <div class="full"><span class="lab">Idiomas</span><div class="w">Comum, e mais dois a escolher</div></div>
-        <div class="full"><span class="lab">Campanha</span><div class="w"><a href="../../campanhas/gliese/">Gliese</a> (D&amp;D 3.5)</div></div>
+        <div><span class="lab">Espaço / Alcance</span><div class="w">1,5 / 1,5 m</div></div>
+        <div><span class="lab">Idiomas</span><div class="w">Comum + 2 a escolher</div></div>
+        <div><span class="lab">Campanha</span><div class="w"><a href="../../campanhas/gliese/">Gliese</a></div></div>
       </div>
     </div>
 
-    <div class="b" style="display:flex;flex-direction:column;justify-content:center">
-      <img class="tok" src="../../img/personagens/snaga-token.png" alt="Token de Snaga">
-      <span class="l" style="margin-top:6px">Meio-Celestial</span>
-    </div>
-
-    <div class="b">
-      <span class="t">Classe de Armadura</span>
-      <div class="ca-box">
-        <div class="big"><div class="num">22</div><span class="l">CA total</span></div>
-        <div><div class="num">12</div><span class="l">Toque</span></div>
-        <div><div class="num">20</div><span class="l">Surpresa</span></div>
-        <div style="grid-column:1/-1"><span class="note">+2 Des, +3 armadura, +4 escudo, +1 melhoria, +1 natural, +1 escudo melhoria</span></div>
+    <div class="rightcol">
+      <div class="b">
+        <span class="t">Classe de Armadura</span>
+        <div class="ca-box">
+          <div class="big"><div class="num">22</div><span class="l">CA total</span></div>
+          <div><div class="num">12</div><span class="l">Toque</span></div>
+          <div><div class="num">20</div><span class="l">Surpresa</span></div>
+          <div class="ca-brk">+2 Des · +3 armadura · +4 escudo · +1 melhoria · +1 natural · +1 escudo melhoria</div>
+        </div>
       </div>
-    </div>
 
-    <div class="b">
-      <span class="t">Pontos de vida</span>
-      <div class="row" style="justify-content:space-between"><span class="l" style="text-align:left">Atual / Máx</span><span><b id="hpa" style="font:700 22px 'Barlow Condensed'">270</b> / 270</span></div>
-      <div class="hpbar"><i id="hpbar" style="width:100%"></i></div>
-      <div class="row" style="margin-top:6px">
-        <input id="hpd" type="number" class="f" style="width:56px" placeholder="valor">
-        <button class="btn" id="bDano">Dano</button>
-        <button class="btn good" id="bCura">Cura</button>
-        <button class="btn" id="bFull" title="Voltar ao máximo">Máx</button>
+      <div class="b">
+        <span class="t">Pontos de vida</span>
+        <div class="row" style="justify-content:space-between"><span class="l" style="text-align:left">Atual / Máx</span><span><b id="hpa" style="font:700 22px 'Barlow Condensed'">270</b> / 270</span></div>
+        <div class="hpbar"><i id="hpbar" style="width:100%"></i></div>
+        <div class="row" style="margin-top:6px">
+          <input id="hpd" type="number" class="f" style="width:56px" placeholder="valor">
+          <button class="btn" id="bDano">Dano</button>
+          <button class="btn good" id="bCura">Cura</button>
+          <button class="btn" id="bFull" title="Voltar ao máximo">Máx</button>
+        </div>
+        <p class="note" style="margin:6px 0 0">14 Dados de Vida (270 PV) · RD 10/mágica.</p>
       </div>
-      <p class="note" style="margin:6px 0 0">Dados de Vida 14d (270 PV). RD 10/mágica.</p>
     </div>
   </div>
 
@@ -161,7 +164,7 @@ details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
           <tr><td>Ataque desarmado</td><td class="n">+19 / +14 / +9</td><td class="n">1d3+4</td><td class="n">20 / ×2 (2d3+8)</td><td></td></tr>
         </tbody>
       </table>
-      <p class="note" style="margin:6px 0 0">Base de ataque +14. Com Ataque Poderoso (duas mãos), cada −1 no ataque vira +2 no dano (+3 com Ataque Poderoso Aprimorado). Itens mágicos entram quando o Jairo colar.</p>
+      <p class="note" style="margin:6px 0 0">Base de ataque +14. Com Ataque Poderoso (duas mãos), cada −1 no ataque vira +2 no dano (+3 com Ataque Poderoso Aprimorado). Os bônus dos itens já estão somados nestes números.</p>
     </div>
     <div class="b">
       <span class="t">Manobras de combate</span>
@@ -282,7 +285,8 @@ details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
 
 </div>
 
-<script src="../../dados/snaga.js?v=202701020837"></script>
+<script src="../../dados/snaga.js?v=202701020841"></script>
+<script src="../../js/topo.js?v=202701020841"></script>
 <script>
 (function(){
   "use strict";

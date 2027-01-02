@@ -266,7 +266,9 @@ details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
         <span class="sub">Sacrificar</span>
         <input type="number" id="sacHp" class="f" style="width:56px" min="2" max="10" step="2" value="10">
         <span class="sub">PV →</span><b id="sacDmg">+5d6</b>
-        <button class="btn sm" id="sacDo">Aplicar (tira PV)</button>
+        <button class="btn sm" id="sacDo">Aplicar (tira PV, soma no dano)</button>
+        <span id="sacAtivo" class="tag" style="display:none"></span>
+        <button class="btn sm" id="sacLimpar" style="display:none">Limpar dados</button>
       </div>
     </div>
   </div>
@@ -301,16 +303,20 @@ details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
     <span class="t">Fúria Sanguínea (treinamento de Tryndamere, Bahamut)</span>
     <div class="cols" style="grid-template-columns:1fr 1fr;margin-top:0">
       <div>
-        <div class="row" style="justify-content:space-between"><span class="l" style="text-align:left">Pontos de Carga (gasta para ativar)</span><button class="btn sm" id="cargaReset">Zerar</button></div>
-        <div class="dots charge" data-res="carga" data-max="13" style="margin:6px 0"></div>
+        <div class="row" style="justify-content:space-between"><span class="l" style="text-align:left">Pontos de Carga disponíveis</span><span class="row"><button class="btn sm" id="cargaFull" title="Encher ao máximo (novo dia)">Encher</button><button class="btn sm" id="cargaReset">Zerar</button></span></div>
+        <div class="dots charge" id="cargaDots" style="margin:6px 0"></div>
+        <div class="row" style="margin:2px 0 8px"><span class="sub">Máx (= nível)</span><input type="number" id="cargaMaxInp" class="f" style="width:54px" min="1" max="40"></div>
         <div class="row" style="justify-content:space-between"><span class="l" style="text-align:left">Pontos Sanguíneos (máx. 5)</span><button class="btn sm" id="sangReset">Zerar</button></div>
         <div class="dots blood" data-res="sangue" data-max="5" style="margin:6px 0"></div>
-        <p class="note">Cada ponto sanguíneo <b>soma ao dano</b> (já entra no painel, somado por último). No 5º ponto, a margem de crítico cai em 1.</p>
+        <p class="note">Cada ponto sanguíneo <b>soma ao dano</b> (entra no painel, por último). No 5º ponto, a margem de crítico cai em 1 (19/×3).</p>
       </div>
       <div style="font-size:13px">
-        <p><b>Fúria Sanguínea</b> — custo 1 carga · ação livre · dura metade dos DV em rodadas. A cada ponto sanguíneo, +dano; ação instantânea para gastar os pontos e curar 2 PV por ponto.</p>
-        <p><b>Fúria sem fim</b> — custo 5 cargas · ação livre. A cada ataque certo, recupera 1 PV por ponto sanguíneo; na ativação e a cada início de turno, recupera ⅓ dos DV em PV; cada ponto sanguíneo soma ao dano.</p>
-        <p class="note">Detalhes completos nas <a href="../../personagens/snaga/notas-da-ficha.html">anotações da ficha</a>.</p>
+        <div class="row" style="gap:8px"><button class="btn good" id="ativSang">Ativar Fúria Sanguínea (−1 carga)</button></div>
+        <p style="margin:4px 0 8px"><b>Fúria Sanguínea</b> — ação livre · dura ½ dos DV (<span id="durSangN">7</span> rodadas). Ganha 1 ponto sanguíneo por ataque certo (máx. 5); cada ponto soma ao dano; ação instantânea para gastar os pontos e curar 2 PV por ponto. <span id="estSang" class="tag" style="display:none">ativa</span></p>
+        <div class="row" style="gap:8px"><button class="btn good" id="ativSemFim">Ativar Fúria sem fim (−5 cargas)</button></div>
+        <p style="margin:4px 0 0"><b>Fúria sem fim</b> — ação livre · dura ½ dos DV. A cada ataque certo, recupera 1 PV por ponto sanguíneo; na ativação e a cada início de turno, recupera ⅓ dos DV (<span id="terco">4</span> PV). <span id="estSemFim" class="tag" style="display:none">ativa</span></p>
+        <div class="row" style="margin-top:6px"><span class="durcard" style="padding:4px 8px"><span class="l">Rodadas</span> <b id="durBloodN">—</b></span><button class="btn sm" id="bloodNext">−1 rod (início de turno)</button><button class="btn sm" id="bloodOff">Encerrar</button></div>
+        <p class="note" style="margin:6px 0 0">Detalhes nas <a href="../../personagens/snaga/notas-da-ficha.html">anotações da ficha</a>.</p>
       </div>
     </div>
   </div>
@@ -362,8 +368,8 @@ details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
 
 </div>
 
-<script src="../../dados/snaga.js?v=202701020926"></script>
-<script src="../../js/topo.js?v=202701020926"></script>
+<script src="../../dados/snaga.js?v=202701020942"></script>
+<script src="../../js/topo.js?v=202701020942"></script>
 <script>
 (function(){
   "use strict";
@@ -373,12 +379,15 @@ details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
   const sg = n => (n>=0?"+":"")+n;
   const load = () => { try { return JSON.parse(localStorage.getItem(K)||"{}"); } catch(e){ return {}; } };
-  let st = Object.assign({ hp: P.pvMax, res: {}, cond:{}, dur:{} }, load());
-  if(!st.res) st.res={}; if(!st.dur) st.dur={};
-  st.cond = Object.assign({furia:false,frenesi:false,investida:false,pa:0,mald:{amt:0,alvo:"for"},def:"none",
+  let st = Object.assign({ hp: P.pvMax, res: {}, cond:{}, dur:{}, blood:{} }, load());
+  if(!st.res) st.res={}; if(!st.dur) st.dur={}; if(!st.blood) st.blood={};
+  st.cond = Object.assign({furia:false,frenesi:false,investida:false,pa:0,mald:{amt:0,alvo:"for"},def:"none",sacDice:0,
     buffs:{inspirar:false,velocidade:false,heroismo:false,bencao:false,ajuda:false,aura:false}}, st.cond||{});
   if(!st.cond.mald) st.cond.mald={amt:0,alvo:"for"};
   if(!st.cond.buffs) st.cond.buffs={};
+  if(st.cond.sacDice==null) st.cond.sacDice=0;
+  if(st.cargaMax==null) st.cargaMax=C.nivel;
+  const TERCO = Math.floor(C.hd/3), METADE = Math.floor(C.hd/2);
   const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch(e){} };
 
   const NOMES={for:"For",des:"Des",con:"Con",int:"Int",sab:"Sab",car:"Car"};
@@ -470,21 +479,23 @@ details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
     $("#desloc").textContent = cd.buffs.velocidade ? "21 m · Voo 21 m (boa) — Velocidade" : "12 m · Voo 12 m (boa)";
     // ataques
     const crit = C.weapon.crit + (at.sangue>=5?" (margem −1: 19/×3)":"");
+    const sac = st.cond.sacDice||0;
+    const sacTxt = sac? ` +${sac}d6` : "";   // Sacrifício Divino (dano sagrado, não multiplica no crítico)
     let rows="";
     if(cd.investida){
       // investida: um ataque. Valorosa dobra o dano; Investida Poderosa soma 2×ForMod
       const diceN = parseInt(C.weapon.dice), diceF = C.weapon.dice.split("d")[1];
       const dobroDice = (diceN*2)+"d"+diceF;
-      const dobroFlat = at.dmgFlat*2 + 2*at.str; // 2×(mods) + 2×ForMod (Investida Poderosa), sangue fica fora
+      const dobroFlat = at.dmgFlat*2 + 2*at.str; // 2×(mods) + 2×ForMod (Investida Poderosa)
       const flatSemSangue = dobroFlat - at.sangue*2 + at.sangue; // sangue entra 1×, não dobrado
-      rows += `<tr><td>Ira de Bahamut <span class="tag">investida</span></td><td class="n">${sg(C.bbaIter[0]+at.baseToHitIra)}</td><td class="n">${dobroDice}${sg(flatSemSangue)}</td><td class="n">${crit}</td></tr>`;
+      rows += `<tr><td>Ira de Bahamut <span class="tag">investida</span></td><td class="n">${sg(C.bbaIter[0]+at.baseToHitIra)}</td><td class="n">${dobroDice}${sg(flatSemSangue)}${sacTxt}</td><td class="n">${crit}</td></tr>`;
       $("#atkCtx").textContent="(investida: ataque único, dano dobrado pela arma Valorosa + 2×Força da Investida Poderosa)";
     } else {
       const extra=(cd.frenesi?1:0)+(cd.buffs.velocidade?1:0);
       const lista=iterList(C.bbaIter[0]+at.baseToHitIra, extra).map(sg).join(" / ");
       const listaUn=iterList(C.bbaIter[0]+at.baseToHitUn, extra).map(sg).join(" / ");
-      rows += `<tr><td>${esc(C.weapon.nome)}</td><td class="n">${lista}</td><td class="n">${C.weapon.dice}${sg(at.dmgFlat)}</td><td class="n">${crit}</td></tr>`;
-      rows += `<tr><td>${esc(C.unarmed.nome)}</td><td class="n">${listaUn}</td><td class="n">${C.unarmed.dice}${sg(at.str)}</td><td class="n">${C.unarmed.crit}</td></tr>`;
+      rows += `<tr><td>${esc(C.weapon.nome)}</td><td class="n">${lista}</td><td class="n">${C.weapon.dice}${sg(at.dmgFlat)}${sacTxt}</td><td class="n">${crit}</td></tr>`;
+      rows += `<tr><td>${esc(C.unarmed.nome)}</td><td class="n">${listaUn}</td><td class="n">${C.unarmed.dice}${sg(at.str)}${sacTxt}</td><td class="n">${C.unarmed.crit}</td></tr>`;
       $("#atkCtx").textContent = extra?`(+${extra} ataque${extra>1?"s":""} extra no ataque total)`:"";
     }
     $("#atk").innerHTML=rows;
@@ -504,7 +515,12 @@ details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
     if(cd.def==="total")chips.push(`<span class="chip pen">Defesa total</span>`);
     const bn={inspirar:"Inspirar Coragem",velocidade:"Velocidade",heroismo:"Heroísmo",bencao:"Benção",ajuda:"Ajuda",aura:"Aura Sagrada"};
     for(const k in bn) if(cd.buffs[k]) chips.push(`<span class="chip buff">${bn[k]}</span>`);
+    if(sac>0)chips.push(`<span class="chip">Sacrifício Divino +${sac}d6</span>`);
+    if(st.blood.sf)chips.push(`<span class="chip">Fúria sem fim</span>`);
+    else if(st.blood.on)chips.push(`<span class="chip">Fúria Sanguínea</span>`);
     $("#chips").innerHTML = chips.length?chips.join(""):`<span class="note">Nenhuma condição ativa — números base.</span>`;
+    const sacEl=$("#sacAtivo"), sacBtn=$("#sacLimpar");
+    if(sacEl){ if(sac>0){sacEl.style.display="";sacEl.textContent="ativo: +"+sac+"d6 no próximo ataque";sacBtn.style.display="";} else {sacEl.style.display="none";sacBtn.style.display="none";} }
     // durações previstas
     const rod = 3 + A.con.mod;
     $("#durFuriaN").textContent = cd.furia? rod : "—";
@@ -553,7 +569,6 @@ details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
   // ===== Sacrifício Divino =====
   function updSac(){ let hp=Math.max(2,Math.min(10, +$("#sacHp").value||0)); if(hp%2)hp--; $("#sacHp").value=hp; $("#sacDmg").textContent="+"+(hp/2)+"d6"; }
   $("#sacHp").oninput=updSac; updSac();
-  $("#sacDo").onclick=()=>{ const hp=+$("#sacHp").value; dhp(-hp); };
 
   // ===== durações (contadores) =====
   function durTxt(key){
@@ -593,8 +608,52 @@ details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
       b.onclick=()=>{st.res[id]=(k<v)?k:k+1;save();pintaDots(el);if(id==="sangue")render();};el.appendChild(b);}
   }
   document.querySelectorAll(".dots[data-res]").forEach(pintaDots);
-  $("#cargaReset").onclick=()=>{st.res.carga=0;save();document.querySelectorAll('.dots[data-res=carga]').forEach(pintaDots);};
   $("#sangReset").onclick=()=>{st.res.sangue=0;save();document.querySelectorAll('.dots[data-res=sangue]').forEach(pintaDots);render();};
+
+  // ===== Pontos de Carga (disponíveis, máx = nível, editável) =====
+  function pintaCarga(){
+    const el=$("#cargaDots"), max=st.cargaMax, v=Math.min(st.res.carga||0,max); el.innerHTML="";
+    for(let k=0;k<max;k++){const b=document.createElement("button");b.type="button";b.className="d"+(k<v?" on":"");b.textContent=k+1;
+      b.onclick=()=>{st.res.carga=(k<v)?k:k+1;save();pintaCarga();};el.appendChild(b);}
+    $("#cargaMaxInp").value=st.cargaMax;
+  }
+  pintaCarga();
+  $("#cargaFull").onclick=()=>{st.res.carga=st.cargaMax;save();pintaCarga();};
+  $("#cargaReset").onclick=()=>{st.res.carga=0;save();pintaCarga();};
+  $("#cargaMaxInp").onchange=()=>{let m=Math.max(1,Math.min(40,+$("#cargaMaxInp").value||C.nivel));st.cargaMax=m;if((st.res.carga||0)>m)st.res.carga=m;save();pintaCarga();};
+
+  // ===== Fúria Sanguínea / Fúria sem fim =====
+  $("#durSangN").textContent=METADE; $("#terco").textContent=TERCO;
+  function pintaBlood(){
+    $("#estSang").style.display = (st.blood.on&&!st.blood.sf)?"":"none";
+    $("#estSemFim").style.display = st.blood.sf?"":"none";
+    const d=st.dur.blood;
+    $("#durBloodN").textContent = (d&&d.r!=null)? (d.r+(d.r===1?" rod":" rods")) : "—";
+  }
+  function ativarBlood(custo, semFim){
+    const disp=st.res.carga||0;
+    if(disp<custo){ alert("Cargas insuficientes: precisa de "+custo+" e você tem "+disp+"."); return; }
+    st.res.carga=disp-custo;
+    st.blood={on:true, sf:semFim};
+    st.dur.blood={r:METADE};
+    if(semFim) dhp(TERCO);            // recupera ⅓ dos DV na ativação
+    save(); pintaCarga(); pintaBlood(); render();
+  }
+  $("#ativSang").onclick=()=>ativarBlood(1,false);
+  $("#ativSemFim").onclick=()=>ativarBlood(5,true);
+  $("#bloodNext").onclick=()=>{
+    if(!st.dur.blood){return;}
+    st.dur.blood.r=Math.max(0,(st.dur.blood.r||0)-1);
+    if(st.blood.sf) dhp(TERCO);       // cura ⅓ dos DV a cada início de turno
+    if(st.dur.blood.r===0){st.blood={on:false,sf:false};}
+    save(); pintaBlood(); render();
+  };
+  $("#bloodOff").onclick=()=>{st.blood={on:false,sf:false};st.dur.blood=null;save();pintaBlood();render();};
+  pintaBlood();
+
+  // ===== Sacrifício Divino (ativa os d6 no dano) =====
+  $("#sacDo").onclick=()=>{ const hp=+$("#sacHp").value; st.cond.sacDice=hp/2; dhp(-hp); };
+  $("#sacLimpar").onclick=()=>{ st.cond.sacDice=0; render(); };
 
   // ===== HSM com descrição completa =====
   $("#hsmList").innerHTML = P.hsm.map(h=>{

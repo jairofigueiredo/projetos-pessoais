@@ -535,6 +535,8 @@ window.SNAGA = {
    "ac": -2
   },
   "maldicaoNC": 14,
-  "uncannyDodge": true
+  "uncannyDodge": true,
+  "hd": 14,
+  "nivel": 18
  }
 };

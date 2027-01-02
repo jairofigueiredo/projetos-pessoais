@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RPG – Gliese</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/paginas.css?v=202701020831">
+<style>
+.blocos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;margin-top:14px}
+.bloco h2{margin-top:0}
+.camp{display:grid;gap:10px}
+.camp a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#f7efdc;border:1.5px solid var(--ink);border-radius:10px;padding:10px}
+.camp a:hover,.pers .lk a:hover{box-shadow:0 2px 0 var(--ink)}
+.camp img{width:92px;height:62px;object-fit:cover;border-radius:6px;flex:none}
+.camp b{display:block;font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.camp span{font-size:13px;color:var(--soft)}
+.pers{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pc{background:#f7efdc;border:1.5px solid var(--ink);border-radius:10px;padding:12px;text-align:center}
+.pc h3{margin:0;font:700 22px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.pc .sub{font-size:13px;color:var(--soft);margin:2px 0 8px}
+.pc .tok{display:block;width:140px;height:140px;object-fit:contain;margin:0 auto 10px}
+.pc .tag{display:inline-block;margin-bottom:8px}
+.lk{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lk a{display:block;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:6px 4px;font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.lk a.full{grid-column:1/-1}
+.rodape{margin-top:18px;padding-top:10px;border-top:1px solid var(--rule);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.rodape a{font-weight:600}
+@media(max-width:720px){.blocos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="folha">
+  <p class="nav"><a href="../../">← Menu principal</a></p>
+  <h1>Gliese</h1>
+  <p class="nota">Campanha de D&amp;D 3.5. O grupo enfrenta a Tríade de demônios, sob as bênçãos de Bahamut, passando por Caminho dos Magos, Prismadú, Fiares e a cidade interplanar de Sigil. Diário, regras da mesa e as fichas dos personagens.</p>
+  <div class="blocos">
+    <section class="bloco" aria-labelledby="hCamp">
+      <h2 id="hCamp">Campanha</h2>
+      <div class="camp">
+        <a href="../../diario/gliese.html"><img src="../../img/campanha/gliese.jpg" alt=""><span><b>Diário de Gliese</b><span>História sessão a sessão, o grupo e a ameaça da Tríade</span></span></a>
+        <a href="../../diario/gliese.html#regras-da-mesa-acoes-livres-por-rodada"><img src="../../img/campanha/gliese.jpg" alt=""><span><b>Regras da mesa</b><span>Ações livres por rodada e a perícia Intimidação</span></span></a>
+      </div>
+    </section>
+    <section class="bloco" aria-labelledby="hPers">
+      <h2 id="hPers">Personagens na campanha</h2>
+      <div class="pers">
+        <article class="pc">
+          <h3>Snaga</h3>
+          <p class="sub">Humano Meio-Celestial · Bárbaro/Bárbaro Frenético/Guerreiro · NEP 18</p>
+          <img class="tok" src="../../img/personagens/snaga-token.png" alt="Token de Snaga">
+          <div class="lk">
+            <a href="../../fichas/snaga/">Ficha</a>
+            <a href="../../personagens/snaga/preludio.html">Prelúdio</a>
+            <a href="../../personagens/snaga/notas-da-ficha.html">Notas</a>
+            <a class="full" href="../../diario/gliese.html">Diário</a>
+          </div>
+        </article>
+        <article class="pc">
+          <h3>Vazraka</h3>
+          <p class="sub">Gnoma · Barda e Feiticeira · com Marley, o cão teleportador</p>
+          <img class="tok" src="../../img/personagens/vazraka-token.png" alt="Token de Vazraka">
+          <span class="tag">Ficha em montagem</span>
+          <div class="lk">
+            <a href="../../personagens/vazraka/preludio.html">Prelúdio</a>
+            <a href="../../personagens/vazraka/notas-da-ficha.html">Notas</a>
+            <a class="full" href="../../diario/gliese.html">Diário</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</main></div>
+<script src="../../js/topo.js?v=202701020831"></script>
+</body>
+</html>

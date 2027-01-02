@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ficha de Snaga</title>
+<meta name="claude:search" content="Ficha de D&amp;D 3.5 de Snaga, humano meio-celestial bárbaro/bárbaro frenético/guerreiro de NEP 18 na campanha Gliese: CA toque e surpresa, Fortitude/Reflexos/Vontade, manobras, Fúria, Frenesi e a Fúria Sanguínea de Bahamut com pontos de carga e sanguíneos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24160c;--soft:#6a5236;--paper:#fffdf6;--frame:#6e4f33;--rule:#caa96f;--bg:#e8d8b0;--good:#2f6b34;--bad:#9c2a1d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:14px}
+h1,h2,h3,h4,h5{font-family:"Barlow Condensed",sans-serif;margin:0}
+.page{background:var(--paper);border:10px solid var(--frame);border-radius:14px;padding:16px;margin:0 0 18px;box-shadow:0 2px 10px rgba(40,20,5,.2)}
+.b{border:7px double var(--frame);border-radius:9px;padding:8px 10px;background:var(--paper)}
+.t{display:block;font:700 12px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);border-bottom:1px solid var(--rule);margin-bottom:6px;padding-bottom:2px}
+.num{font:700 26px "Barlow Condensed",sans-serif;text-align:center;line-height:1}
+.l{display:block;font:600 10px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);text-align:center}
+.f{background:#fbf3df;border:1px solid var(--rule);border-radius:4px;padding:1px 5px;min-width:2.4em;display:inline-block}
+.f[contenteditable]:focus{outline:2px solid #1f5f8b}
+.head{display:grid;grid-template-columns:minmax(0,2.4fr) 96px 120px minmax(0,1.5fr);gap:10px;align-items:stretch}
+.idgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 12px}
+.idgrid .full{grid-column:1/-1}
+.idgrid .w{font-weight:600}.idgrid .lab{font:600 10px "Barlow Condensed";text-transform:uppercase;color:var(--soft);display:block;letter-spacing:.04em}
+.tok{width:90px;height:90px;border-radius:50%;border:3px solid var(--frame);object-fit:cover;display:block;margin:0 auto}
+.ca-box{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;text-align:center}
+.ca-box .big{grid-column:1/-1}
+.ca-box .big .num{font-size:44px}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ab{position:relative;text-align:center}
+.ab .mod{font:700 30px "Barlow Condensed";display:block}
+.ab .val{font-size:13px;color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.save .num{font-size:30px}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+.stack{display:grid;gap:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--rule)}
+th{font:700 11px "Barlow Condensed";text-transform:uppercase;color:var(--soft)}
+td.n,th.n{text-align:center;white-space:nowrap}
+.manobras{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.manobras div{text-align:center;border:1px solid var(--rule);border-radius:6px;padding:4px}
+.hsm li{list-style:none;display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px dashed var(--rule)}
+.hsm ul{margin:0;padding:0}
+.hsm .nm{flex:1}
+.hsm .org{font-size:11px;color:var(--soft)}
+.uses{display:inline-flex;gap:3px}
+.u{width:15px;height:15px;border:1.5px solid var(--frame);border-radius:50%;cursor:pointer;background:transparent;padding:0}
+.u.on{background:var(--bad)}
+.u.inf{border-radius:3px;border-style:dashed;cursor:default}
+.dots{display:inline-flex;gap:4px;flex-wrap:wrap}
+.d{width:20px;height:20px;border:2px solid var(--frame);border-radius:50%;cursor:pointer;background:transparent;font:700 11px Barlow;color:var(--frame)}
+.d.on{background:#b23a28;border-color:#b23a28}
+.blood .d.on{background:#7a1414;border-color:#7a1414}
+.charge .d.on{background:#2a5ca8;border-color:#2a5ca8}
+.hpbar{height:14px;border:1.5px solid var(--frame);border-radius:8px;overflow:hidden;background:#e9dcbf}
+.hpbar>i{display:block;height:100%;background:linear-gradient(90deg,#8c1f13,#3f8f43);transition:width .2s}
+.btn{font:600 13px Barlow;border:1.5px solid var(--frame);border-radius:7px;background:var(--paper);color:var(--ink);padding:5px 10px;cursor:pointer;min-height:34px}
+.btn:hover{background:#4b3420;color:var(--paper)}
+.btn.good{border-color:var(--good)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+details.feat{border:1px solid var(--rule);border-radius:6px;margin:4px 0;background:#fbf3df}
+details.feat summary{cursor:pointer;padding:5px 8px;font-weight:600}
+details.feat div{padding:0 8px 8px;font-size:13px;white-space:pre-wrap}
+.sk2{columns:2 230px;column-gap:14px}
+.sk2 .skrow{break-inside:avoid;display:flex;justify-content:space-between;border-bottom:1px dashed var(--rule);padding:2px 0;font-size:13px}
+.sk2 .skrow b{font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--soft)}
+.fig{max-width:300px;margin:0 auto}
+.fig img{width:100%;border-radius:8px;display:block}
+.tag{display:inline-block;font:600 11px "Barlow Condensed";text-transform:uppercase;background:#4b3420;color:var(--paper);border-radius:4px;padding:2px 7px}
+@media(max-width:820px){.head{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.grid6{grid-template-columns:repeat(3,1fr)}}
+@media print{body{background:#fff}.wrap{padding:0}.page{box-shadow:none;border-width:6px}.btn,.hpbar{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="page" aria-label="Página 1">
+  <div class="head">
+    <div class="b">
+      <span class="t">Identificação</span>
+      <div class="idgrid">
+        <div class="full"><span class="lab">Personagem</span><div class="w" style="font:700 26px 'Barlow Condensed'">Snaga</div></div>
+        <div class="full"><span class="lab">Raça / Tipo</span><div class="w">Humano · Extra-Planar (Médio, Meio-Celestial)</div></div>
+        <div class="full"><span class="lab">Classes</span><div class="w">Bárbaro 6 · Bárbaro Frenético 7 · Guerreiro 1</div></div>
+        <div><span class="lab">NEP</span><div class="w">18</div></div>
+        <div><span class="lab">DV / Ajuste</span><div class="w">14 + 4</div></div>
+        <div><span class="lab">Tendência</span><div class="w">Caótico e Bom</div></div>
+        <div><span class="lab">Espaço / Alcance</span><div class="w">1,5 / 1,5 m</div></div>
+        <div><span class="lab">Iniciativa</span><div class="w">+2</div></div>
+        <div><span class="lab">Deslocamento</span><div class="w">12 m · Voo 12 m (boa)</div></div>
+        <div class="full"><span class="lab">Idiomas</span><div class="w">Comum, e mais dois a escolher</div></div>
+        <div class="full"><span class="lab">Campanha</span><div class="w"><a href="../../campanhas/gliese/">Gliese</a> (D&amp;D 3.5)</div></div>
+      </div>
+    </div>
+
+    <div class="b" style="display:flex;flex-direction:column;justify-content:center">
+      <img class="tok" src="../../img/personagens/snaga-token.png" alt="Token de Snaga">
+      <span class="l" style="margin-top:6px">Meio-Celestial</span>
+    </div>
+
+    <div class="b">
+      <span class="t">Classe de Armadura</span>
+      <div class="ca-box">
+        <div class="big"><div class="num">22</div><span class="l">CA total</span></div>
+        <div><div class="num">12</div><span class="l">Toque</span></div>
+        <div><div class="num">20</div><span class="l">Surpresa</span></div>
+        <div style="grid-column:1/-1"><span class="note">+2 Des, +3 armadura, +4 escudo, +1 melhoria, +1 natural, +1 escudo melhoria</span></div>
+      </div>
+    </div>
+
+    <div class="b">
+      <span class="t">Pontos de vida</span>
+      <div class="row" style="justify-content:space-between"><span class="l" style="text-align:left">Atual / Máx</span><span><b id="hpa" style="font:700 22px 'Barlow Condensed'">270</b> / 270</span></div>
+      <div class="hpbar"><i id="hpbar" style="width:100%"></i></div>
+      <div class="row" style="margin-top:6px">
+        <input id="hpd" type="number" class="f" style="width:56px" placeholder="valor">
+        <button class="btn" id="bDano">Dano</button>
+        <button class="btn good" id="bCura">Cura</button>
+        <button class="btn" id="bFull" title="Voltar ao máximo">Máx</button>
+      </div>
+      <p class="note" style="margin:6px 0 0">Dados de Vida 14d (270 PV). RD 10/mágica.</p>
+    </div>
+  </div>
+
+  <!-- atributos e salvaguardas -->
+  <div class="cols" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+    <div class="b">
+      <span class="t">Atributos</span>
+      <div class="grid6">
+        <div class="ab"><span class="mod">+4</span><span class="val">For 18</span></div>
+        <div class="ab"><span class="mod">+2</span><span class="val">Des 14</span></div>
+        <div class="ab"><span class="mod">+10</span><span class="val">Con 30</span></div>
+        <div class="ab"><span class="mod">+2</span><span class="val">Int 15</span></div>
+        <div class="ab"><span class="mod">+2</span><span class="val">Sab 15</span></div>
+        <div class="ab"><span class="mod">+2</span><span class="val">Car 15</span></div>
+      </div>
+      <p class="note" style="margin:8px 0 0">Na Fúria e no Frenesi a Força e a Constituição sobem (veja os painéis de combate). A Con 30 já entra nos 270 PV e em Fortitude.</p>
+    </div>
+    <div class="b">
+      <span class="t">Testes de resistência</span>
+      <div class="three save">
+        <div><div class="num">+23</div><span class="l">Fortitude</span></div>
+        <div><div class="num">+6</div><span class="l">Reflexos</span></div>
+        <div><div class="num">+7</div><span class="l">Vontade</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ataque -->
+  <div class="cols" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+    <div class="b">
+      <span class="t">Ataques</span>
+      <table>
+        <thead><tr><th>Arma</th><th class="n">Ataque</th><th class="n">Dano</th><th class="n">Crítico</th><th>Obs.</th></tr></thead>
+        <tbody>
+          <tr><td>Ira de Bahamut</td><td class="n">+20 / +15 / +10</td><td class="n">3d6+7</td><td class="n">20 / ×3 (9d6+21)</td><td>Duas mãos</td></tr>
+          <tr><td>Ataque desarmado</td><td class="n">+19 / +14 / +9</td><td class="n">1d3+4</td><td class="n">20 / ×2 (2d3+8)</td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin:6px 0 0">Base de ataque +14. Com Ataque Poderoso (duas mãos), cada −1 no ataque vira +2 no dano (+3 com Ataque Poderoso Aprimorado). Itens mágicos entram quando o Jairo colar.</p>
+    </div>
+    <div class="b">
+      <span class="t">Manobras de combate</span>
+      <div class="manobras">
+        <div><div class="num">+18</div><span class="l">Agarrar</span></div>
+        <div><div class="num">+18</div><span class="l">Imobilizar</span></div>
+        <div><div class="num">+18</div><span class="l">Desarmar</span></div>
+        <div><div class="num">+18</div><span class="l">Quebrar (separar)</span></div>
+        <div><div class="num">+4</div><span class="l">Derrubar</span></div>
+        <div><div class="num">+4</div><span class="l">Encontrão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PÁGINA 2: combate especial -->
+<section class="page" aria-label="Página 2">
+  <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="b" id="furiaBox">
+      <span class="t">Fúria do bárbaro</span>
+      <p class="note" id="furiaTxt">+4 For e Con, +2 Von, −2 CA. Dura 3 + mod. Con rodadas. Com a arma Furiosa sobe para +6/+6/+3; com Fúria Aprimorada, +8/+8/+4.</p>
+      <div class="row"><span class="l" style="text-align:left">Usos por dia</span><span class="uses" data-res="furia" data-max="6"></span></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="furiaOn">Entrar em fúria</button>
+        <span id="furiaRod" class="note"></span>
+      </div>
+    </div>
+    <div class="b">
+      <span class="t">Frenesi</span>
+      <p class="note">+6 For e 1 ataque a mais na ação total; −4 CA e 2 de dano por rodada. Dura 3 + mod. Con rodadas. Frenesi Imortal: não cai enquanto durar.</p>
+      <div class="row"><span class="l" style="text-align:left">Usos por dia</span><span class="uses" data-res="frenesi" data-max="4"></span></div>
+      <div class="row"><span class="l" style="text-align:left">Inspirar Frenesi</span><span class="uses" data-res="inspirar" data-max="1"></span></div>
+    </div>
+    <div class="b">
+      <span class="t">Qualidades especiais</span>
+      <ul style="margin:0;padding-left:16px;font-size:13px">
+        <li>Redução de Dano 10/mágica</li>
+        <li>Visão no escuro 18 m</li>
+        <li>Imunidade a doença</li>
+        <li>Resistência a ácido, frio e eletricidade 10</li>
+        <li>Resistência à Magia (modelo Meio-Celestial)</li>
+        <li>Esquiva sobrenatural aprimorada (não é flanqueado)</li>
+        <li>Sentir armadilhas +2</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Fúria Sanguínea -->
+  <div class="b" style="margin-top:12px">
+    <span class="t">Fúria Sanguínea (treinamento de Tryndamere, Bahamut)</span>
+    <div class="cols" style="grid-template-columns:1fr 1fr;margin-top:0">
+      <div>
+        <div class="row" style="justify-content:space-between"><span class="l" style="text-align:left">Pontos de Carga (gasta para ativar)</span><button class="btn" id="cargaReset" style="min-height:26px;padding:2px 8px">Zerar</button></div>
+        <div class="dots charge" data-res="carga" data-max="13" style="margin:6px 0"></div>
+        <div class="row" style="justify-content:space-between"><span class="l" style="text-align:left">Pontos Sanguíneos (máx. 5)</span><button class="btn" id="sangReset" style="min-height:26px;padding:2px 8px">Zerar</button></div>
+        <div class="dots blood" data-res="sangue" data-max="5" style="margin:6px 0"></div>
+        <p class="note">Ganha 1 ponto sanguíneo a cada ataque bem-sucedido (máx. 5). Cada ponto soma ao dano total (depois de tudo, sem multiplicar). No 5º ponto, a margem de crítico da arma diminui em 1.</p>
+      </div>
+      <div style="font-size:13px">
+        <p><b>Fúria Sanguínea</b> — custo 1 carga · ação livre · dura metade dos DV em rodadas. A cada ponto sanguíneo, +dano; ação instantânea para gastar os pontos e curar 2 PV por ponto.</p>
+        <p><b>Fúria sem fim</b> — custo 5 cargas · ação livre. A cada ataque certo, recupera 1 PV por ponto sanguíneo; na ativação e a cada início de turno, recupera ⅓ dos DV em PV; cada ponto sanguíneo soma ao dano.</p>
+        <p class="note">Detalhes completos nas <a href="../../personagens/snaga/notas-da-ficha.html">anotações da ficha</a>. O máximo de Pontos de Carga é editável: clique num ponto para marcar/desmarcar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HSM -->
+  <div class="b hsm" style="margin-top:12px">
+    <span class="t">Habilidades similares à magia <button class="btn" id="hsmReset" style="min-height:26px;padding:2px 8px;float:right">Novo dia</button></span>
+    <ul id="hsmList"></ul>
+  </div>
+</section>
+
+<!-- PÁGINA 3: talentos, perícias, aparência -->
+<section class="page" aria-label="Página 3">
+  <div class="cols" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+    <div class="stack">
+      <div class="b">
+        <span class="t">Talentos e aptidões</span>
+        <div id="talList"></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="b">
+        <div class="fig"><img src="../../img/personagens/snaga.jpg" alt="Snaga de corpo inteiro com o machado Ira de Bahamut"></div>
+      </div>
+      <div class="b">
+        <span class="t">Perícias em destaque</span>
+        <div class="sk2">
+          <div class="skrow"><span>Intimidar</span><b>+19</b></div>
+          <div class="skrow"><span>Concentração</span><b>+10</b></div>
+          <div class="skrow"><span>Cavalgar</span><b>+9</b></div>
+          <div class="skrow"><span>Ouvir</span><b>+9</b></div>
+          <div class="skrow"><span>Sobrevivência</span><b>+8</b></div>
+          <div class="skrow"><span>Adestrar Animais</span><b>+7</b></div>
+          <div class="skrow"><span>Observar</span><b>+3</b></div>
+        </div>
+        <details class="feat" style="margin-top:8px"><summary>Todas as perícias</summary><div id="skAll"></div></details>
+        <p class="note" style="margin:6px 0 0">Os valores muito negativos (Acrobacia, Natação, Furtividade…) vêm da penalidade de armadura e da carga; são os números do app.</p>
+      </div>
+      <div class="b">
+        <span class="t">Carga</span>
+        <p class="note" style="margin:0">Atual: 56 kg (média). Leve até 50 · Média até 100 · Pesada até 150 · Erguer 300 · Empurrar 750 kg.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:12px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+    <div class="b">
+      <span class="t">Itens mágicos</span>
+      <div id="itensMag"></div>
+    </div>
+    <div class="b">
+      <span class="t">Equipamento</span>
+      <ul id="itensMun" style="margin:0;padding-left:16px;font-size:13px"></ul>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script src="../../dados/snaga.js?v=202701020831"></script>
+<script>
+(function(){
+  "use strict";
+  const P = window.SNAGA;
+  const K = "ficha-snaga";
+  const $ = s => document.querySelector(s);
+  const load = () => { try { return JSON.parse(localStorage.getItem(K)||"{}"); } catch(e){ return {}; } };
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch(e){} };
+  let st = Object.assign({ hp: P.pvMax, res: {} }, load());
+  if (!st.res) st.res = {};
+
+  // ---- HP ----
+  const hpa = $("#hpa"), hpbar = $("#hpbar");
+  const pintaHp = () => { hpa.textContent = st.hp; hpbar.style.width = Math.max(0, Math.min(100, st.hp/P.pvMax*100)) + "%"; };
+  const dhp = n => { st.hp = Math.max(-50, Math.min(P.pvMax, st.hp + n)); pintaHp(); save(); };
+  $("#bDano").onclick = () => { const v=parseInt($("#hpd").value,10); if(v) dhp(-Math.abs(v)); $("#hpd").value=""; };
+  $("#bCura").onclick = () => { const v=parseInt($("#hpd").value,10); if(v) dhp(Math.abs(v)); $("#hpd").value=""; };
+  $("#bFull").onclick = () => { st.hp = P.pvMax; pintaHp(); save(); };
+  pintaHp();
+
+  // ---- usos por dia (HSM e fúrias) ----
+  function pintaUsos(el){
+    const id = el.dataset.res, max = +el.dataset.max, inf = el.dataset.inf === "1";
+    const usado = st.res[id] || 0;
+    el.innerHTML = "";
+    if (inf){ const s=document.createElement("span"); s.className="u inf on"; s.title="sem limite"; el.appendChild(s); return; }
+    for (let k=0;k<max;k++){
+      const b=document.createElement("button"); b.type="button"; b.className="u"+(k<usado?" on":"");
+      b.title = (k<usado?"usado":"disponível");
+      b.onclick = () => { st.res[id] = (k < usado) ? k : k+1; save(); pintaUsos(el); };
+      el.appendChild(b);
+    }
+  }
+  document.querySelectorAll(".uses[data-res]").forEach(pintaUsos);
+
+  // ---- pontos (carga / sangue) ----
+  function pintaDots(el){
+    const id=el.dataset.res, max=+el.dataset.max, v=st.res[id]||0;
+    el.innerHTML="";
+    for(let k=0;k<max;k++){ const b=document.createElement("button"); b.type="button"; b.className="d"+(k<v?" on":""); b.textContent=k+1;
+      b.onclick=()=>{ st.res[id]=(k<v)?k:k+1; save(); pintaDots(el); }; el.appendChild(b); }
+  }
+  document.querySelectorAll(".dots[data-res]").forEach(pintaDots);
+  $("#cargaReset").onclick=()=>{ st.res.carga=0; save(); document.querySelectorAll('.dots[data-res=carga]').forEach(pintaDots); };
+  $("#sangReset").onclick=()=>{ st.res.sangue=0; save(); document.querySelectorAll('.dots[data-res=sangue]').forEach(pintaDots); };
+
+  // ---- Fúria: contador de rodadas ----
+  const modCon = 10, rodFuria = 3 + modCon;
+  $("#furiaOn").onclick = () => {
+    const el = document.querySelector('.uses[data-res=furia]'); const max=+el.dataset.max;
+    const usado = st.res.furia||0; if (usado>=max){ $("#furiaRod").textContent="sem usos hoje"; return; }
+    st.res.furia = usado+1; save(); pintaUsos(el);
+    let r = rodFuria; const span=$("#furiaRod");
+    const tick=()=>{ span.textContent = r>0 ? (r + " rodadas restantes") : "fúria encerrada (fatigado)"; };
+    tick();
+    $("#furiaOn")._t && clearInterval($("#furiaOn")._t);
+    $("#furiaOn")._t = setInterval(()=>{ r--; tick(); if(r<0){ clearInterval($("#furiaOn")._t); span.textContent="fúria encerrada (fatigado)"; } }, 6000);
+  };
+
+  // ---- HSM ----
+  const hsmHtml = P.hsm.map(h => {
+    const cls = h.dia==="∞" ? "" : "";
+    const uses = h.dia==="∞"
+      ? `<span class="uses" data-res="hsm-${h.id}" data-inf="1" data-max="1"></span>`
+      : `<span class="uses" data-res="hsm-${h.id}" data-max="${h.dia}"></span>`;
+    return `<li><span class="nm">${h.nome} <span class="org">(${h.org}${h.nc?`, NC ${h.nc}`:""})</span></span>${uses}</li>`;
+  }).join("");
+  $("#hsmList").innerHTML = hsmHtml;
+  document.querySelectorAll("#hsmList .uses").forEach(pintaUsos);
+  $("#hsmReset").onclick = () => {
+    Object.keys(st.res).forEach(k => { if (k.startsWith("hsm-")) st.res[k]=0; });
+    st.res.furia=0; st.res.frenesi=0; st.res.inspirar=0;
+    save(); document.querySelectorAll(".uses[data-res]").forEach(pintaUsos);
+  };
+
+  // ---- Talentos ----
+  $("#talList").innerHTML = P.talentos.map(t => Array.isArray(t)
+    ? `<details class="feat"><summary>${t[0]}</summary><div>${t[1]}</div></details>`
+    : `<details class="feat"><summary>${t}</summary><div>Ver descrição no Livro do Jogador 3.5.</div></details>`).join("");
+
+  // ---- Perícias completas ----
+  $("#skAll").innerHTML = '<div class="sk2">' + P.pericias.map(([n,v]) =>
+    `<div class="skrow"><span>${n}</span><b>${v>=0?"+":""}${v}</b></div>`).join("") + '</div>';
+
+  // ---- Itens ----
+  $("#itensMag").innerHTML = P.itens.magicos.map(([n,d]) =>
+    `<details class="feat"><summary>${n}</summary><div>${d}</div></details>`).join("");
+  $("#itensMun").innerHTML = P.itens.mundanos.map(x => `<li>${x}</li>`).join("");
+})();
+</script>
+</body>
+</html>

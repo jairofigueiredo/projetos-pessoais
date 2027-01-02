@@ -5,8 +5,12 @@
   const LINKS = {
     ebenus: [["Prelúdio", "personagens/ebenus/preludio.html"], ["Grimório", "grimorios/ebenus.html"], ["Notas", "personagens/ebenus/notas-da-ficha.html"], ["Forma Selvagem", "personagens/ebenus/forma-selvagem.html"], ["Evolução", "evolucao/ebenus.html"], ["Compras e itens mágicos", "compras/ebenus.html"], ["Campanha Eldravar", "campanhas/eldravar/"]],
     sunniva: [["Prelúdio", "personagens/sunniva/preludio.html"], ["Grimório", "grimorios/sunniva.html"], ["Notas", "personagens/sunniva/notas-da-ficha.html"], ["Campanha Eldravar", "campanhas/eldravar/"]],
-    caelen: [["Grimório (livro de magias)", "grimorios/caelen.html"]]
+    caelen: [["Grimório (livro de magias)", "grimorios/caelen.html"]],
+    snaga: [["Prelúdio", "personagens/snaga/preludio.html"], ["Notas", "personagens/snaga/notas-da-ficha.html"], ["Diário de Gliese", "diario/gliese.html"], ["Campanha Gliese", "campanhas/gliese/"]]
   };
+  // A que campanha pertence cada página de diário e de personagem.
+  const CAMP = { "diario/gliese": ["Gliese", "gliese"], "diario/campanha": ["Eldravar", "eldravar"],
+    snaga: ["Gliese", "gliese"], vazraka: ["Gliese", "gliese"], ebenus: ["Eldravar", "eldravar"], sunniva: ["Eldravar", "eldravar"] };
   const ready = f => document.readyState !== "loading" ? f() : document.addEventListener("DOMContentLoaded", f);
   ready(() => {
     const p = location.pathname, i = p.indexOf("/RPG/");
@@ -20,7 +24,10 @@
     document.head.appendChild(st);
     const nav = document.createElement("nav");
     nav.className = "topo-menu"; nav.setAttribute("aria-label", "Navegação");
-    const camp = /\/RPG\/(diario|personagens)\//.test(p) ? `<a href="${p.slice(0, i)}/RPG/campanhas/eldravar/${location.protocol === "file:" ? "index.html" : ""}">Eldravar</a>` : "";
+    let campK = null;
+    const md = /\/RPG\/diario\/([a-z0-9-]+)\.(?:html|md)$/.exec(p); if (md) campK = CAMP["diario/" + md[1]];
+    const mp = /\/RPG\/personagens\/([a-z0-9-]+)\//.exec(p); if (mp) campK = CAMP[mp[1]];
+    const camp = campK ? `<a href="${p.slice(0, i)}/RPG/campanhas/${campK[1]}/${location.protocol === "file:" ? "index.html" : ""}">${campK[0]}</a>` : "";
     nav.innerHTML = `<a href="${home}">⌂ Menu principal</a>${camp}`;
     document.body.appendChild(nav);
 

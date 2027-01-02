@@ -1,6 +1,6 @@
-<script src="../../js/topo.js?v=202701020902" defer></script>
-<link rel="stylesheet" href="../../css/diario.css?v=202701020902">
-<script src="../../js/diario.js?v=202701020902" defer></script>
+<script src="../../js/topo.js?v=202701020909" defer></script>
+<link rel="stylesheet" href="../../css/diario.css?v=202701020909">
+<script src="../../js/diario.js?v=202701020909" defer></script>
 # Prelúdio de Vazraka Hunarvant
 
 Personagem de Jairo. Campanha de Gliese (D&D 3.5).
@@ -8,6 +8,11 @@ Personagem de Jairo. Campanha de Gliese (D&D 3.5).
 *"Grande Música". Filha de um engenheiro gnomo de barcos voadores e de uma feiticeira artesã, Vazraka trocou a carpintaria da guilda pela estrada, o banjo e a magia que herdou no sangue — sempre sonhando com um cão teleportador só dela.*
 
 ## A história de Vazraka
+
+<figure class="mapa" style="margin:0 0 18px;max-width:380px">
+  <a href="../../img/personagens/vazraka-retrato.jpg"><img src="../../img/personagens/vazraka-retrato.jpg" alt="Vazraka Hunarvant, gnoma ruiva de cabelo cacheado e olhos azuis, sorrindo com seu banjo entalhado com um barquinho sobre as ondas" style="width:100%;height:auto;border-radius:8px"></a>
+  <figcaption style="font-size:13px;text-align:center;opacity:.8">Vazraka e o banjo com o barquinho entalhado, lembrança dos pais.</figcaption>
+</figure>
 
 <figure class="mapa" style="margin:0 0 18px">
   <a href="../../img/personagens/vazraka-marley.jpg"><img src="../../img/personagens/vazraka-marley.jpg" alt="Vazraka, gnoma ruiva de armadura azul e dourada com um banjo às costas, montada em Marley, o cão gigante teleportador" style="width:100%;height:auto;border-radius:8px"></a>
